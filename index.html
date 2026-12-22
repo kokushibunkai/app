@@ -79,6 +79,17 @@ a.ce-card{display:block; text-decoration:none; color:var(--ink); margin-bottom:1
 a.ce-card .ce-go{font-weight:900; color:var(--teal)}
 a.ce-card.strong{border:2px solid var(--teal); background:var(--sel-bg)}
 a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
+/* v3.6: CE・ST 2分割バナー（旧CEバナーを横並び2分割に） */
+.split-banner{display:flex; margin-bottom:14px; padding:14px 8px}
+.split-banner.strong{border:2px solid var(--teal); background:var(--sel-bg)}
+.split-banner.subtle{box-shadow:none; background:var(--surface2)}
+a.split-half{flex:1 1 0; min-width:0; display:block; text-decoration:none; color:var(--ink); padding:4px 12px}
+a.split-half + a.split-half{border-left:1px solid var(--line)}
+a.split-half h3{font-size:1rem; line-height:1.4}
+a.split-half p{margin:6px 0 0; font-size:.84rem; color:var(--sub); line-height:1.6}
+a.split-half p.split-days{font-weight:700; color:var(--ink)}
+a.split-half p.split-days b{font-variant-numeric:tabular-nums}
+a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; margin-top:8px}
 .sec{margin-top:26px}
 .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px}
 .sec-head h2{font-size:1.12rem; font-weight:900}
@@ -486,6 +497,13 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
   border:2px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink);
   resize:vertical; min-height:86px}
 .cmt-input:focus{border-color:var(--teal); outline:none}
+/* v3.7: 問題ごとの自分用メモ欄（端末にのみ保存） */
+.q-memo{margin:14px 2px 0}
+.q-memo label{display:block; font-size:.84rem; font-weight:900; margin-bottom:8px}
+.q-memo textarea{width:100%; font:inherit; font-size:.95rem; line-height:1.65; padding:12px 14px;
+  border:2px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink);
+  resize:vertical; min-height:64px; box-sizing:border-box}
+.q-memo textarea:focus{border-color:var(--teal); outline:none}
 .cmt-form-row{display:flex; align-items:flex-start; gap:12px; margin:7px 0 11px}
 .cmt-error{flex:1; min-width:0; font-size:.84rem; font-weight:700; line-height:1.6; color:var(--bad)}
 .cmt-char{flex:0 0 auto; font-size:.8rem; color:var(--sub); font-variant-numeric:tabular-nums; padding-top:2px}
@@ -533,12 +551,22 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       </div>
     </div>
 
-    <a class="card ce-card subtle" id="ce-banner" href="https://kokushibunkai.com/ce/">
-      <span class="tag">臨床工学技士（CE）</span>
-      <h3 style="margin-top:7px">国試分解 CE版はこちら</h3>
-      <p>CE版に第39回〜第32回の全1,440問が入りました。CE学生の方はこちらからどうぞ。</p>
-      <span class="ce-go">CE版を開く →</span>
-    </a>
+    <div class="card split-banner subtle" id="ce-banner">
+      <a class="split-half" href="https://kokushibunkai.com/ce/">
+        <span class="tag">臨床工学技士（CE）</span>
+        <h3 style="margin-top:7px">国試分解 CE版はこちら</h3>
+        <p>CE版に第39回〜第32回の全1,440問が入りました。CE学生の方はこちらからどうぞ。</p>
+        <p class="split-days">第40回試験まで あと<b id="ce-days-left">–</b>日</p>
+        <span class="ce-go">CE版を開く →</span>
+      </a>
+      <a class="split-half" href="https://kokushibunkai.com/st/">
+        <span class="tag">言語聴覚士（ST）</span>
+        <h3 style="margin-top:7px">国試分解 ST版はこちら</h3>
+        <p>ST版に第28回と第25回（午前）の全300問が入りました。ST学生の方はこちらからどうぞ。</p>
+        <p class="split-days">第29回試験まで あと<b id="st-days-left">–</b>日</p>
+        <span class="ce-go">ST版を開く →</span>
+      </a>
+    </div>
 
     <div class="hero">
       <div class="kicker">第62回 PT・OT国家試験まで</div>
@@ -581,8 +609,9 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     </div>
 
     <div class="sec" id="home-sec-unit">
-      <div class="sec-head unit-head"><h2>出題基準の項目別に解く</h2><span class="small">令和6年版／大項目21・中項目119</span></div>
-      <p class="small" style="margin:0 0 4px">厚生労働省「理学療法士作業療法士国家試験出題基準（令和6年版）」専門基礎分野の項目で分けています。大項目を選ぶと、中項目まで絞って解けます。</p>
+      <div class="sec-head unit-head"><h2>出題基準の項目別に解く</h2><span class="small">令和6年版／共通・PT専門・OT専門</span></div>
+      <p class="small" style="margin:0 0 4px">厚生労働省「理学療法士作業療法士国家試験出題基準（令和6年版）」の項目で分けています。共通は専門基礎分野、PT専門・OT専門はそれぞれの専門分野の項目です。タブで区分を切り替えられます。大項目を選ぶと、中項目まで絞って解けます。</p>
+      <div class="seg" id="unit-tabs" style="margin:2px 0 12px"></div>
       <div id="unit-grid"></div>
     </div>
 
@@ -781,7 +810,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v21 beta（全6,300問・演習改善）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.7 beta（メモ欄追加）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -918,6 +947,10 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
         <button class="btn ghost block" type="button" id="q-more" style="display:none">もう1問解く</button>
       </div>
       <p style="text-align:right;margin:12px 2px 0"><button class="chip" type="button" id="q-bookmark" aria-pressed="false">☆ 後で見返す</button></p>
+      <div class="q-memo">
+        <label for="q-memo-text">📝 自分用メモ</label>
+        <textarea id="q-memo-text" rows="3" placeholder="この問題のメモ（自分用・端末に保存）"></textarea>
+      </div>
       <p class="small" style="text-align:right;margin:10px 2px 0"><a id="q-report" href="#" target="_blank" rel="noopener">この問題を報告（誤りの報告など）</a></p>
       <p class="skip-note" id="q-skip-note" style="display:none">解かなくても大丈夫です。「スキップしてホームへ」からいつでもホームに行けます。</p>
       <div class="comments" id="q-comments">
@@ -14691,6 +14724,7 @@ var LS_KEY = "kokushi-bunkai-v1";
 var studyHistory = [];   /* {code, year, unit(大項目), sub(中項目), correct, date} */
 var lastResult = {};     /* code -> correct（直近の結果） */
 var bookmarks = [];      /* 「後で見返す」に登録した問題コード（登録順） */
+var memos = {};          /* 問題ごとの自分用メモ {code: メモ文字列}。端末にのみ保存し、サーバーへは送らない */
 var studyDates = [];     /* 学習した日付 "YYYY-MM-DD"（継続日数用） */
 var drillUnlocked = false;
 var drillTrialUsed = 0;  /* 無料お試しで解いた数（上限10） */
@@ -14710,6 +14744,10 @@ function loadState(){
     if(d.lastResult && typeof d.lastResult === "object") lastResult = d.lastResult;
     if(Array.isArray(d.studyDates)) studyDates = d.studyDates;
     if(Array.isArray(d.bookmarks)) bookmarks = d.bookmarks.filter(function(c){ return typeof c === "string"; });
+    if(d.memos && typeof d.memos === "object" && !Array.isArray(d.memos)){
+      memos = {};
+      Object.keys(d.memos).forEach(function(k){ var v = d.memos[k]; if(typeof v === "string" && v) memos[k] = v; });
+    }
     drillUnlocked = !!d.drillUnlocked;
     drillTrialUsed = Math.max(0, Math.min(10, d.drillTrialUsed|0));
     if(d.drillStats) drillStats = {total:d.drillStats.total|0, correct:d.drillStats.correct|0};
@@ -14726,7 +14764,7 @@ function loadState(){
 function saveState(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify({
-      history:studyHistory, lastResult:lastResult, studyDates:studyDates, bookmarks:bookmarks,
+      history:studyHistory, lastResult:lastResult, studyDates:studyDates, bookmarks:bookmarks, memos:memos,
       drillUnlocked:drillUnlocked, drillTrialUsed:drillTrialUsed, drillStats:drillStats,
       profile:profile, profileSeen:profileSeen, profileCounted:profileCounted, timeRecords:timeRecords, timeAttackBestRec:timeAttackBestRec
     }));
@@ -14995,7 +15033,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v21";
+var KB_APP_VERSION = "v3.7";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -15210,9 +15248,19 @@ document.addEventListener("keydown", function(e){
 $("btn-profile-home").addEventListener("click", function(){ openProfile(false); });
 $("btn-profile-report").addEventListener("click", function(){ openProfile(false); });
 
+function kbDaysLeft(y, m, d){
+  var now = new Date();
+  var days = Math.ceil((new Date(y, m - 1, d) -
+                        new Date(now.getFullYear(), now.getMonth(), now.getDate()))/86400000);
+  return days > 0 ? days : 0;
+}
 function refreshHome(){
   var ceB = document.getElementById("ce-banner");
   if(ceB) ceB.style.display = (profile && (profile.role === "PT" || profile.role === "OT")) ? "none" : "";
+  var ceDaysEl = document.getElementById("ce-days-left");
+  if(ceDaysEl) ceDaysEl.textContent = kbDaysLeft(2027, 3, 7);
+  var stDaysEl = document.getElementById("st-days-left");
+  if(stDaysEl) stDaysEl.textContent = kbDaysLeft(2027, 2, 20);
   var target = new Date(2027,1,21);
   var now = new Date();
   var days = Math.ceil((new Date(target.getFullYear(),target.getMonth(),target.getDate()) -
@@ -15223,7 +15271,7 @@ function refreshHome(){
     : (streakDays() > 0 ? "今日解くと継続がつながります" : "とりあえず1問からスタート");
   updateDrillBadges();
   renderProfileBars();
-  renderUnitProgress();
+  syncUnitSection();
   var tc = todayCount();
   $("today-done").textContent = Math.min(tc,5);
   $("today-note").textContent = tc >= 5 ? "今日の5問、達成" : (tc > 0 ? "あと" + (5-tc) + "問で今日の目標" : "まずは5問から");
@@ -15316,69 +15364,169 @@ document.querySelectorAll(".bottom-nav button").forEach(function(b){
   b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
 });
 
-/* 項目リスト: 出題基準の見出しⅠ〜Ⅲごとに大項目を並べる（0問の大項目は収録なし） */
+/* 項目リスト: 区分タブ（共通／PT専門／OT専門）ごとに大項目を並べる
+   共通は出題基準の見出しⅠ〜Ⅲごとに大項目を並べる（0問の大項目は収録なし）。
+   専門はその区分の問題データに実在する大項目・中項目を出現順に並べる。
+   収録数と進捗は区分ごとに数える（v3.5で統一。従来は大項目名だけで数えていたため、
+   共通大項目名でタグ付けされたPT問題（運動学5件・リハビリテーション概論1件）が
+   共通タブの収録数に混ざり、進捗の分母とずれていた）。 */
 var unitGrid = $("unit-grid");
+var unitTabsEl = $("unit-tabs");
 var unitProgEls = [];
-var lastHeading = null, taxList = null;
-TAXONOMY.forEach(function(u){
-  if(u.heading !== lastHeading){
-    lastHeading = u.heading;
-    var group = TAXONOMY.filter(function(x){ return x.heading===u.heading; });
-    var groupN = QUESTIONS.filter(function(q){
-      return group.some(function(x){ return x.name===qMajor(q); });
-    }).length;
-    var head = document.createElement("h3");
-    head.className = "tax-head";
-    head.innerHTML = esc(u.heading) +
-      '<span class="tax-range">大項目'+group.length+' ・ '+groupN+'問</span>';
-    unitGrid.appendChild(head);
-    taxList = document.createElement("div");
-    taxList.className = "tax-list";
-    unitGrid.appendChild(taxList);
+var UNIT_CATS = [
+  {cat:"common", label:"共通"},
+  {cat:"pt", label:"PT専門"},
+  {cat:"ot", label:"OT専門"}
+];
+var unitTab = null;      /* 表示中の区分 */
+var unitBuiltSig = null; /* 構築済みのタブ構成＋表示区分（プロフィール変化の検出用） */
+function unitVisibleCats(){
+  if(profileIsCE()) return ["common"];
+  var only = profileSpecialCat();
+  if(only === "pt") return ["common", "pt"];
+  if(only === "ot") return ["common", "ot"];
+  return ["common", "pt", "ot"];
+}
+function unitDefaultCat(){
+  var only = profileSpecialCat();
+  return (only && unitVisibleCats().indexOf(only) !== -1) ? only : "common";
+}
+var UNIT_TAX_CACHE = {};
+function unitTaxonomyFor(cat){
+  if(cat === "common") return TAXONOMY;
+  if(UNIT_TAX_CACHE[cat]) return UNIT_TAX_CACHE[cat];
+  var majors = [], byMajor = {};
+  QUESTIONS.forEach(function(q){
+    if(qCat(q) !== cat) return;
+    var m = qMajor(q), s = qSub(q);
+    if(!byMajor[m]){ byMajor[m] = {name:m, subs:[], seen:{}}; majors.push(byMajor[m]); }
+    if(s && !byMajor[m].seen[s]){ byMajor[m].seen[s] = 1; byMajor[m].subs.push(s); }
+  });
+  var palette = ["#164e7a", "#0e7c7b", "#e86a33", "#8a4b9e", "#b03a5b", "#2e6da4",
+                 "#7a5c1e", "#2e7d5b", "#6b4e9e", "#a85b2a", "#1e5b8a", "#5b6b77"];
+  var list = majors.map(function(m, i){
+    return {heading:null, num:(cat === "pt" ? "PT" : "OT") + "-" + (i + 1),
+            name:m.name, color:palette[i % palette.length], subs:m.subs};
+  });
+  UNIT_TAX_CACHE[cat] = list;
+  return list;
+}
+function unitCatCount(cat, name){
+  return QUESTIONS.filter(function(q){ return qCat(q) === cat && qMajor(q) === name; }).length;
+}
+function buildUnitTabs(){
+  if(!unitTabsEl) return;
+  unitTabsEl.innerHTML = "";
+  var vis = unitVisibleCats();
+  UNIT_CATS.forEach(function(c){
+    if(vis.indexOf(c.cat) === -1) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = c.label;
+    b.setAttribute("data-ucat", c.cat);
+    if(unitTab === c.cat) b.className = "on";
+    b.setAttribute("aria-pressed", unitTab === c.cat ? "true" : "false");
+    b.addEventListener("click", function(){
+      if(unitTab === c.cat) return;
+      unitTab = c.cat;
+      syncUnitSection();
+    });
+    unitTabsEl.appendChild(b);
+  });
+  unitTabsEl.style.display = vis.length > 1 ? "" : "none";
+}
+function buildUnitGrid(){
+  closeUnitPanel();
+  unitGrid.innerHTML = "";
+  unitProgEls = [];
+  var cat = unitTab || "common";
+  var list = unitTaxonomyFor(cat);
+  var lastHeading = null, taxList = null;
+  list.forEach(function(u){
+    if(cat === "common"){
+      if(u.heading !== lastHeading){
+        lastHeading = u.heading;
+        var group = list.filter(function(x){ return x.heading === u.heading; });
+        var groupN = QUESTIONS.filter(function(q){
+          return qCat(q) === "common" && group.some(function(x){ return x.name === qMajor(q); });
+        }).length;
+        var head = document.createElement("h3");
+        head.className = "tax-head";
+        head.innerHTML = esc(u.heading) +
+          '<span class="tax-range">大項目' + group.length + ' ・ ' + groupN + '問</span>';
+        unitGrid.appendChild(head);
+        taxList = document.createElement("div");
+        taxList.className = "tax-list";
+        unitGrid.appendChild(taxList);
+      }
+    } else if(!taxList){
+      var total = QUESTIONS.filter(function(q){ return qCat(q) === cat; }).length;
+      var shead = document.createElement("h3");
+      shead.className = "tax-head";
+      shead.innerHTML = esc(cat === "pt" ? "PT専門の項目" : "OT専門の項目") +
+        '<span class="tax-range">大項目' + list.length + ' ・ ' + total + '問</span>';
+      unitGrid.appendChild(shead);
+      taxList = document.createElement("div");
+      taxList.className = "tax-list";
+      unitGrid.appendChild(taxList);
+    }
+    var n = unitCatCount(cat, u.name);
+    var panel = null;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "tax-row"; btn.disabled = n === 0;
+    btn.innerHTML = '<span class="t-num" style="background:' + u.color + '">' + esc(u.num) + '</span>' +
+      '<span class="t-main"><span class="t-name">' + esc(u.name) + '</span>' +
+      '<span class="t-sub">中項目' + u.subs.length + ' ・ ' + (n ? n + "問収録" : "収録なし") + '</span>' +
+      (n ? '<span class="t-prog"><span class="t-bar"><i></i></span><span class="t-prog-num">解いた 0／0問</span></span>' : '') + '</span>' +
+      (n ? '<span class="t-arr" aria-hidden="true">›</span>' : '');
+    btn.addEventListener("click", function(){ toggleUnitPanel(cat, u, btn, panel); });
+    taxList.appendChild(btn);
+    if(n){
+      var progNum = btn.querySelector(".t-prog-num");
+      var progBar = btn.querySelector(".t-bar i");
+      if(progNum && progBar) unitProgEls.push({cat: cat, name: u.name, num: progNum, bar: progBar});
+      panel = document.createElement("div");
+      panel.className = "tax-panel";
+      panel.style.display = "none";
+      taxList.appendChild(panel);
+    }
+  });
+  renderUnitProgress();
+}
+function syncUnitSection(){
+  var vis = unitVisibleCats();
+  if(unitTab === null || vis.indexOf(unitTab) === -1) unitTab = unitDefaultCat();
+  var sig = vis.join(",") + "@" + unitTab;
+  if(sig !== unitBuiltSig){
+    unitBuiltSig = sig;
+    buildUnitTabs();
+    buildUnitGrid();
+  } else {
+    renderUnitProgress();
   }
-  var n = QUESTIONS.filter(function(q){ return qMajor(q)===u.name; }).length;
-  var panel = null;
-  var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "tax-row"; btn.disabled = n===0;
-  btn.innerHTML = '<span class="t-num" style="background:'+u.color+'">'+esc(u.num)+'</span>' +
-    '<span class="t-main"><span class="t-name">'+esc(u.name)+'</span>' +
-    '<span class="t-sub">中項目'+u.subs.length+' ・ '+(n ? n+"問収録" : "収録なし")+'</span>' +
-    (n ? '<span class="t-prog"><span class="t-bar"><i></i></span><span class="t-prog-num">解いた 0／0問</span></span>' : '') + '</span>' +
-    (n ? '<span class="t-arr" aria-hidden="true">›</span>' : '');
-  btn.addEventListener("click", function(){ toggleUnitPanel(u, btn, panel); });
-  taxList.appendChild(btn);
-  if(n){
-    var progNum = btn.querySelector(".t-prog-num");
-    var progBar = btn.querySelector(".t-bar i");
-    if(progNum && progBar) unitProgEls.push({name: u.name, num: progNum, bar: progBar});
-    panel = document.createElement("div");
-    panel.className = "tax-panel";
-    panel.style.display = "none";
-    taxList.appendChild(panel);
-  }
-});
+}
 
 /* 項目別: 進行度表示＋セクション内完結フロー（v11） */
 var KB_UNIT_QMAP = {};
 QUESTIONS.forEach(function(q){ KB_UNIT_QMAP[q[0]] = q; });
-function unitScopedPool(name, sub){
+function unitScopedPool(cat, name, sub){
   return QUESTIONS.filter(function(q){
-    return profileAllowsQuestion(q) && qMajor(q)===name && (!sub || sub==="all" || qSub(q)===sub);
+    return qCat(q) === cat && profileAllowsQuestion(q) && qMajor(q) === name && (!sub || sub === "all" || qSub(q) === sub);
   });
 }
-function unitProgress(name){
-  var total = unitScopedPool(name).length;
+function unitProgress(cat, name){
+  var total = unitScopedPool(cat, name).length;
   var seen = {}, done = 0;
   studyHistory.forEach(function(h){
     if(!h || seen[h.code]) return;
     var q = KB_UNIT_QMAP[h.code];
-    if(q && qMajor(q)===name && profileAllowsQuestion(q)){ seen[h.code] = 1; done++; }
+    if(q && qCat(q) === cat && qMajor(q) === name && profileAllowsQuestion(q)){ seen[h.code] = 1; done++; }
   });
   return {done: done, total: total};
 }
 function renderUnitProgress(){
   unitProgEls.forEach(function(e){
-    var p = unitProgress(e.name);
+    var p = unitProgress(e.cat, e.name);
     e.num.textContent = "解いた " + p.done + "／" + p.total + "問";
     e.bar.style.width = p.total ? Math.round(p.done / p.total * 100) + "%" : "0%";
   });
@@ -15392,23 +15540,23 @@ function closeUnitPanel(){
   if(arr) arr.textContent = "›";
   openUnitPanel = null;
 }
-function toggleUnitPanel(u, btn, panel){
+function toggleUnitPanel(cat, u, btn, panel){
   if(!panel) return;
   if(openUnitPanel && openUnitPanel.panel === panel){ closeUnitPanel(); return; }
   closeUnitPanel();
-  buildUnitPanel(u, panel);
+  buildUnitPanel(cat, u, panel);
   panel.style.display = "";
   btn.classList.add("open");
   var arr = btn.querySelector(".t-arr");
   if(arr) arr.textContent = "⌄";
   openUnitPanel = {panel: panel, btn: btn};
 }
-function buildUnitPanel(u, panel){
+function buildUnitPanel(cat, u, panel){
   var selSub = "all", selCount = randomCount, selMode = orderMode;
   panel.innerHTML =
     '<p class="chip-label">中項目</p><div class="chips tp-subs"></div>' +
     '<p class="chip-label">出題数</p><div class="seg tp-count">' +
-    [5,10,20,30,50].map(function(n){ return '<button type="button" data-n="'+n+'">'+n+'問</button>'; }).join("") +
+    [5,10,20,30,50].map(function(n){ return '<button type="button" data-n="' + n + '">' + n + '問</button>'; }).join("") +
     '</div>' +
     '<p class="chip-label">出題方式</p><div class="seg tp-order">' +
     '<button type="button" data-o="random">ランダム</button>' +
@@ -15423,7 +15571,7 @@ function buildUnitPanel(u, panel){
   function refreshPanel(){
     subBox.innerHTML = "";
     ["all"].concat(u.subs).forEach(function(sn){
-      var c = unitScopedPool(u.name, sn).length;
+      var c = unitScopedPool(cat, u.name, sn).length;
       var b = document.createElement("button");
       b.type = "button";
       b.className = "chip" + (selSub === sn ? " on" : "");
@@ -15438,7 +15586,7 @@ function buildUnitPanel(u, panel){
     orderSeg.querySelectorAll("button").forEach(function(b){
       b.classList.toggle("on", b.getAttribute("data-o") === selMode);
     });
-    var n = unitScopedPool(u.name, selSub).length;
+    var n = unitScopedPool(cat, u.name, selSub).length;
     countText.textContent = "該当 " + n + "問" +
       (n > selCount ? (selMode === "sequential" ? "（番号順に" + selCount + "問出題）" : "（ランダムに" + selCount + "問出題）") : "");
     startBtn.disabled = n === 0;
@@ -15450,14 +15598,15 @@ function buildUnitPanel(u, panel){
     b.addEventListener("click", function(){ selMode = b.getAttribute("data-o"); refreshPanel(); });
   });
   startBtn.addEventListener("click", function(){
-    var pool = unitScopedPool(u.name, selSub);
+    var pool = unitScopedPool(cat, u.name, selSub);
     var list = (selMode === "sequential" ? pool.slice() : shuffle(pool)).slice(0, selCount);
     if(!list.length) return;
-    startQuiz(list, u.name + (selSub !== "all" ? " " + selSub : ""), "random");
+    var label = (cat === "pt" ? "PT専門 " : (cat === "ot" ? "OT専門 " : "")) + u.name + (selSub !== "all" ? " " + selSub : "");
+    startQuiz(list, label, "random");
   });
   refreshPanel();
 }
-renderUnitProgress();
+syncUnitSection();
 
 document.querySelectorAll(".year-card").forEach(function(c){
   c.addEventListener("click", function(){ setFilter(c.getAttribute("data-year"), "all", "all"); show("menu"); });
@@ -16022,6 +16171,20 @@ function updateBookmarkBtn(){
   b.setAttribute("aria-pressed", on ? "true" : "false");
   b.textContent = on ? "★ 後で見返す（登録済み）" : "☆ 後で見返す";
 }
+/* ===== 問題ごとの自分用メモ: 入力のたびに端末（localStorage）へ自動保存する。
+   サーバー送信は一切しない。「記録をリセット」でも消えない（ブックマークと同じ扱い） ===== */
+function memoFirstLine(code){
+  var m = memos[code];
+  if(!m) return "";
+  var first = String(m).split("\n")[0];
+  return first.length > 40 ? first.slice(0, 40) + "…" : first;
+}
+function updateMemoField(){
+  var ta = $("q-memo-text");
+  if(!ta || !queue.length || !queue[qIndex]) return;
+  var v = memos[queue[qIndex][0]] || "";
+  if(ta.value !== v) ta.value = v;
+}
 function bookmarkQuestions(){
   return bookmarks.map(function(code){ return KB_UNIT_QMAP[code]; }).filter(function(q){ return !!q; });
 }
@@ -16045,9 +16208,11 @@ function renderBookmarkList(){
   list.forEach(function(q){
     var row = document.createElement("div");
     row.className = "review-row";
+    var memoSnip = memoFirstLine(q[0]);
     row.innerHTML = '<span class="mark" style="background:#b03a5b;color:#fff">★</span>' +
       '<span style="flex:1;min-width:0"><span class="r-t">' + esc(q[4]) + '</span><br>' +
-      '<span class="r-s">' + esc(qCodeLabel(q)) + ' ・ ' + esc(qMajor(q)) + ' / ' + esc(qSub(q)) + '</span></span>';
+      '<span class="r-s">' + esc(qCodeLabel(q)) + ' ・ ' + esc(qMajor(q)) + ' / ' + esc(qSub(q)) + '</span>' +
+      (memoSnip ? '<br><span class="r-s">📝 ' + esc(memoSnip) + '</span>' : '') + '</span>';
     var acts = document.createElement("span");
     acts.className = "bm-acts";
     var solve = document.createElement("button");
@@ -16071,6 +16236,13 @@ function renderBookmarkList(){
 $("q-bookmark").addEventListener("click", function(){
   var q = queue[qIndex];
   if(q) toggleBookmark(q[0]);
+});
+$("q-memo-text").addEventListener("input", function(){
+  var q = queue[qIndex];
+  if(!q) return;
+  var v = this.value;
+  if(v) memos[q[0]] = v; else delete memos[q[0]];
+  saveState();
 });
 $("set-bookmark").addEventListener("click", function(){ show("bookmark"); });
 $("bm-back").addEventListener("click", function(){ show("menu"); });
@@ -16105,6 +16277,7 @@ function renderQuestion(){
   $("q-text").textContent = q[4];
   $("q-report").href = reportUrlFor(q[0]);
   updateBookmarkBtn();
+  updateMemoField();
   var fig = FIGURES[q[0]];
   $("q-figure").style.display = fig ? "" : "none";
   if(fig){ $("q-figure-img").src = fig.src; $("q-figure-img").alt = fig.alt; }
