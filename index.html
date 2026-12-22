@@ -781,7 +781,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v20 beta（全6,300問・演習改善）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v21 beta（全6,300問・演習改善）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -13898,6 +13898,19 @@ var TAGS = {
 "ot-41p-49":["地域作業療法", "精神保健福祉制度", ["精神保健福祉センター", "精神保健福祉法"]],
 "ot-41p-50":["地域作業療法", "精神保健福祉制度", ["精神保健福祉法", "社会復帰施設", "小規模作業所"]]
 };
+/* 問題コードの表示ラベル。
+   第45回以降は従来どおり（例: 第61回 a-51 / 第61回 pt-61a-1）。
+   第44〜41回は旧形式（午前冊子=専門100問・午後冊子=共通100問）でコードの a/p が
+   現行の午前/午後と対応しないため、a/p を出さず「第○回・区分 問N」と表示する。
+   専門は a-1〜50=問1〜50、p-1〜50=問51〜100（午前冊子の通し番号）。 */
+function qCodeLabel(q){
+  if(q[1] >= 45) return "第" + q[1] + "回 " + q[0].replace(/^\d+/, "");
+  var m = q[0].match(/^(?:(pt|ot)-)?\d+([ap])-(\d+)$/);
+  if(!m) return "第" + q[1] + "回 " + q[0];
+  var cat = m[1] === "pt" ? "PT専門" : (m[1] === "ot" ? "OT専門" : "共通");
+  var num = parseInt(m[3], 10) + (m[1] && m[2] === "p" ? 50 : 0);
+  return "第" + q[1] + "回・" + cat + " 問" + num;
+}
 function qMajor(q){ return (TAGS[q[0]] || [q[2]])[0]; }
 function qSub(q){ return (TAGS[q[0]] || [null,q[3]])[1]; }
 function qKeywords(q){ return (TAGS[q[0]] || [null,null,[]])[2]; }
@@ -14982,7 +14995,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v20";
+var KB_APP_VERSION = "v21";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16034,7 +16047,7 @@ function renderBookmarkList(){
     row.className = "review-row";
     row.innerHTML = '<span class="mark" style="background:#b03a5b;color:#fff">★</span>' +
       '<span style="flex:1;min-width:0"><span class="r-t">' + esc(q[4]) + '</span><br>' +
-      '<span class="r-s">第' + q[1] + '回 ' + esc(q[0].replace(/^\d+/,"")) + ' ・ ' + esc(qMajor(q)) + ' / ' + esc(qSub(q)) + '</span></span>';
+      '<span class="r-s">' + esc(qCodeLabel(q)) + ' ・ ' + esc(qMajor(q)) + ' / ' + esc(qSub(q)) + '</span></span>';
     var acts = document.createElement("span");
     acts.className = "bm-acts";
     var solve = document.createElement("button");
@@ -16084,7 +16097,7 @@ function renderQuestion(){
   $("q-count").textContent = (qIndex+1) + " / " + queue.length;
   $("q-progress").style.width = (qIndex/queue.length*100) + "%";
   $("q-meta").innerHTML =
-    '<span class="tag">第'+q[1]+'回 '+esc(q[0].replace(/^\d+/,""))+'</span>' +
+    '<span class="tag">'+esc(qCodeLabel(q))+'</span>' +
     '<span class="tag">'+esc(qMajor(q))+'</span>' +
     '<span class="tag">'+esc(qSub(q))+'</span>' +
     '<span class="tag">'+esc(q[3])+'</span>' +
@@ -16489,7 +16502,7 @@ function renderResult(){
   $("result-list").innerHTML = sessionResults.map(function(r){
     return '<div class="review-row"><span class="mark '+(r.correct?"ok":"ng")+'">'+(r.correct?"○":"×")+'</span>' +
       '<span><span class="r-t">'+esc(r.q[4])+'</span><br>' +
-      '<span class="r-s">第'+r.q[1]+'回 '+esc(r.q[0].replace(/^\d+/,""))+' ・ '+esc(qMajor(r.q))+' / '+esc(qSub(r.q))+' ・ '+esc(r.q[3])+'</span></span></div>';
+      '<span class="r-s">'+esc(qCodeLabel(r.q))+' ・ '+esc(qMajor(r.q))+' / '+esc(qSub(r.q))+' ・ '+esc(r.q[3])+'</span></span></div>';
   }).join("");
   $("result-retry-wrong").style.display = (correct < total) ? "" : "none";
   show("result");
@@ -16598,7 +16611,7 @@ function renderReport(){
       if(!q || !profileAllowsQuestion(q)) return "";
       return '<div class="review-row"><span class="mark ng">×</span>' +
         '<span><span class="r-t">'+esc(q[4])+'</span><br>' +
-        '<span class="r-s">第'+q[1]+'回 '+esc(q[0].replace(/^\d+/,""))+' ・ '+esc(qMajor(q))+' / '+esc(qSub(q))+' ・ 戻る単元：'+esc(q[6])+'</span></span></div>';
+        '<span class="r-s">'+esc(qCodeLabel(q))+' ・ '+esc(qMajor(q))+' / '+esc(qSub(q))+' ・ 戻る単元：'+esc(q[6])+'</span></span></div>';
     }).join("");
     $("rep-retry").style.display = "";
   } else {
@@ -16715,7 +16728,7 @@ function renderDrillItem(){
   var item = drillQueue[drillIdx], q = item.q;
   drillChecked = false;
   $("drill-meta").innerHTML =
-    '<span class="tag">第'+q[1]+'回 '+esc(q[0].replace(/^\d+/,""))+'</span>' +
+    '<span class="tag">'+esc(qCodeLabel(q))+'</span>' +
     '<span class="tag">'+esc(qMajor(q))+'</span>' +
     '<span class="tag">'+esc(qSub(q))+'</span>';
   var fig = FIGURES[q[0]];
