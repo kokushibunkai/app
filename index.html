@@ -274,6 +274,24 @@ p{line-height:1.7}
 }
 .bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button.on{color:var(--accent)}
+
+/* ホーム: 目次タブ（ジャンプナビ）。上部に張り付く横スクロールのチップ列 */
+.home-toc{
+  position:sticky; top:6px; z-index:30;
+  display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto;
+  padding:7px 8px; margin:0 0 14px;
+  background:var(--surface); border:1px solid var(--line); border-radius:999px;
+  box-shadow:var(--shadow);
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.home-toc::-webkit-scrollbar{display:none}
+.home-toc button{
+  flex:0 0 auto; border:1px solid var(--line); background:var(--surface2);
+  color:var(--sub); font-weight:700; font-size:.78rem; line-height:1.2;
+  padding:7px 12px; border-radius:999px; white-space:nowrap; cursor:pointer;
+}
+.home-toc button.on{background:var(--navy); border-color:var(--navy); color:#fff}
+#view-home .sec[id], #view-home .card[id]{scroll-margin-top:72px}
 :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 
 /* home-screen guide */
@@ -408,6 +426,16 @@ p{line-height:1.7}
       </span>
       <button class="p-btn" type="button" id="btn-profile-home">設定する</button>
     </div>
+    <nav class="home-toc" id="home-toc" aria-label="ホームの目次">
+      <button type="button" data-toc="home-sec-start">とりあえず1問</button>
+      <button type="button" data-toc="home-sec-today">今日の5問</button>
+      <button type="button" data-toc="home-sec-unit">項目別に解く</button>
+      <button type="button" data-toc="home-sec-drill">分解ドリル</button>
+      <button type="button" data-toc="home-sec-learn">単語帳・筋肉ノート</button>
+      <button type="button" data-toc="home-sec-year">年度別に解く</button>
+      <button type="button" data-toc="home-sec-consult">質問・相談</button>
+      <button type="button" data-toc="home-sec-feedback">要望・報告</button>
+    </nav>
     <div class="hero">
       <div class="kicker">第62回 PT・OT国家試験まで</div>
       <div class="days"><span>あと</span><b id="count-days">–</b><span>日</span></div>
@@ -426,7 +454,7 @@ p{line-height:1.7}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-start">
       <div class="card today-card">
         <div class="today-num one"><div><b>1</b><br><span>問</span></div></div>
         <div style="flex:1; min-width:0">
@@ -436,7 +464,7 @@ p{line-height:1.7}
           <button class="btn" id="btn-one" type="button">とりあえず1問を解く</button>
         </div>
       </div>
-      <div class="card today-card">
+      <div class="card today-card" id="home-sec-today">
         <div class="today-num"><div><b>5</b><br><span>問</span></div></div>
         <div style="flex:1; min-width:0">
           <span class="tag accent">今日の5問</span>
@@ -447,7 +475,7 @@ p{line-height:1.7}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-drill">
       <button class="drill-card" type="button" id="btn-drill-home">
         <span style="flex:1; min-width:0">
           <span class="tag free" id="drill-home-badge">無料お試し10問</span>
@@ -459,13 +487,13 @@ p{line-height:1.7}
       </button>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-unit">
       <div class="sec-head"><h2>出題基準の項目別に解く</h2><span class="small">令和6年版 ・ 大項目21 × 中項目119</span></div>
       <p class="small" style="margin:0 0 4px">厚生労働省「理学療法士作業療法士国家試験出題基準（令和6年版）」専門基礎分野の項目で分けています。大項目を選ぶと、中項目まで絞って解けます。</p>
       <div id="unit-grid"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-year">
       <div class="sec-head"><h2>年度別に解く</h2></div>
       <div class="grid2">
         <button class="year-card" type="button" data-year="61">
@@ -547,7 +575,7 @@ p{line-height:1.7}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-consult">
       <div class="sec-head"><h2>質問・相談はこちら</h2></div>
       <div class="link-row">
         <a class="ext-link" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener">
@@ -565,7 +593,7 @@ p{line-height:1.7}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-learn">
       <div class="sec-head"><h2>調べる・覚える</h2></div>
       <div class="grid2">
         <button class="year-card" type="button" id="btn-word-home">
@@ -579,7 +607,7 @@ p{line-height:1.7}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" id="home-sec-feedback">
       <div class="sec-head"><h2>開発者への要望・不具合報告</h2></div>
       <div class="card">
         <p style="margin:0 0 10px">使ってみた感想、ほしい機能、問題や解説の誤りの報告を送れます。個人情報（名前・学校名・連絡先など）は書かずに送ってください。</p>
@@ -599,6 +627,7 @@ p{line-height:1.7}
     <p class="source">
       出典：問題は厚生労働省「第61回〜第51回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第51回まで午前・午後の共通問題100問ずつ、全3,300問を収録しています。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.1</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -616,8 +645,8 @@ p{line-height:1.7}
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-random">
-      <span class="n" style="background:var(--teal)">10</span>
-      <span><h3>ランダム10問</h3><p id="set-random-note">全3,300問からランダムに出題・時間配分チェック付き</p></span>
+      <span class="n" id="set-random-count" style="background:var(--teal)">10</span>
+      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">全3,300問からランダムに出題・時間配分チェック付き</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-timeattack">
@@ -666,6 +695,14 @@ p{line-height:1.7}
         <div class="chips" id="unit-chips"></div>
         <p class="chip-label" id="sub-label" style="display:none">中項目</p>
         <div class="chips" id="sub-chips"></div>
+        <p class="chip-label">出題数（ランダム出題）</p>
+        <div class="seg" id="count-seg" role="group" aria-label="出題数">
+          <button type="button" data-n="5">5問</button>
+          <button type="button" data-n="10" class="on">10問</button>
+          <button type="button" data-n="20">20問</button>
+          <button type="button" data-n="30">30問</button>
+          <button type="button" data-n="50">50問</button>
+        </div>
         <p class="small" id="filter-count" style="margin:14px 0 10px"></p>
         <button class="btn block" type="button" id="btn-filtered">この条件で解く</button>
       </div>
@@ -811,7 +848,7 @@ p{line-height:1.7}
     </div>
 
     <div class="sec">
-      <div class="sec-head"><h2>10問の時間配分</h2><span class="small">解説を読む時間は除く</span></div>
+      <div class="sec-head"><h2>時間配分</h2><span class="small">解説を読む時間は除く</span></div>
       <div class="card" id="rep-time"></div>
     </div>
 
@@ -861,6 +898,11 @@ p{line-height:1.7}
     <div id="word-list-wrap">
       <input class="kb-search" id="word-q" type="search" placeholder="用語・略語で検索（例：SLTA、FIM）">
       <select class="kb-select" id="word-cat" aria-label="分類で絞り込み"></select>
+      <select class="kb-select" id="word-sort" aria-label="並べ替え">
+        <option value="">並べ替え：シート順</option>
+        <option value="freq">頻出度順（多い順）</option>
+        <option value="name">名前順（五十音順）</option>
+      </select>
       <button class="btn ghost block" type="button" id="word-hide" style="margin-bottom:14px">単語帳モード：意味を隠す</button>
       <div id="word-list"></div>
     </div>
@@ -873,6 +915,11 @@ p{line-height:1.7}
     <div id="muscle-list-wrap">
       <input class="kb-search" id="muscle-q" type="search" placeholder="筋名・英語名で検索（例：棘上筋、supraspinatus）">
       <select class="kb-select" id="muscle-part" aria-label="部位で絞り込み"></select>
+      <select class="kb-select" id="muscle-sort" aria-label="並べ替え">
+        <option value="">並べ替え：シート順</option>
+        <option value="freq">頻出度順（多い順）</option>
+        <option value="name">名前順（五十音順）</option>
+      </select>
       <div id="muscle-list"></div>
     </div>
     <div id="muscle-detail" style="display:none"></div>
@@ -7854,7 +7901,47 @@ function refreshHome(){
 
 /* ビュー切替 */
 var VIEWS = ["home","menu","quiz","result","drill","report","word","muscle"];
+var currentView = "home";
+/* ホーム目次タブ: タップで該当セクションへスムーズスクロール＋現在位置ハイライト */
+(function(){
+  var toc = $("home-toc");
+  if(!toc) return;
+  var chips = Array.prototype.slice.call(toc.querySelectorAll("button[data-toc]"));
+  function setOn(id){
+    chips.forEach(function(c){
+      var on = c.getAttribute("data-toc") === id;
+      c.classList.toggle("on", on);
+      if(on){
+        var target = c.offsetLeft - (toc.clientWidth - c.offsetWidth) / 2;
+        target = Math.max(0, target);
+        if(toc.scrollTo) toc.scrollTo({left: target, behavior: "smooth"});
+        else toc.scrollLeft = target;
+      }
+    });
+  }
+  chips.forEach(function(c){
+    c.addEventListener("click", function(){
+      var el = $(c.getAttribute("data-toc"));
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+      setOn(c.getAttribute("data-toc"));
+    });
+  });
+  if("IntersectionObserver" in window){
+    var seen = {};
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting; });
+      for(var i = 0; i < chips.length; i++){
+        if(seen[chips[i].getAttribute("data-toc")]){ setOn(chips[i].getAttribute("data-toc")); break; }
+      }
+    }, {rootMargin: "-30% 0px -60% 0px", threshold: 0});
+    chips.forEach(function(c){
+      var el = $(c.getAttribute("data-toc"));
+      if(el) io.observe(el);
+    });
+  }
+})();
 function show(view){
+  currentView = view;
   VIEWS.forEach(function(v){ $("view-"+v).classList.toggle("on", v===view); });
   document.querySelectorAll(".bottom-nav button").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-tab")===view);
@@ -7907,20 +7994,7 @@ document.querySelectorAll(".year-card").forEach(function(c){
 /* フィルタ: 年度 × 大項目 × 中項目（出題基準） */
 var filterYear = "all", filterUnit = "all", filterSub = "all";
 var chipsBox = $("unit-chips");
-["all"].concat(TAXONOMY.map(function(u){return u.name;})).forEach(function(name){
-  var b = document.createElement("button");
-  b.type="button"; b.className="chip"; b.setAttribute("data-unit", name);
-  if(name==="all"){
-    b.textContent = "すべての大項目";
-  } else {
-    var u = TAXONOMY.filter(function(x){ return x.name===name; })[0];
-    var n = QUESTIONS.filter(function(q){ return qMajor(q)===name; }).length;
-    b.innerHTML = esc(u.num+" "+name) + '<span class="cnt">'+(n ? n+"問" : "収録なし")+'</span>';
-    b.disabled = n===0;
-  }
-  b.addEventListener("click", function(){ setFilter(filterYear, name, "all"); });
-  chipsBox.appendChild(b);
-});
+/* 大項目チップは renderUnitChips() が区分・年度フィルターに連動して描く */
 document.querySelectorAll("#year-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setFilter(b.getAttribute("data-y"), filterUnit, filterSub); });
 });
@@ -7937,6 +8011,39 @@ function profileAllowsQuestion(q){
   var only = profileSpecialCat(), cat = qCat(q);
   return !only || cat==="common" || cat===only;
 }
+
+/* ランダム出題数: 選択を端末に保存し、次回も同じ出題数で始まる */
+var RANDOM_COUNT_KEY = "kokushi-bunkai-random-count-v1";
+var RANDOM_COUNTS = [5, 10, 20, 30, 50];
+var randomCount = 10;
+try{
+  var savedRc = parseInt(localStorage.getItem(RANDOM_COUNT_KEY), 10);
+  if(RANDOM_COUNTS.indexOf(savedRc) >= 0) randomCount = savedRc;
+}catch(e){}
+function refreshFilterCount(){
+  var n = filteredQuestions().length;
+  var el = $("filter-count");
+  if(el) el.textContent = "該当 " + n + "問" + (n > randomCount ? "（ランダムに" + randomCount + "問出題）" : "");
+  var bf = $("btn-filtered");
+  if(bf) bf.disabled = n === 0;
+}
+function setRandomCount(n, skipSave){
+  if(RANDOM_COUNTS.indexOf(n) < 0) n = 10;
+  randomCount = n;
+  if(!skipSave){ try{ localStorage.setItem(RANDOM_COUNT_KEY, String(n)); }catch(e){} }
+  document.querySelectorAll("#count-seg button").forEach(function(b){
+    b.classList.toggle("on", parseInt(b.getAttribute("data-n"), 10) === n);
+  });
+  var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = "ランダム" + n + "問";
+  var countEl = $("set-random-count"); if(countEl) countEl.textContent = n;
+  var noteEl = $("set-random-note");
+  if(noteEl) noteEl.textContent = "全" + profilePool().length + "問からランダムに" + n + "問出題・時間配分チェック付き";
+  refreshFilterCount();
+}
+document.querySelectorAll("#count-seg button").forEach(function(b){
+  b.addEventListener("click", function(){ setRandomCount(parseInt(b.getAttribute("data-n"), 10)); });
+});
+setRandomCount(randomCount, true);
 function profilePool(list){
   return (list || QUESTIONS).filter(profileAllowsQuestion);
 }
@@ -7969,7 +8076,7 @@ function updateProfileScopeUI(){
   if(one) one.textContent = "第61回〜第51回の" + profileScopeLabel() + "、全" + pool.length + "問から1問出題。解いたら選択肢ごとの分解解説が見られます。";
   var setOne = $("set-one-note"); if(setOne) setOne.textContent = "全" + pool.length + "問から1問だけ。スキップもできます";
   var setToday = $("set-today-note"); if(setToday) setToday.textContent = "日付で決まる今日のセット（全" + pool.length + "問から日替わり）";
-  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "全" + pool.length + "問からランダムに出題・時間配分チェック付き";
+  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "全" + pool.length + "問からランダムに" + randomCount + "問出題・時間配分チェック付き";
   var setAll = $("set-all-note"); if(setAll) setAll.textContent = "収録" + pool.length + "問をすべて解く";
   var setAllCount = $("set-all-count"); if(setAllCount) setAllCount.textContent = pool.length;
   document.querySelectorAll(".year-card").forEach(function(card){
@@ -7988,10 +8095,9 @@ function setCat(cat){
     b.classList.toggle("on", b.getAttribute("data-c")===cat);
   });
   updateProfileScopeUI();
+  renderUnitChips();
   renderSubChips();
-  var n = filteredQuestions().length;
-  $("filter-count").textContent = "該当 " + n + "問" + (n>10 ? "（ランダムに10問出題）" : "");
-  $("btn-filtered").disabled = n===0;
+  refreshFilterCount();
 }
 document.querySelectorAll("#cat-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setCat(b.getAttribute("data-c")); });
@@ -8003,6 +8109,31 @@ function filteredQuestions(){
            (filterYear==="all" || String(q[1])===filterYear) &&
            (filterUnit==="all" || qMajor(q)===filterUnit) &&
            (filterSub==="all" || qSub(q)===filterSub);
+  });
+}
+function unitCountFor(name){
+  return QUESTIONS.filter(function(q){
+    return profileAllowsQuestion(q) &&
+           (filterCat==="all" || qCat(q)===filterCat) &&
+           (filterYear==="all" || String(q[1])===filterYear) &&
+           qMajor(q)===name;
+  }).length;
+}
+function renderUnitChips(){
+  chipsBox.innerHTML = "";
+  ["all"].concat(TAXONOMY.map(function(u){return u.name;})).forEach(function(name){
+    var b = document.createElement("button");
+    b.type="button"; b.className="chip" + (filterUnit===name ? " on" : ""); b.setAttribute("data-unit", name);
+    if(name==="all"){
+      b.textContent = "すべての大項目";
+    } else {
+      var u = TAXONOMY.filter(function(x){ return x.name===name; })[0];
+      var n = unitCountFor(name);
+      b.innerHTML = esc(u.num+" "+name) + '<span class="cnt">'+(n ? n+"問" : "収録なし")+'</span>';
+      b.disabled = n===0 && filterUnit!==name;
+    }
+    b.addEventListener("click", function(){ setFilter(filterYear, name, "all"); });
+    chipsBox.appendChild(b);
   });
 }
 function renderSubChips(){
@@ -8034,10 +8165,9 @@ function setFilter(year, unit, sub){
   document.querySelectorAll("#unit-chips .chip").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-unit")===unit);
   });
+  renderUnitChips();
   renderSubChips();
-  var n = filteredQuestions().length;
-  $("filter-count").textContent = "該当 " + n + "問" + (n>10 ? "（ランダムに10問出題）" : "");
-  $("btn-filtered").disabled = n===0;
+  refreshFilterCount();
 }
 setFilter("all","all","all");
 if(profile && profile.role==="PT") setCat("pt");
@@ -8070,14 +8200,14 @@ $("btn-one").addEventListener("click", startOne);
 $("set-one").addEventListener("click", startOne);
 $("btn-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
-$("set-random").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "ランダム10問"); });
+$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()).slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
 $("set-timeattack").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "タイムアタック10問", "timeattack"); });
 $("set-all").addEventListener("click", function(){ startQuiz(shuffle(profilePool()), "全問チャレンジ"); });
 $("btn-filtered").addEventListener("click", function(){
-  var list = shuffle(filteredQuestions()).slice(0,10);
+  var list = shuffle(filteredQuestions()).slice(0, randomCount);
   var label = (filterYear==="all" ? "" : "第"+filterYear+"回 ") +
     (filterSub!=="all" ? filterSub : (filterUnit==="all" ? "演習" : filterUnit));
-  startQuiz(list, label.trim());
+  startQuiz(list, label.trim(), "random");
 });
 
 /* クイズ進行 */
@@ -8144,7 +8274,7 @@ function startQuiz(list, label, mode){
   window.__kbBypassScope = false;
   if(!list.length) return;
   queue = list; qIndex = 0; qLabel = label; quizMode = mode || "set"; sessionResults = [];
-  timedSet = (queue.length === 10 && quizMode !== "one");
+  timedSet = (quizMode !== "one") && (queue.length === 10 || (quizMode === "random" && queue.length >= 2));
   sessionTimeSec = 0; sessionTimeRecorded = false; sessionIsBest = false; sessionPrevBest = null;
   show("quiz");
   renderQuestion();
@@ -8308,8 +8438,12 @@ function renderResult(){
     pct>=40 ? "間違えた選択肢こそ伸びしろです。戻る単元から復習を。" :
               "まずは解説の「戻る単元」に戻って、土台から固めましょう。";
   var timeEl = $("result-time");
-  if(timedSet && total === 10){
-    var prev = timeRecords.length ? timeRecords[timeRecords.length-1] : null;
+  if(timedSet && (quizMode === "timeattack" ? total === 10 : total >= 2)){
+    var prev = null;
+    for(var ti = timeRecords.length-1; ti >= 0; ti--){
+      var tr = timeRecords[ti];
+      if(tr.mode !== "timeattack" && (tr.n || 10) === total){ prev = tr; break; }
+    }
     if(!sessionTimeRecorded && quizMode === "timeattack") sessionPrevBest = timeAttackBest();
     var prevBest = sessionPrevBest;
     var isBest = sessionIsBest;
@@ -8319,8 +8453,8 @@ function renderResult(){
       if(isBest) timeAttackBestRec = {date:dateKey(new Date()), totalSec:Math.round(sessionTimeSec*10)/10,
         avgSec:Math.round(sessionTimeSec/10*10)/10, label:qLabel, mode:"timeattack", correct:correct};
       timeRecords.push({date:dateKey(new Date()), totalSec:Math.round(sessionTimeSec*10)/10,
-        avgSec:Math.round(sessionTimeSec/10*10)/10, label:qLabel,
-        mode:(quizMode === "timeattack" ? "timeattack" : "timed"), correct:correct});
+        avgSec:Math.round(sessionTimeSec/total*10)/10, label:qLabel,
+        mode:(quizMode === "timeattack" ? "timeattack" : "timed"), correct:correct, n:total});
       timeRecords = timeRecords.slice(-20);
       saveState();
       updateTimeAttackNote();
@@ -8337,8 +8471,8 @@ function renderResult(){
         esc(bestText) + (isBest ? '<br><span class="best-badge">' + (prevBest ? "自己ベスト更新！" : "自己ベスト記録！") + '</span>' : "");
       if(isBest) setTimeout(function(){ celebrateCorrect(timeEl); }, 250);
     } else {
-      timeEl.textContent = "10問の解答時間：" + fmtSec(sessionTimeSec) +
-        "（1問あたり平均 " + (Math.round(sessionTimeSec/10*10)/10) + "秒）・" +
+      timeEl.textContent = total + "問の解答時間：" + fmtSec(sessionTimeSec) +
+        "（1問あたり平均 " + (Math.round(sessionTimeSec/total*10)/10) + "秒）・" +
         timeDiffText(sessionTimeSec, prev);
     }
   } else {
@@ -8386,17 +8520,21 @@ function renderReport(){
     : "今日の1アクション：今日の5問を解く";
   if(timeRecords.length){
     var latest = timeRecords[timeRecords.length-1];
-    var prevRec = timeRecords.length > 1 ? timeRecords[timeRecords.length-2] : null;
+    var prevRec = null;
+    for(var ri = timeRecords.length-2; ri >= 0; ri--){
+      var rr = timeRecords[ri];
+      if((rr.mode === "timeattack") === (latest.mode === "timeattack") && (rr.n || 10) === (latest.n || 10)){ prevRec = rr; break; }
+    }
     $("rep-time").innerHTML =
-      '<p style="margin:0"><b>直近：' + fmtSec(latest.totalSec) + '</b>（1問あたり平均 ' +
+      '<p style="margin:0"><b>直近：' + fmtSec(latest.totalSec) + '</b>（' + (latest.n || 10) + '問・1問あたり平均 ' +
       (Math.round(latest.avgSec*10)/10) + '秒）</p>' +
       '<p class="small" style="margin:6px 0 0">' + esc(timeDiffText(latest.totalSec, prevRec)) +
-      ' ランダム10問などの10問セットで計測します。</p>' +
+      ' ランダム出題（選んだ出題数）やタイムアタック10問で計測します。前回との比較は、同じ出題数の記録と比べます。</p>' +
       (function(){ var b = timeAttackBest(); return b ?
         '<p style="margin:10px 0 0"><b>⏱ タイムアタック自己ベスト：' + fmtSec(b.totalSec) + '</b>' +
         (isFinite(b.correct) ? '（' + b.correct + '/10問正解）' : '') + '</p>' : ''; })();
   } else {
-    $("rep-time").innerHTML = '<div class="empty"><b>まだ計測記録がありません</b>ランダム10問やタイムアタック10問を解くと、合計時間と1問あたり平均が出ます。</div>';
+    $("rep-time").innerHTML = '<div class="empty"><b>まだ計測記録がありません</b>ランダム出題やタイムアタック10問を解くと、合計時間と1問あたり平均が出ます。</div>';
   }
   var byDate = {};
   scopedHistory.forEach(function(h){
@@ -8721,7 +8859,7 @@ if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.s
     {id:"today",label:"今日の1アクション",el:todayWrap},
     {id:"mock",label:"模試の点数",el:null},
     {id:"wrong",label:"間違えた問題",el:secOf("rep-wrong")},
-    {id:"time",label:"10問の時間配分",el:secOf("rep-time")},
+    {id:"time",label:"時間配分",el:secOf("rep-time")},
     {id:"trend",label:"日別の正答率推移",el:secOf("rep-trend")},
     {id:"units",label:"大項目別の正答率",el:secOf("rep-units")},
     {id:"subs",label:"中項目別の正答率",el:secOf("rep-subs")},
@@ -8953,6 +9091,16 @@ var KB_MUSCLES=[["棘上筋", "supraspinatus muscle", "肩・回旋筋腱板", "
 
 /* ===== 国試分解単語帳・分解筋肉ノート ===== */
 var KB_HIDE = false;
+var KB_WORD_SORT = "";
+var KB_MUSCLE_SORT = "";
+function kbFreqNum(s){ var m = String(s || "").match(/\d+/); return m ? parseInt(m[0], 10) : 0; }
+function kbSortEntries(entries, mode, nameOf, freqOf){
+  if(mode === "freq"){
+    entries.sort(function(a, b){ return (kbFreqNum(freqOf(b)) - kbFreqNum(freqOf(a))) || (a.i - b.i); });
+  } else if(mode === "name"){
+    entries.sort(function(a, b){ return String(nameOf(a)).localeCompare(String(nameOf(b)), "ja") || (a.i - b.i); });
+  }
+}
 var KB_QMAP = null;
 function kbQmap(){
   if(!KB_QMAP){ KB_QMAP = {}; QUESTIONS.forEach(function(q){ KB_QMAP[q[0]] = q; }); }
@@ -9001,20 +9149,24 @@ function renderWords(){
   kbFillCats($("word-cat"), kbCats(KB_WORDS, 2));
   var kw = ($("word-q").value || "").toLowerCase(), cat = $("word-cat").value;
   var box = $("word-list"); box.innerHTML = "";
-  var n = 0;
+  var entries = [];
   KB_WORDS.forEach(function(w, i){
     if(cat && w[2] !== cat) return;
     if(kw && (w[0] + " " + (w[1]||"")).toLowerCase().indexOf(kw) < 0) return;
-    n++;
+    entries.push({w: w, i: i});
+  });
+  kbSortEntries(entries, KB_WORD_SORT, function(e){ return e.w[0]; }, function(e){ return e.w[5]; });
+  entries.forEach(function(e){
+    var w = e.w;
     var b = document.createElement("button");
     b.type = "button"; b.className = "kb-item";
     b.innerHTML = '<span class="kb-item-main"><b>' + esc(w[0]) + '</b>' +
       (w[1] ? ' <span class="tag">' + esc(w[1]) + '</span>' : '') +
       '<span class="kb-item-sub">' + esc(w[2]) + ' ／ 頻出度 ' + esc(w[5]) + '</span></span><span class="kb-rel-go">›</span>';
-    b.addEventListener("click", function(){ openWord(i); });
+    b.addEventListener("click", function(){ openWord(e.i); });
     box.appendChild(b);
   });
-  if(!n) box.innerHTML = '<p class="small">該当する用語がありません。</p>';
+  if(!entries.length) box.innerHTML = '<p class="small">該当する用語がありません。</p>';
   $("word-detail").style.display = "none";
   $("word-list-wrap").style.display = "";
 }
@@ -9047,19 +9199,23 @@ function renderMuscles(){
   kbFillParts($("muscle-part"), kbCats(KB_MUSCLES, 2));
   var kw = ($("muscle-q").value || "").toLowerCase(), part = $("muscle-part").value;
   var box = $("muscle-list"); box.innerHTML = "";
-  var n = 0;
+  var entries = [];
   KB_MUSCLES.forEach(function(m, i){
     if(part && m[2] !== part) return;
     if(kw && (m[0] + " " + (m[1]||"")).toLowerCase().indexOf(kw) < 0) return;
-    n++;
+    entries.push({m: m, i: i});
+  });
+  kbSortEntries(entries, KB_MUSCLE_SORT, function(e){ return e.m[0]; }, function(e){ return e.m[7]; });
+  entries.forEach(function(e){
+    var m = e.m;
     var b = document.createElement("button");
     b.type = "button"; b.className = "kb-item";
     b.innerHTML = '<span class="kb-item-main"><b>' + esc(m[0]) + '</b> <span class="small">' + esc(m[1]) + '</span>' +
       '<span class="kb-item-sub">' + esc(m[2]) + ' ／ ' + esc(m[5]) + ' ／ 頻出度 ' + esc(m[7]) + '</span></span><span class="kb-rel-go">›</span>';
-    b.addEventListener("click", function(){ openMuscle(i); });
+    b.addEventListener("click", function(){ openMuscle(e.i); });
     box.appendChild(b);
   });
-  if(!n) box.innerHTML = '<p class="small">該当する筋がありません。</p>';
+  if(!entries.length) box.innerHTML = '<p class="small">該当する筋がありません。</p>';
   $("muscle-detail").style.display = "none";
   $("muscle-list-wrap").style.display = "";
 }
@@ -9086,6 +9242,7 @@ $("btn-word-home").addEventListener("click", function(){ show("word"); });
 $("btn-muscle-home").addEventListener("click", function(){ show("muscle"); });
 $("word-q").addEventListener("input", renderWords);
 $("word-cat").addEventListener("change", renderWords);
+$("word-sort").addEventListener("change", function(){ KB_WORD_SORT = this.value; renderWords(); });
 $("word-hide").addEventListener("click", function(){
   KB_HIDE = !KB_HIDE;
   this.textContent = KB_HIDE ? "単語帳モード：意味を隠す（ON）" : "単語帳モード：意味を隠す";
@@ -9093,6 +9250,7 @@ $("word-hide").addEventListener("click", function(){
 });
 $("muscle-q").addEventListener("input", renderMuscles);
 $("muscle-part").addEventListener("change", renderMuscles);
+$("muscle-sort").addEventListener("change", function(){ KB_MUSCLE_SORT = this.value; renderMuscles(); });
 document.querySelectorAll("[data-kb-home]").forEach(function(b){
   b.addEventListener("click", function(){ show("home"); });
 });
