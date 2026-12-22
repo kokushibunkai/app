@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>国試分解 CE版｜臨床工学技士 国家試験対策</title>
+<meta name="description" content="臨床工学技士国家試験の過去問を、選択肢ごとに分解解説。国試分解 CE版（β版）。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23123c5e'/%3E%3Ctext x='32' y='36' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle' font-family='sans-serif'%3EKB%3C/text%3E%3Crect y='46' width='64' height='18' fill='%23f07f4a'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef2f5; --surface:#ffffff; --surface2:#f4f7f9;
+  --ink:#16232e; --sub:#5b6b77; --line:#d8e1e8;
+  --accent:#f07f4a; --accent-ink:#fff;
+  --navy:#123c5e; --teal:#0e7c7b;
+  --chip:#e8eff4; --sel-bg:#e3edf6;
+  --good:#177245; --good-bg:#e3f3e9;
+  --bad:#c0392b; --bad-bg:#fbe9e6;
+  --radius:18px;
+  --shadow:0 10px 28px rgba(18,44,70,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d151d; --surface:#16222d; --surface2:#1b2a37;
+    --ink:#eef4f8; --sub:#a7b8c4; --line:#2a3c4b;
+    --accent:#e86a33;
+    --navy:#7db3dd; --teal:#3fbdbb;
+    --chip:#1e303f; --sel-bg:#1e3a52;
+    --good:#5fce8f; --good-bg:#153325;
+    --bad:#ff9a8a; --bad-bg:#3a201c;
+    --shadow:0 10px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  background:var(--bg); color:var(--ink);
+  min-height:100vh; display:flex; flex-direction:column;
+}
+.wrap{width:100%; max-width:720px; margin:0 auto; padding:16px 14px 40px; flex:1; width:100%}
+
+/* ===== header ===== */
+header.top{
+  display:flex; align-items:center; gap:12px;
+  padding:14px 2px 6px;
+}
+.kb-badge{
+  flex:0 0 auto; width:52px; height:52px; border-radius:12px; overflow:hidden;
+  background:var(--navy); position:relative; box-shadow:var(--shadow);
+}
+.kb-badge .kb{
+  position:absolute; inset:0 0 13px; display:grid; place-items:center;
+  color:#fff; font-weight:900; font-size:1.25rem; letter-spacing:.02em;
+}
+.kb-badge .band{
+  position:absolute; left:0; right:0; bottom:0; height:13px;
+  background:var(--accent); color:#fff; font-size:.5rem; font-weight:700;
+  display:grid; place-items:center; letter-spacing:.05em;
+}
+header.top h1{font-size:1.3rem; font-weight:900; line-height:1.25}
+header.top h1 .ce{color:var(--accent)}
+header.top .sub{font-size:.78rem; color:var(--sub); margin-top:2px}
+.back-link{
+  display:inline-flex; align-items:center; gap:6px;
+  margin:10px 2px 0; padding:7px 13px; border-radius:999px;
+  background:var(--surface); border:1px solid var(--line);
+  color:var(--navy); font-size:.8rem; font-weight:700; text-decoration:none;
+  box-shadow:var(--shadow);
+}
+.back-link:active{transform:scale(.98)}
+
+/* ===== cards ===== */
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px 18px; margin-top:14px;
+}
+.note-card{
+  background:var(--surface2); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 16px; margin-top:14px; font-size:.82rem; line-height:1.7; color:var(--sub);
+}
+.note-card .beta{
+  display:inline-block; background:var(--teal); color:#fff; font-weight:900;
+  font-size:.7rem; padding:2px 9px; border-radius:999px; margin-bottom:6px; letter-spacing:.06em;
+}
+.note-card p+p{margin-top:4px}
+
+/* ===== buttons ===== */
+.btn{
+  display:block; width:100%; border:none; cursor:pointer;
+  background:var(--accent); color:var(--accent-ink);
+  font-family:inherit; font-weight:900; font-size:1rem;
+  padding:15px 18px; border-radius:14px; margin-top:16px;
+  box-shadow:var(--shadow);
+}
+.btn:active{transform:scale(.99)}
+.btn.ghost{
+  background:var(--surface); color:var(--navy); border:1px solid var(--line);
+}
+
+/* ===== start screen ===== */
+.start h2{font-size:1.15rem; font-weight:900; line-height:1.5}
+.start p{font-size:.9rem; line-height:1.8; color:var(--sub); margin-top:10px}
+.start .meta{
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;
+}
+.start .meta span{
+  background:var(--chip); color:var(--navy); font-size:.75rem; font-weight:700;
+  padding:5px 11px; border-radius:999px;
+}
+
+/* ===== quiz ===== */
+.progress-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:14px;
+}
+.progress-row .count{font-size:.82rem; font-weight:900; color:var(--navy)}
+.progress-row .score-mini{font-size:.78rem; color:var(--sub); font-weight:700}
+.progress-bar{height:8px; background:var(--chip); border-radius:99px; margin-top:8px; overflow:hidden}
+.progress-bar i{display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .3s ease}
+.q-meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+.q-meta .tag{
+  font-size:.7rem; font-weight:700; padding:3px 9px; border-radius:999px;
+  background:var(--chip); color:var(--navy);
+}
+.q-meta .tag.theme{background:var(--sel-bg)}
+.q-text{
+  font-size:1.02rem; font-weight:700; line-height:1.8; white-space:pre-wrap;
+}
+.q-note{font-size:.76rem; color:var(--sub); margin-top:10px; line-height:1.6}
+.choices{display:grid; gap:10px; margin-top:16px}
+.choice{
+  display:flex; gap:11px; align-items:flex-start; text-align:left; width:100%;
+  background:var(--surface); border:2px solid var(--line); border-radius:14px;
+  padding:13px 14px; cursor:pointer; font-family:inherit; color:var(--ink);
+  font-size:.95rem; line-height:1.65;
+}
+.choice .letter{
+  flex:0 0 auto; width:30px; height:30px; border-radius:9px;
+  background:var(--chip); color:var(--navy);
+  display:grid; place-items:center; font-weight:900; font-size:.88rem; margin-top:1px;
+}
+.choice:disabled{cursor:default; opacity:1}
+.choice.is-correct{border-color:var(--good); background:var(--good-bg)}
+.choice.is-correct .letter{background:var(--good); color:#fff}
+.choice.is-wrong{border-color:var(--bad); background:var(--bad-bg)}
+.choice.is-wrong .letter{background:var(--bad); color:#fff}
+.choice.is-dim{opacity:.75}
+.choice .mark{margin-left:auto; flex:0 0 auto; font-weight:900; font-size:1rem; padding-left:8px}
+.choice.is-correct .mark{color:var(--good)}
+.choice.is-wrong .mark{color:var(--bad)}
+
+.verdict{
+  margin-top:16px; padding:13px 16px; border-radius:14px; font-weight:900; font-size:1.05rem;
+  display:none;
+}
+.verdict.show{display:block}
+.verdict.ok{background:var(--good-bg); color:var(--good)}
+.verdict.ng{background:var(--bad-bg); color:var(--bad)}
+
+.explain{display:none; margin-top:14px}
+.explain.show{display:block}
+.explain h3{font-size:.9rem; font-weight:900; color:var(--navy); margin-bottom:10px}
+.exp-item{
+  display:flex; gap:10px; padding:10px 12px; border-radius:12px;
+  background:var(--surface2); margin-bottom:8px; font-size:.86rem; line-height:1.7;
+}
+.exp-item .e-letter{
+  flex:0 0 auto; width:24px; height:24px; border-radius:7px;
+  background:var(--chip); color:var(--navy);
+  display:grid; place-items:center; font-weight:900; font-size:.75rem; margin-top:2px;
+}
+.exp-item.correct{background:var(--good-bg)}
+.exp-item.correct .e-letter{background:var(--good); color:#fff}
+.frame{
+  margin-top:14px; border:1px solid var(--line); border-radius:14px; overflow:hidden;
+}
+.frame dl{display:grid}
+.frame .row{padding:11px 14px; font-size:.86rem; line-height:1.7}
+.frame .row + .row{border-top:1px solid var(--line)}
+.frame dt{font-weight:900; font-size:.76rem; color:var(--teal); letter-spacing:.04em; margin-bottom:3px}
+.frame dd{color:var(--ink)}
+.verify-note{
+  margin-top:12px; font-size:.74rem; color:var(--sub); line-height:1.6;
+  background:var(--surface2); border-radius:10px; padding:9px 12px;
+}
+
+/* ===== result ===== */
+.result-score{text-align:center; padding:8px 0 2px}
+.result-score .big{font-size:2.4rem; font-weight:900; color:var(--navy)}
+.result-score .big small{font-size:1.1rem; color:var(--sub)}
+.result-score p{font-size:.88rem; color:var(--sub); margin-top:6px}
+.result-list{margin-top:16px; display:grid; gap:8px}
+.result-item{
+  display:flex; align-items:center; gap:10px; padding:11px 13px;
+  background:var(--surface2); border-radius:12px; font-size:.85rem;
+}
+.result-item .r-mark{font-weight:900; font-size:1rem; flex:0 0 auto; width:22px; text-align:center}
+.result-item .r-mark.ok{color:var(--good)}
+.result-item .r-mark.ng{color:var(--bad)}
+.result-item .r-theme{font-weight:700}
+.result-item .r-code{color:var(--sub); font-size:.74rem; margin-left:auto; flex:0 0 auto}
+
+/* ===== footer ===== */
+footer{
+  max-width:720px; width:100%; margin:0 auto; padding:0 14px 28px;
+  font-size:.72rem; color:var(--sub); line-height:1.8;
+}
+footer .src{border-top:1px solid var(--line); padding-top:14px}
+footer a{color:var(--navy)}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kb-badge" aria-hidden="true"><span class="kb">KB</span><span class="band">国試分解</span></div>
+    <div>
+      <h1>国試分解 <span class="ce">CE版</span></h1>
+      <div class="sub">臨床工学技士 国家試験対策</div>
+    </div>
+  </header>
+  <a class="back-link" href="https://kokushibunkai.com/">← PT/OT版トップへ</a>
+
+  <!-- ===== スタート画面 ===== -->
+  <section id="screen-start">
+    <div class="note-card">
+      <span class="beta">β版</span>
+      <p>現在は<strong>第39回 午前 1〜5問のみ収録</strong>しています（順次追加予定）。</p>
+      <p>解説は随時見直し・更新しています。一部の解説には確認中の項目があり、該当する問題には注記を付けています。</p>
+    </div>
+    <div class="card start">
+      <h2>過去問を、選択肢ごとに分解して解く。</h2>
+      <p>1問ずつ出題し、選択肢をタップするとその場で正誤と、選択肢ごとの分解解説（戻る単元／絞る範囲／派生知識）が表示されます。選択肢の並びは毎回シャッフルされます。</p>
+      <div class="meta">
+        <span>第39回（2026年3月実施）</span>
+        <span>午前 1〜5問</span>
+        <span>全5問</span>
+        <span>五肢択一</span>
+      </div>
+      <button class="btn" id="btn-start" type="button">演習をはじめる</button>
+    </div>
+  </section>
+
+  <!-- ===== 問題画面 ===== -->
+  <section id="screen-quiz" class="hidden">
+    <div class="progress-row">
+      <span class="count" id="q-count"></span>
+      <span class="score-mini" id="q-score"></span>
+    </div>
+    <div class="progress-bar"><i id="q-bar" style="width:0%"></i></div>
+    <div class="card">
+      <div class="q-meta" id="q-meta"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-note hidden" id="q-note"></div>
+      <div class="choices" id="q-choices"></div>
+      <div class="verdict" id="q-verdict"></div>
+      <div class="explain" id="q-explain">
+        <h3>選択肢ごとの分解解説</h3>
+        <div id="q-exp-list"></div>
+        <div class="frame">
+          <dl>
+            <div class="row"><dt>戻る単元</dt><dd id="q-unit"></dd></div>
+            <div class="row"><dt>絞る範囲</dt><dd id="q-scope"></dd></div>
+            <div class="row"><dt>派生知識</dt><dd id="q-plus"></dd></div>
+          </dl>
+        </div>
+        <div class="verify-note hidden" id="q-verify"></div>
+      </div>
+      <button class="btn hidden" id="btn-next" type="button">次の問題へ</button>
+    </div>
+  </section>
+
+  <!-- ===== 結果画面 ===== -->
+  <section id="screen-result" class="hidden">
+    <div class="card">
+      <div class="result-score">
+        <div class="big"><span id="r-score">0</span><small> / 5問</small></div>
+        <p id="r-msg"></p>
+      </div>
+      <div class="result-list" id="r-list"></div>
+      <button class="btn" id="btn-retry" type="button">もう一度解く</button>
+      <a class="btn ghost" href="https://kokushibunkai.com/" style="text-align:center; text-decoration:none;">PT/OT版トップへ</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="src">
+    <p>出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回臨床工学技士国家試験（2026年3月1日実施）の午前問題です。解説は国試分解による自作です。</p>
+    <p>国試分解 CE版（β版）｜ <a href="https://kokushibunkai.com/">国試分解（PT/OT版）</a></p>
+  </div>
+</footer>
+
+<!-- ===== 問題データ（将来追加分もここに足していく） ===== -->
+<script type="application/json" id="kb-data">
+[
+  {
+    "コード": "ce-39a-1",
+    "問題文": "患者の権利について誤っているのはどれか。",
+    "正答": "3",
+    "注記": "",
+    "図の有無": "なし",
+    "大分類": "医学概論",
+    "中分類": "公衆衛生学・医療倫理",
+    "テーマ": "患者の権利",
+    "反映状態": "未反映",
+    "選択肢": [
+      "患者は担当医師、病院を自由に選択できる。",
+      "リスボン宣言で患者の権利が謳われている。",
+      "患者の死後、その配偶者は診療情報を自由に閲覧できる。",
+      "健康保険料を支払っていない人も適切な医療をうけられる。",
+      "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。"
+    ],
+    "解説": [
+      "正しい記述。患者には医療機関や担当医師を選択する自由があり、誤りではない。",
+      "正しい記述。患者の権利は1981年の世界医師会リスボン宣言で謳われている。",
+      "誤った記述（これが正答）。遺族への診療情報の提供は、請求に基づき所定の手続きを経て行われるもので、「自由に閲覧」できるわけではない。患者本人の生前の意思や名誉への配慮も必要とされる。",
+      "正しい記述。保険料の支払いの有無によって、適切な医療を受ける権利そのものが否定されるわけではない。",
+      "正しい記述。判断能力のある患者には自己決定権があり、医師が必要と判断した治療であっても本人が拒否できる。"
+    ],
+    "戻る単元": "医学概論（患者の権利・医療倫理）",
+    "絞る範囲": "リスボン宣言の内容と、遺族への診療情報提供の手続き",
+    "派生知識": "ヘルシンキ宣言は医学研究の倫理原則であり、患者の権利全般を謳ったリスボン宣言と区別する。診療情報の提供では、遺族の範囲（配偶者・子・父母など）と請求手続きが論点になる。",
+    "キーワード": "患者の権利,リスボン宣言,自己決定権,診療情報の提供,遺族"
+  },
+  {
+    "コード": "ce-39a-2",
+    "問題文": "二類感染症はどれか。\nａ．鳥インフルエンザ（H5N1）\nｂ．結　核\nｃ．急性灰白髄炎\nｄ．狂犬病\nｅ．新型コロナウイルス感染症",
+    "正答": "1",
+    "注記": "組合せ問題（ａ〜ｅの正誤の組合せを選ぶ）",
+    "図の有無": "なし",
+    "大分類": "医学概論",
+    "中分類": "公衆衛生学（感染症）",
+    "テーマ": "感染症法の分類",
+    "反映状態": "未反映",
+    "選択肢": [
+      "ａ、ｂ、ｃ",
+      "ａ、ｂ、ｅ",
+      "ａ、ｄ、ｅ",
+      "ｂ、ｃ、ｄ",
+      "ｃ、ｄ、ｅ"
+    ],
+    "解説": [
+      "正答。ａ鳥インフルエンザ（H5N1）は二類感染症、ｂ結核は二類感染症、ｃ急性灰白髄炎（ポリオ）は二類感染症で、3つとも正しい組合せ。",
+      "誤り。ｅ新型コロナウイルス感染症は五類感染症に移行しており（2023年5月〜）、二類ではない。",
+      "誤り。ｄ狂犬病は四類感染症、ｅ新型コロナウイルス感染症は五類感染症で、いずれも二類ではない。",
+      "誤り。ｂ・ｃは二類だが、ｄ狂犬病は四類感染症のため組合せとして誤り。",
+      "誤り。ｃは二類だが、ｄ狂犬病は四類、ｅ新型コロナウイルス感染症は五類のため誤り。"
+    ],
+    "戻る単元": "医学概論（公衆衛生学・感染症法）",
+    "絞る範囲": "感染症法における一類〜五類感染症の分類",
+    "派生知識": "一類はエボラ出血熱・ペストなど、三類はコレラ・細菌性赤痢・腸チフスなど（飲食物を介するもの）、四類はデング熱・マラリア・狂犬病など（動物・蚊などを介するもの）、五類はインフルエンザ・新型コロナウイルス感染症などが代表例。",
+    "キーワード": "感染症法,二類感染症,結核,急性灰白髄炎,鳥インフルエンザ"
+  },
+  {
+    "コード": "ce-39a-3",
+    "問題文": "臨床工学技士が「生命維持管理装置」の操作をする上で医師の指示を必要としないのはどれか。",
+    "正答": "1",
+    "注記": "",
+    "図の有無": "なし",
+    "大分類": "医学概論",
+    "中分類": "関係法規",
+    "テーマ": "臨床工学技士法と医師の指示",
+    "反映状態": "未反映",
+    "選択肢": [
+      "人工心肺装置の保守点検",
+      "人工呼吸器作動中の喀痰吸引",
+      "血液浄化装置の回路を介した採血",
+      "身体への回路を介した薬剤の注入",
+      "心・血管カテーテル治療における電気的刺激の負荷装置の操作"
+    ],
+    "解説": [
+      "正答。保守点検は臨床工学技士の固有の業務であり、患者に対する操作ではないため、医師の具体的な指示は必要としない。",
+      "誤り。作動中の人工呼吸器に関連する喀痰吸引は患者への行為（診療の補助）にあたり、医師の指示の下に行う。",
+      "誤り。回路を介した採血は患者への行為にあたり、医師の指示が必要である。",
+      "誤り。回路を介した薬剤の注入は患者の身体に直接影響する操作であり、医師の指示が必要である。",
+      "誤り。カテーテル治療における電気的刺激の負荷装置の操作は、法改正で臨床工学技士の業務に加えられたが、医師の指示の下に行う操作である。"
+    ],
+    "戻る単元": "医学概論（関係法規・臨床工学技士法）",
+    "絞る範囲": "「医師の指示の下に」行う操作と、指示を要しない保守点検の区別",
+    "派生知識": "臨床工学技士の業務は法改正で拡大してきた（カテーテル治療の補助操作、血液浄化回路の穿刺・採血など）が、患者への操作はいずれも医師の指示が前提。指示が不要なのは保守点検など機器側の業務。",
+    "キーワード": "臨床工学技士法,生命維持管理装置,医師の指示,保守点検"
+  },
+  {
+    "コード": "ce-39a-4",
+    "問題文": "TCA サイクル（クエン酸回路）が1 周するまでの反応について正しいのはどれか。",
+    "正答": "3",
+    "注記": "",
+    "図の有無": "なし",
+    "大分類": "医学概論",
+    "中分類": "人の構造及び機能（生化学）",
+    "テーマ": "TCAサイクル",
+    "反映状態": "未反映",
+    "選択肢": [
+      "水素を消費する。",
+      "酸素を消費する。",
+      "二酸化炭素が生じる。",
+      "NAD+ が生じる。",
+      "ピルビン酸とクエン酸が反応してオキサロ酢酸が生じる。"
+    ],
+    "解説": [
+      "誤り。TCAサイクルでは水素が取り出され、NAD+やFADが水素を受け取ってNADHやFADH2になる。水素を「消費」する反応ではない。",
+      "誤り。TCAサイクル自体は酸素を直接使わない。酸素が消費されるのは電子伝達系である。",
+      "正しい。1周で2分子の二酸化炭素が生じる（イソクエン酸→α-ケトグルタル酸、α-ケトグルタル酸→スクシニルCoAの段階）。",
+      "誤り。生じるのはNADHであり、NAD+は還元されて消費される側である。",
+      "誤り。ピルビン酸から生じたアセチルCoAがオキサロ酢酸と反応してクエン酸が生じるので、物質の組み合わせと順序が逆である。"
+    ],
+    "戻る単元": "医学概論（人の構造及び機能・生化学）",
+    "絞る範囲": "TCAサイクル1周の収支（3NADH・1FADH2・1GTP・2CO2）",
+    "派生知識": "解糖系（細胞質）→TCAサイクル（ミトコンドリア）→電子伝達系という流れの中で、TCAサイクルは水素（電子）の受け渡しを担う。酸素消費とATPの大量産生は電子伝達系の役割。",
+    "キーワード": "TCAサイクル,クエン酸回路,NADH,FADH2,二酸化炭素,アセチルCoA"
+  },
+  {
+    "コード": "ce-39a-5",
+    "問題文": "自律神経作用薬について正しいのはどれか。\nａ．コリン作動薬は排尿作用がある。\nｂ．抗コリン作動薬は便秘を起こす。\nｃ．α受容体遮断薬は血圧を上げる。\nｄ．β受容体作動薬は止血に用いられる。\nｅ．β受容体遮断薬は心拍数を下げる。",
+    "正答": "2",
+    "注記": "組合せ問題（ａ〜ｅの正誤の組合せを選ぶ）。問題冊子では α・β はギリシャ文字表記",
+    "図の有無": "なし",
+    "大分類": "臨床医学総論",
+    "中分類": "臨床薬理学",
+    "テーマ": "自律神経作用薬",
+    "反映状態": "未反映",
+    "選択肢": [
+      "ａ、ｂ、ｃ",
+      "ａ、ｂ、ｅ",
+      "ａ、ｄ、ｅ",
+      "ｂ、ｃ、ｄ",
+      "ｃ、ｄ、ｅ"
+    ],
+    "解説": [
+      "誤り。ａ・ｂは正しいが、ｃが誤り。α受容体遮断薬は血管を拡張させて血圧を下げる。",
+      "正答。ａコリン作動薬は副交感神経を興奮させ排尿筋を収縮させるため排尿作用がある。ｂ抗コリン作動薬は消化管の運動を抑えるため便秘を起こす。ｅβ受容体遮断薬は心臓のβ1受容体を遮断して心拍数を下げる。3つとも正しい組合せ。",
+      "誤り。ｄが誤り。β受容体作動薬は気管支拡張や子宮収縮抑制などに用いられ、止血目的では用いられない。",
+      "誤り。ｃ（α遮断薬は血圧を下げる）とｄ（β作動薬は止血に用いない）が誤り。",
+      "誤り。ｃ・ｄが誤りであり、ｂの正しい記述も含まれていない。"
+    ],
+    "戻る単元": "臨床医学総論（臨床薬理学・自律神経系）",
+    "絞る範囲": "α・β・ムスカリン受容体と、作動薬・遮断薬の作用の向き",
+    "派生知識": "抗コリン薬の代表的な副作用は便秘・口渇・尿閉・散瞳。β遮断薬は気管支喘息では禁忌となる点も国試の定番論点。",
+    "キーワード": "自律神経作用薬,コリン作動薬,抗コリン薬,α受容体遮断薬,β受容体遮断薬"
+  }
+]
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = JSON.parse(document.getElementById("kb-data").textContent);
+  // 解説に確認中の項目がある問題（READMEの「要確認」に基づく）
+  var VERIFY_NOTES = {
+    "ce-39a-1": "※この問題の解説には確認中の項目があります（選択肢4の根拠など）。確認が取れ次第、更新します。",
+    "ce-39a-2": "※この問題の解説には確認中の項目があります（感染症法上の正式な位置づけ表記など）。確認が取れ次第、更新します。",
+    "ce-39a-3": "※この問題の解説には確認中の項目があります（法令の条文・厳密な文言など）。確認が取れ次第、更新します。",
+    "ce-39a-5": "※この問題の解説には確認中の項目があります（問題冊子の表記との最終照合など）。確認が取れ次第、更新します。"
+  };
+  var LETTERS = ["A","B","C","D","E"];
+  var idx = 0, score = 0, answered = false, results = [];
+
+  var el = function(id){ return document.getElementById(id); };
+  function show(id){
+    ["screen-start","screen-quiz","screen-result"].forEach(function(s){
+      el(s).classList.toggle("hidden", s !== id);
+    });
+    window.scrollTo(0,0);
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function startQuiz(){
+    idx = 0; score = 0; results = [];
+    show("screen-quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[idx];
+    answered = false;
+    var correctIdx = parseInt(q["正答"], 10) - 1;
+
+    el("q-count").textContent = "第" + (idx + 1) + "問 / " + QUESTIONS.length + "問";
+    el("q-score").textContent = "正解 " + score + "問";
+    el("q-bar").style.width = (idx / QUESTIONS.length * 100) + "%";
+
+    var meta = el("q-meta");
+    meta.innerHTML = "";
+    [q["コード"], "第39回 午前", q["テーマ"]].forEach(function(t, i){
+      var s = document.createElement("span");
+      s.className = "tag" + (i === 2 ? " theme" : "");
+      s.textContent = t;
+      meta.appendChild(s);
+    });
+
+    el("q-text").textContent = q["問題文"];
+
+    var note = el("q-note");
+    if (q["注記"]){
+      note.textContent = "※" + q["注記"];
+      note.classList.remove("hidden");
+    } else {
+      note.classList.add("hidden");
+    }
+
+    // 選択肢をシャッフル（元の並び・解説・正誤と対応を保持）
+    var items = q["選択肢"].map(function(text, i){
+      return { text: text, exp: q["解説"][i], correct: i === correctIdx };
+    });
+    shuffle(items);
+
+    var box = el("q-choices");
+    box.innerHTML = "";
+    items.forEach(function(item, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      var letter = document.createElement("span");
+      letter.className = "letter";
+      letter.textContent = LETTERS[i];
+      var body = document.createElement("span");
+      body.textContent = item.text;
+      b.appendChild(letter);
+      b.appendChild(body);
+      b.addEventListener("click", function(){ answer(item, b, items); });
+      box.appendChild(b);
+    });
+
+    el("q-verdict").className = "verdict";
+    el("q-verdict").textContent = "";
+    el("q-explain").classList.remove("show");
+    el("btn-next").classList.add("hidden");
+    el("btn-next").textContent = (idx === QUESTIONS.length - 1) ? "結果を見る" : "次の問題へ";
+  }
+
+  function answer(item, btn, items){
+    if (answered) return;
+    answered = true;
+    var q = QUESTIONS[idx];
+    var ok = item.correct;
+    if (ok) score++;
+    results.push({ q: q, ok: ok });
+
+    var buttons = el("q-choices").querySelectorAll(".choice");
+    buttons.forEach(function(b, i){
+      b.disabled = true;
+      if (items[i].correct){
+        b.classList.add("is-correct");
+        var m = document.createElement("span");
+        m.className = "mark"; m.textContent = "○";
+        b.appendChild(m);
+      } else if (b === btn){
+        b.classList.add("is-wrong");
+        var m2 = document.createElement("span");
+        m2.className = "mark"; m2.textContent = "×";
+        b.appendChild(m2);
+      } else {
+        b.classList.add("is-dim");
+      }
+    });
+
+    var v = el("q-verdict");
+    v.textContent = ok ? "○ 正解！" : "× 不正解…（正解は緑の選択肢です）";
+    v.className = "verdict show " + (ok ? "ok" : "ng");
+
+    // 選択肢ごとの解説（表示順＝シャッフル後の並び、文字は元の解説そのまま）
+    var list = el("q-exp-list");
+    list.innerHTML = "";
+    items.forEach(function(it, i){
+      var d = document.createElement("div");
+      d.className = "exp-item" + (it.correct ? " correct" : "");
+      var l = document.createElement("span");
+      l.className = "e-letter";
+      l.textContent = LETTERS[i];
+      var t = document.createElement("span");
+      t.textContent = it.exp;
+      d.appendChild(l);
+      d.appendChild(t);
+      list.appendChild(d);
+    });
+
+    el("q-unit").textContent = q["戻る単元"];
+    el("q-scope").textContent = q["絞る範囲"];
+    el("q-plus").textContent = q["派生知識"];
+
+    var vn = el("q-verify");
+    if (VERIFY_NOTES[q["コード"]]){
+      vn.textContent = VERIFY_NOTES[q["コード"]];
+      vn.classList.remove("hidden");
+    } else {
+      vn.classList.add("hidden");
+    }
+
+    el("q-explain").classList.add("show");
+    el("q-score").textContent = "正解 " + score + "問";
+    el("q-bar").style.width = ((idx + 1) / QUESTIONS.length * 100) + "%";
+    el("btn-next").classList.remove("hidden");
+  }
+
+  function renderResult(){
+    el("r-score").textContent = score;
+    var msgs = {
+      5: "全問正解！この調子でいきましょう。",
+      4: "あと少し。間違えた問題の分解解説を読み直してみましょう。",
+      3: "半分を超えました。戻る単元から復習すると定着します。"
+    };
+    el("r-msg").textContent = msgs[score] || "まずは分解解説で「なぜ誤りか」を押さえましょう。";
+    var list = el("r-list");
+    list.innerHTML = "";
+    results.forEach(function(r){
+      var d = document.createElement("div");
+      d.className = "result-item";
+      var m = document.createElement("span");
+      m.className = "r-mark " + (r.ok ? "ok" : "ng");
+      m.textContent = r.ok ? "○" : "×";
+      var th = document.createElement("span");
+      th.className = "r-theme";
+      th.textContent = r.q["テーマ"];
+      var cd = document.createElement("span");
+      cd.className = "r-code";
+      cd.textContent = r.q["コード"];
+      d.appendChild(m); d.appendChild(th); d.appendChild(cd);
+      list.appendChild(d);
+    });
+    show("screen-result");
+  }
+
+  el("btn-start").addEventListener("click", startQuiz);
+  el("btn-retry").addEventListener("click", startQuiz);
+  el("btn-next").addEventListener("click", function(){
+    if (idx < QUESTIONS.length - 1){
+      idx++;
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  });
+})();
+</script>
+</body>
+</html>
