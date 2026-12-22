@@ -733,7 +733,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     <p class="source">
       出典：問題は厚生労働省「第61回〜第51回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第51回まで午前・午後の共通問題100問ずつ、全3,300問を収録しています。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v18 beta（ランキング追加）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v19 beta（参加人数表示）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -985,6 +985,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
         <div class="sec" id="rank-sec">
       <div class="sec-head"><h2>がんばったランキング</h2><span class="small">解いた問題の種類数（正解・不正解は問いません）</span></div>
       <div class="card">
+        <p class="small" id="rank-counts" style="margin:0 0 8px;display:none"></p>
         <p class="small" id="rank-note" style="margin:0 0 8px">読み込み中…</p>
         <div id="rank-me" style="margin:0 0 6px"></div>
         <div id="rank-list"></div>
@@ -1136,6 +1137,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです</small></span>
       <input type="checkbox" id="set-join-ranking" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="がんばったランキングに参加する">
     </label>
+    <button class="btn ghost block" type="button" id="kb-reload-btn" style="margin-top:10px">アプリを再読み込み</button>
 
     <div class="sheet-actions">
       <button class="btn accent block" type="button" id="profile-save">保存してはじめる</button>
@@ -8131,6 +8133,7 @@ function kbLoadSettings(){
     if(d && typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
     if(d && typeof d.uid === "string" && d.uid) kbSettings.uid = d.uid;
     if(d && typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
+    if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
   }catch(e){}
 }
 function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.stringify(kbSettings)); }catch(e){} }
@@ -8248,6 +8251,57 @@ function kbRankingOptOut(){
     body:JSON.stringify({type:"optout", uid:kbUid()})
   }).then(function(){}, function(){ /* 静かに無視 */ });
 }
+/* ===== 参加人数・%表示（v19 beta） =====
+   %は区分の問題プール総数に対する割合（PT学生・OT学生は2,200問、その他は3,300問）。
+   登録（区分つき）はプロフィール保存時と起動時に、同じuid・同じ区分では再送しない。
+   参加人数は GET ?type=counts の結果をランキング欄の上に表示する（失敗時は出さない）。 */
+function kbPoolForRole(role){ return (role === "PT" || role === "OT") ? 2200 : 3300; }
+function kbOwnRole(){ return profile ? (profile.role || "") : ""; }
+function kbPct(solved, role){
+  var pool = kbPoolForRole(role);
+  return pool > 0 ? (solved / pool * 100).toFixed(1) : "0.0";
+}
+function kbPctText(solved, role){ return solved + "問（" + kbPct(solved, role) + "%）"; }
+function kbPctInner(solved, role){ return solved + "問・" + kbPct(solved, role) + "%"; }
+/* 登録（区分つき）: uid・区分を1回だけ送る。区分が変わったら再送して更新する */
+var kbRegSending = false;
+function kbRegisterRole(){
+  var r = profile ? profile.role : "";
+  return (r === "PT" || r === "OT" || r === "CE" || r === "ST") ? r : "other";
+}
+function kbRegisterSend(){
+  if(!profile || typeof fetch !== "function") return;
+  var role = kbRegisterRole();
+  if(kbSettings.regRole === role) return; /* 同じuid・同じ区分では再送しない */
+  if(kbRegSending) return;
+  kbRegSending = true;
+  fetch(PROFILE_COUNT_URL, {
+    method:"POST",
+    mode:"no-cors",
+    keepalive:true,
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({type:"register", uid:kbUid(), role:role})
+  }).then(function(){
+    kbRegSending = false;
+    kbSettings.regRole = role;
+    kbSaveSettings();
+  }, function(){ kbRegSending = false; /* 静かに無視（次回また送る） */ });
+}
+/* 参加人数（4職種＋合計）: ランキング欄の上に表示。失敗したら出さない */
+function kbCountsLoad(){
+  var el = $("rank-counts");
+  if(!el || typeof fetch !== "function") return;
+  fetch(PROFILE_COUNT_URL + "?type=counts")
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(!data || !data.counts) return;
+      var c = data.counts;
+      el.textContent = "参加人数 PT " + (c.PT | 0) + "人・OT " + (c.OT | 0) + "人・CE " + (c.CE | 0) + "人・ST " + (c.ST | 0) + "人（合計" + (data.total | 0) + "人）";
+      el.style.display = "";
+    })
+    .catch(function(){ /* 静かに表示しない */ });
+}
+
 /* ランキング参加ON/OFF（設定モーダルのトグル。デフォルトON） */
 function kbApplyRankingJoin(){
   var cb = $("set-join-ranking"); if(cb) cb.checked = kbSettings.rankingJoin !== false;
@@ -8275,6 +8329,7 @@ var kbRankLoading = false;
 function kbRankingLoad(){
   var note = $("rank-note"), list = $("rank-list"), me = $("rank-me");
   if(!list) return;
+  kbCountsLoad();
   /* 一覧はプロフィール未設定でも閲覧できる（みんなのがんばりを見てもらうため）。
      参加中（プロフィール設定済み＋参加ON）のときだけスコアを最新化し、uidつきで取得する */
   var joined = !!profile && kbSettings.rankingJoin !== false;
@@ -8303,12 +8358,12 @@ function kbRenderRanking(data){
     if(!profile){
       me.innerHTML = "<strong>プロフィールを設定すると参加できます。</strong>解いた問題の種類数（同じ問題の解き直しは数えません）で順位がつきます。";
     }else if(kbSettings.rankingJoin === false){
-      me.innerHTML = "<strong>ランキングへの参加はオフです。</strong>あなたは " + kbUniqueSolved() + "問解きました。参加は設定からいつでもオンにできます。";
+      me.innerHTML = "<strong>ランキングへの参加はオフです。</strong>あなたは " + kbPctText(kbUniqueSolved(), kbOwnRole()) + "解きました。参加は設定からいつでもオンにできます。";
     }else if(data && data.me){
-      if(data.me.rank <= 50) me.innerHTML = "<strong>あなたは " + data.me.rank + " 位（" + data.me.solved + "問）</strong>";
-      else me.innerHTML = "<strong>あなたは " + data.me.solved + "問（上位50件の外）</strong>";
+      if(data.me.rank <= 50) me.innerHTML = "<strong>あなたは " + data.me.rank + " 位（" + kbPctInner(data.me.solved, kbOwnRole()) + "）</strong>";
+      else me.innerHTML = "<strong>あなたは " + kbPctText(data.me.solved, kbOwnRole()) + "（上位50件の外）</strong>";
     }else{
-      me.innerHTML = "<strong>あなたは " + kbUniqueSolved() + "問（集計待ち）</strong>";
+      me.innerHTML = "<strong>あなたは " + kbPctText(kbUniqueSolved(), kbOwnRole()) + "（集計待ち）</strong>";
     }
   }
   if(!items.length){
@@ -8322,10 +8377,44 @@ function kbRenderRanking(data){
       + "<span style=\"flex:0 0 2.4em;text-align:right;font-weight:800\">" + (i + 1) + "位</span>"
       + "<span class=\"avatar\" style=\"width:38px;height:38px;background:" + ic.color + "\">" + ic.svg + "</span>"
       + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + esc(String(it.nickname || "")) + " <span class=\"small\">（" + kbRoleLabel(it.role) + "）</span></span>"
-      + "<span style=\"font-weight:800\">" + (it.solved | 0) + "問</span>"
+      + "<span style=\"font-weight:800\">" + kbPctText(it.solved | 0, it.role) + "</span>"
       + "</div>";
   }).join("");
 }
+
+
+/* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
+   起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
+   版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
+var KB_APP_VERSION = "v19";
+var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
+function kbShowUpdateBanner(){
+  if(document.getElementById("kb-update-banner")) return;
+  var bar = document.createElement("div");
+  bar.id = "kb-update-banner";
+  bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#e0653a;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)");
+  bar.innerHTML = "<span style=\"flex:1;font-weight:700;font-size:.92rem\">新しいバージョンがあります</span>"
+    + "<button type=\"button\" id=\"kb-update-btn\" style=\"background:#fff;color:#c24e22;border:0;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer\">更新する</button>"
+    + "<button type=\"button\" id=\"kb-update-close\" aria-label=\"閉じる\" style=\"background:transparent;color:#fff;border:0;font-size:1.1rem;cursor:pointer;padding:4px 6px\">×</button>";
+  document.body.appendChild(bar);
+  document.getElementById("kb-update-btn").addEventListener("click", function(){ location.reload(); });
+  document.getElementById("kb-update-close").addEventListener("click", function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); });
+}
+function kbCheckVersion(){
+  if(typeof fetch !== "function") return;
+  fetch(KB_VERSION_URL + "?t=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if(data && data.version && data.version !== KB_APP_VERSION) kbShowUpdateBanner();
+    })
+    .catch(function(){ /* 静かに無視 */ });
+}
+kbCheckVersion();
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "visible") kbCheckVersion();
+});
+var kbReloadBtn = $("kb-reload-btn");
+if(kbReloadBtn) kbReloadBtn.addEventListener("click", function(){ location.reload(); });
 
 /* 運営へのメッセージ: アプリ内からの一言送信（シート「国試分解 メッセージ」へ追記）。
    登録カウントと同じ no-cors 方式。応答は読めないため、送信できたら完了表示にする。 */
@@ -8498,7 +8587,7 @@ $("profile-save").addEventListener("click", function(){
   closeProfile();
   if(draftRole === "CE"){ location.href = "https://kokushibunkai.com/ce/"; return; }
   if(draftRole === "ST"){ location.href = "https://kokushibunkai.com/st/"; return; }
-  sendProfileCountSignal();
+  sendProfileCountSignal(); kbRegisterSend();
   kbRankingSendScore(true);
   if(typeof setCat==="function") setCat(draftRole==="PT" ? "pt" : (draftRole==="OT" ? "ot" : "all"));
   refreshHome();
@@ -10414,7 +10503,7 @@ refreshHome();
 kbApplyShowOne();
 if(kbHasResume()) kbShowResumeBanner();
 else if(kbSettings.showOne) startOne();
-sendProfileCountSignal(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
+sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profileSeen) openProfile(true);
 </script>
 </body>
