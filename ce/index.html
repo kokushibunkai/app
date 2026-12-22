@@ -694,7 +694,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     </div>
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題は図を収録していないため、公式問題PDFで図を確認しながら解いてください。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v2（全1,440問・本体仕様フル版）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v3（全1,440問・本体仕様フル版）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -3990,6 +3990,16 @@ var timeRecords = [];   /* 10問計測 {date,totalSec,avgSec,label,mode,correct}
 var timeAttackBestRec = null; /* タイムアタック自己ベスト（直近20件から外れても残す） */
 function loadState(){
   try{
+    /* 本体（PT/OT版）で登録したプロフィールをCE版でも使う。CE側に無ければ本体側から読み、見つかればCE側へ複製する */
+    if(!localStorage.getItem(LS_KEY)){
+      var mainRaw = localStorage.getItem("kokushi-bunkai-v1");
+      if(mainRaw){
+        var md = JSON.parse(mainRaw);
+        if(md && md.profile && md.profile.name){
+          localStorage.setItem(LS_KEY, JSON.stringify({profile:{name:String(md.profile.name).slice(0,12), role:"CE", icon:md.profile.icon|0}, profileSeen:true}));
+        }
+      }
+    }
     var raw = localStorage.getItem(LS_KEY);
     if(!raw) return;
     var d = JSON.parse(raw);

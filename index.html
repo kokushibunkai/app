@@ -733,7 +733,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     <p class="source">
       出典：問題は厚生労働省「第61回〜第51回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第51回まで午前・午後の共通問題100問ずつ、全3,300問を収録しています。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v15</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v16</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -8345,6 +8345,7 @@ $("profile-save").addEventListener("click", function(){
   if(!name) return;
   profile = {name:name, role:draftRole, icon:draftIcon};
   closeProfile();
+  if(draftRole === "CE"){ location.href = "https://kokushibunkai.com/ce/"; return; }
   sendProfileCountSignal();
   if(typeof setCat==="function") setCat(draftRole==="PT" ? "pt" : (draftRole==="OT" ? "ot" : "all"));
   refreshHome();
