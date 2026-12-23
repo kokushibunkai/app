@@ -530,6 +530,244 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .cmt-hidden-bar{margin-top:24px; border-top:1px solid var(--line); padding-top:16px;
   display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; color:var(--sub); font-size:.88rem}
 .cmt-hidden-bar .cmt-act{margin-left:auto}
+
+/* ===== v3.13: 社会人向けページ（beta）用スタイル（.proscope 内に限定） ===== */
+.proscope { --bg: #edf1f5;
+        --card: #ffffff;
+        --ink: #16283a;
+        --muted: #5d7183;
+        --faint: #8496a6;
+        --line: #dde5ec;
+        --teal: #0e7c7b;
+        --teal-dark: #0a5f5e;
+        --teal-soft: #e3f0ef;
+        --orange: #e8641c;
+        --orange-soft: #fdeee3;
+        --chip-bg: #eef3f6;
+        --shadow: 0 1px 3px rgba(22, 40, 58, 0.06), 0 6px 18px rgba(22, 40, 58, 0.05);
+        --radius: 20px; }
+@media (prefers-color-scheme: dark) {
+.proscope { --bg: #0f161d;
+          --card: #1b2632;
+          --ink: #e9eff4;
+          --muted: #a3b4c2;
+          --faint: #7e93a5;
+          --line: #2d3d4d;
+          --teal: #35adaa;
+          --teal-dark: #7cc7c4;
+          --teal-soft: #173a3a;
+          --orange: #f07f3e;
+          --orange-soft: #40281a;
+          --chip-bg: #24313f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.25); }
+}
+.proscope { margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+        line-height: 1.65;
+        -webkit-text-size-adjust: 100%; }
+.proscope button, .proscope select, .proscope input { font: inherit; color: inherit; }
+.proscope button, .proscope [role="button"], .proscope select, .proscope summary, .proscope input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+.proscope a { color: var(--teal-dark); }
+.proscope .page-head { padding: 8px 2px 4px; }
+.proscope .page-head h1 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: 0.01em; }
+.proscope .trial-note { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--orange);
+        background: var(--orange-soft); border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
+.proscope .page-head p.lead { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.proscope nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.proscope nav.toc a { display: inline-flex; align-items: center; min-height: 2.25rem;
+        background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+        padding: 4px 14px; font-size: 0.85rem; font-weight: 700; color: var(--ink);
+        text-decoration: none; box-shadow: var(--shadow); }
+.proscope nav.toc a:active { background: var(--teal-soft); }
+.proscope section { margin-top: 34px; scroll-margin-top: 12px; }
+.proscope .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 6px; flex-wrap: wrap; }
+.proscope .sec-head h2 { font-size: 1.28rem; margin: 0; }
+.proscope .sec-head .sec-sub { color: var(--muted); font-size: 0.85rem; }
+.proscope .sec-desc { color: var(--muted); font-size: 0.9rem; margin: 0 2px 14px; }
+.proscope .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.proscope .note { font-size: 0.78rem; color: var(--faint); margin: 10px 2px 0; }
+.proscope .note a { color: var(--faint); text-decoration: underline; }
+.proscope .sample-banner { display: flex; gap: 8px; align-items: flex-start;
+        background: var(--orange-soft); color: var(--ink);
+        border-radius: 14px; padding: 10px 14px; font-size: 0.83rem; margin-bottom: 14px; }
+.proscope .sample-banner strong { color: var(--orange); white-space: nowrap; }
+.proscope .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.proscope .tabs button { flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 8px 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: var(--shadow); }
+.proscope .tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.proscope .stairs { display: flex; flex-direction: column; }
+.proscope .step { position: relative; padding-left: 46px; padding-bottom: 18px; }
+.proscope .step:last-child { padding-bottom: 2px; }
+.proscope .step::before { content: ""; position: absolute; left: 17px; top: 40px; bottom: -2px;
+        width: 3px; border-radius: 2px; background: var(--line); }
+.proscope .step:last-child::before { display: none; }
+.proscope .step-num { position: absolute; left: 0; top: 2px; width: 37px; height: 37px; border-radius: 50%;
+        background: var(--teal); color: #fff; font-weight: 800; font-size: 0.95rem;
+        display: flex; align-items: center; justify-content: center; z-index: 1; }
+.proscope .step.top-step .step-num { background: var(--orange); }
+.proscope .step-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.proscope .step-card h3 { margin: 0 0 2px; font-size: 1.08rem; }
+.proscope .step-card .step-tag { font-size: 0.78rem; color: var(--teal-dark); font-weight: 700; margin: 0 0 8px; }
+.proscope .step-card dl { margin: 0; display: grid; grid-template-columns: 5.2em 1fr; gap: 4px 10px; font-size: 0.88rem; }
+.proscope .step-card dt { color: var(--muted); font-weight: 700; font-size: 0.8rem; padding-top: 2px; }
+.proscope .step-card dd { margin: 0; }
+.proscope .step-card ul { margin: 2px 0 0; padding-left: 1.15em; }
+.proscope .step-card li { margin: 1px 0; }
+.proscope .verify { color: var(--orange); font-weight: 700; font-size: 0.8rem; }
+.proscope .filter-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px; }
+.proscope .filter-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.proscope .filter-card p.hint { margin: 0 0 12px; color: var(--muted); font-size: 0.83rem; }
+.proscope .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 560px) {
+.proscope .filter-grid { grid-template-columns: 1fr; }
+}
+.proscope .filter-grid label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+.proscope .filter-grid select { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+        padding: 8px 10px; font-size: 0.95rem; }
+.proscope .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.proscope .chip-row .chip-label { width: 100%; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+.proscope .chip { border: 1px solid var(--line); background: var(--chip-bg); color: var(--ink);
+        border-radius: 999px; padding: 5px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.proscope .chip[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+.proscope .result-count { font-size: 0.85rem; color: var(--muted); margin: 0 2px 10px; }
+.proscope .empty-msg { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 18px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+.proscope .course-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) {
+.proscope .course-list { grid-template-columns: 1fr; }
+}
+.proscope .course { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.proscope .course h3 { margin: 0; font-size: 1rem; line-height: 1.5; }
+.proscope .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.proscope .badge { font-size: 0.72rem; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--chip-bg); color: var(--muted); }
+.proscope .badge.host { background: var(--teal-soft); color: var(--teal-dark); }
+.proscope .badge.free { background: var(--teal); color: #fff; }
+.proscope .badge.paid { background: var(--orange-soft); color: var(--orange); }
+.proscope .badge.sample { background: var(--orange); color: #fff; }
+.proscope .course dl { margin: 0; display: grid; grid-template-columns: 3.4em 1fr; gap: 3px 8px; font-size: 0.86rem; }
+.proscope .course dt { color: var(--faint); font-size: 0.78rem; font-weight: 700; padding-top: 2px; }
+.proscope .course dd { margin: 0; }
+.proscope .search-box { display: flex; gap: 8px; flex-wrap: wrap; }
+.proscope .search-box input { flex: 1 1 220px; border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+        padding: 9px 12px; font-size: 1rem; }
+.proscope .search-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.proscope .search-btns button { border: none; border-radius: 999px; padding: 8px 18px; font-weight: 700; font-size: 0.9rem;
+        background: var(--teal); color: #fff; cursor: pointer; }
+.proscope .search-btns button.alt { background: var(--card); color: var(--teal-dark); border: 1px solid var(--teal); }
+.proscope .search-btns button:active { opacity: 0.8; }
+.proscope .abstract-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+@media (max-width: 640px) {
+.proscope .abstract-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 420px) {
+.proscope .abstract-grid { grid-template-columns: 1fr; }
+}
+.proscope .abstract-item { background: var(--chip-bg); border-radius: 14px; padding: 12px 14px; }
+.proscope .abstract-item h4 { margin: 0 0 4px; font-size: 0.92rem; color: var(--teal-dark); }
+.proscope .abstract-item p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+.proscope .lit-list { display: flex; flex-direction: column; gap: 12px; }
+.proscope .lit { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.proscope .lit h3 { margin: 0 0 4px; font-size: 0.98rem; line-height: 1.55; }
+.proscope .lit .meta { font-size: 0.82rem; color: var(--muted); margin: 0 0 8px; }
+.proscope .lit .lit-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.proscope .lit .lit-foot a { font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.proscope .lit .lit-foot a:hover { text-decoration: underline; }
+.proscope .fee-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) {
+.proscope .fee-list { grid-template-columns: 1fr; }
+}
+.proscope .fee { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.proscope .fee h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; }
+.proscope .fee .points { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.proscope .fee .points span { background: var(--teal-soft); color: var(--teal-dark); font-weight: 800; border-radius: 10px; padding: 3px 10px; font-size: 0.88rem; }
+.proscope .fee dl { margin: 0; display: grid; grid-template-columns: 4.6em 1fr; gap: 4px 10px; font-size: 0.87rem; }
+.proscope .fee dt { color: var(--muted); font-weight: 700; font-size: 0.79rem; padding-top: 2px; }
+.proscope .fee dd { margin: 0; }
+.proscope .fee .limit { font-weight: 800; }
+.proscope .soap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) {
+.proscope .soap-grid { grid-template-columns: 1fr; }
+}
+.proscope .soap-item { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.proscope .soap-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.proscope .soap-letter { width: 38px; height: 38px; border-radius: 50%; flex: none;
+        background: var(--teal); color: #fff; font-weight: 800; font-size: 1.05rem;
+        display: flex; align-items: center; justify-content: center; }
+.proscope .soap-item.plan .soap-letter { background: var(--orange); }
+.proscope .soap-head h3 { margin: 0; font-size: 1.02rem; }
+.proscope .soap-head h3 small { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+.proscope .soap-item dl { margin: 0; display: grid; grid-template-columns: 5.4em 1fr; gap: 4px 10px; font-size: 0.87rem; }
+.proscope .soap-item dt { color: var(--muted); font-weight: 700; font-size: 0.79rem; padding-top: 2px; }
+.proscope .soap-item dd { margin: 0; }
+.proscope .example { background: var(--chip-bg); border-radius: 12px; padding: 10px 12px;
+        font-size: 0.85rem; margin-top: 10px; line-height: 1.6; }
+.proscope .example .ex-label { display: block; font-size: 0.72rem; font-weight: 800; color: var(--teal-dark); margin-bottom: 2px; }
+.proscope .basics-list { margin: 0; padding-left: 1.2em; font-size: 0.9rem; }
+.proscope .basics-list li { margin: 5px 0; }
+.proscope .basics-list strong { color: var(--teal-dark); }
+.proscope .qual-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) {
+.proscope .qual-list { grid-template-columns: 1fr; }
+}
+.proscope .qual { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; }
+.proscope .qual h3 { margin: 0 0 2px; font-size: 1.02rem; line-height: 1.5; }
+.proscope .qual .qual-sub { font-size: 0.8rem; color: var(--teal-dark); font-weight: 700; margin: 0 0 8px; }
+.proscope .qual dl { margin: 0; display: grid; grid-template-columns: 5.6em 1fr; gap: 4px 10px; font-size: 0.87rem; }
+.proscope .qual dt { color: var(--muted); font-weight: 700; font-size: 0.79rem; padding-top: 2px; }
+.proscope .qual dd { margin: 0; }
+.proscope .grade-row { display: grid; grid-template-columns: 3.2em 1fr; gap: 4px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+.proscope .grade-row:last-child { border-bottom: none; padding-bottom: 2px; }
+.proscope .grade-row .grade-name { font-weight: 800; font-size: 1rem; }
+.proscope .grade-row p { margin: 0; }
+.proscope .grade-row .grade-meta { color: var(--muted); font-size: 0.82rem; }
+.proscope .org-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 640px) {
+.proscope .org-grid { grid-template-columns: 1fr; }
+}
+.proscope .org { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.proscope .org h3 { margin: 0 0 4px; font-size: 1.05rem; }
+.proscope .org p { margin: 0 0 10px; color: var(--muted); font-size: 0.86rem; }
+.proscope .org a.go, .proscope .list-link a.go { display: inline-flex; align-items: center; min-height: 2.25rem; font-weight: 700; font-size: 0.9rem;
+        text-decoration: none; color: var(--teal-dark); }
+.proscope .list-link { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 18px; margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+.proscope .list-link p { margin: 0; font-size: 0.9rem; font-weight: 700; }
+.proscope .list-link small { color: var(--muted); font-weight: 400; display: block; font-size: 0.8rem; }
+.proscope .pref-table { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 8px 18px; }
+.proscope .pref-row { display: grid; grid-template-columns: 4.5em 1fr 1fr; gap: 8px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: center; }
+.proscope .pref-row:last-child { border-bottom: none; }
+.proscope .pref-row .pref-name { font-weight: 800; }
+.proscope .pref-row a { font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+.proscope .pref-row a:hover { text-decoration: underline; }
+.proscope .pref-row .unset { font-size: 0.82rem; color: var(--faint); }
+@media (max-width: 480px) {
+.proscope .pref-row { grid-template-columns: 3.8em 1fr 1fr; }
+}
+.proscope footer { margin-top: 40px; }
+.proscope footer .card { font-size: 0.78rem; color: var(--muted); }
+.proscope footer h3 { font-size: 0.9rem; color: var(--ink); margin: 0 0 6px; }
+.proscope footer ul { margin: 0; padding-left: 1.2em; }
+.proscope footer li { margin: 3px 0; word-break: break-all; }
+.proscope [hidden] { display: none !important; }
+.proscope .cat { margin-top: 28px; }
+.proscope .cat:first-of-type { margin-top: 20px; }
+.proscope .cat-head { font-size: 1.05rem; margin: 0 2px 10px; padding-left: 10px; border-left: 4px solid var(--teal); }
+.proscope .menu { display: flex; flex-direction: column; gap: 10px; }
+.proscope .menu-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer; }
+.proscope .menu-row:active { background: var(--teal-soft); }
+.proscope .menu-row .m-main { flex: 1; min-width: 0; }
+.proscope .menu-row .m-title { display: block; font-weight: 800; font-size: 1rem; }
+.proscope .menu-row .m-desc { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+.proscope .menu-row .m-arrow { color: var(--faint); font-size: 1.3rem; font-weight: 700; flex: none; }
+.proscope .page-bar { display: flex; align-items: center; gap: 12px; margin: 2px 0 6px; }
+.proscope .back-btn { border: 1px solid var(--line); background: var(--card); border-radius: 999px;
+        padding: 7px 16px; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: var(--shadow); }
+.proscope .back-btn:active { background: var(--teal-soft); }
+.proscope .page-bar .page-cat { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.proscope section { margin-top: 10px; }
+.proscope footer { margin-top: 32px; }
 </style>
 </head>
 <body>
@@ -653,6 +891,13 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
           <p>主要な筋を検索（全50筋）。起始・停止・支配神経・作用を確認できます</p>
         </button>
       </div>
+    </div>
+
+    <div class="sec" id="home-sec-pro">
+      <button class="year-card" type="button" id="btn-pro-home">
+        <div class="big fit">社会人向け（beta）</div>
+        <p>資格・研修・現場ノウハウなど、就職したあとも使えるページです</p>
+      </button>
     </div>
 
     <div class="sec" id="home-sec-year">
@@ -824,7 +1069,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.12 beta（引き継ぎコード）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.13 beta（社会人向けページ追加）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1215,6 +1460,720 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
       <div id="muscle-list"></div>
     </div>
     <div id="muscle-detail" style="display:none"></div>
+  </section>
+
+  <section class="view" id="view-pro" aria-label="社会人向け">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" id="btn-pro-tohome">← アプリのホームへ</button><span class="page-cat">国試分解</span></div>
+      
+      <header class="page-head">
+        <span class="trial-note">beta</span>
+        <h1>社会人向け</h1>
+        <p class="lead">就職したあとも開いてもらうための、社会人向けコンテンツです。気になる項目をタップすると、そのページに移動します。</p>
+      </header>
+      <div class="cat">
+        <h2 class="cat-head">キャリアと資格</h2>
+        <div class="menu">
+          <button type="button" class="menu-row" data-progoto="pro-stairs"><span class="m-main"><span class="m-title">資格の階段</span><span class="m-desc">「登録 → 認定 → 専門」の順序を、次にやることが分かる形で</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-progoto="pro-qual"><span class="m-main"><span class="m-title">関連資格を知る</span><span class="m-desc">OT・PTが取りにいくことのある、周辺の資格</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-progoto="pro-links"><span class="m-main"><span class="m-title">協会・士会リンク</span><span class="m-desc">全国団体と、都道府県士会の入口</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div class="cat">
+        <h2 class="cat-head">研修と研究</h2>
+        <div class="menu">
+          <button type="button" class="menu-row" data-progoto="pro-courses"><span class="m-main"><span class="m-title">研修・講習を探す</span><span class="m-desc">協会・士会だけでなく、病院や個人が開く講習も</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-progoto="pro-research"><span class="m-main"><span class="m-title">学会発表・研究の参考資料</span><span class="m-desc">文献を探す入口と、抄録の型</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <div class="cat">
+        <h2 class="cat-head">現場ノウハウ</h2>
+        <div class="menu">
+          <button type="button" class="menu-row" data-progoto="pro-knowhow"><span class="m-main"><span class="m-title">実務ノウハウ：カルテの書き方とSOAP</span><span class="m-desc">毎日の記録を、短く・正確に・伝わる形で</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-progoto="pro-fees"><span class="m-main"><span class="m-title">診療報酬メモ</span><span class="m-desc">疾患別リハビリテーション料の早見</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-progoto="pro-bls"><span class="m-main"><span class="m-title">いざという時のBLS</span><span class="m-desc">成人への一次救命処置の流れ（医療従事者向け）</span></span><span class="m-arrow" aria-hidden="true">›</span></button>
+        </div>
+      </div>
+      <footer>
+        <div class="card">
+          <h3>このページについて・出典</h3>
+          <ul>
+            <li>資格制度の要約は、日本作業療法士協会・日本理学療法士協会の公式情報（2026年12月確認）をもとにしています。制度は改定されることがあるため、申請前に必ず公式ページで最新情報を確認してください。</li>
+            <li>日本作業療法士協会：<a href="https://www.jaot.or.jp/" target="_blank" rel="noopener">https://www.jaot.or.jp/</a>／認定作業療法士一覧：<a href="https://www.jaot.or.jp/member/ninteiList/qualificate/" target="_blank" rel="noopener">https://www.jaot.or.jp/member/ninteiList/qualificate/</a></li>
+            <li>日本理学療法士協会：<a href="https://www.japanpt.or.jp/" target="_blank" rel="noopener">https://www.japanpt.or.jp/</a>／認定・専門制度の概要（公式PDF）：<a href="https://www.japanpt.or.jp/pt/lifelonglearning/asset/pdf/ninteisenmongaiyou_20250825_2.pdf" target="_blank" rel="noopener">https://www.japanpt.or.jp/pt/lifelonglearning/asset/pdf/ninteisenmongaiyou_20250825_2.pdf</a></li>
+            <li>診療報酬の点数・日数：厚生労働省 中央社会保険医療協議会資料「リハビリテーション・栄養・口腔」（疾患別リハビリテーション料の概要）：<a href="https://www.mhlw.go.jp/content/12404000/001173501.pdf" target="_blank" rel="noopener">https://www.mhlw.go.jp/content/12404000/001173501.pdf</a></li>
+            <li>文献検索のリンク形式：CiNii Research（国立情報学研究所）、PubMed（米国国立医学図書館）、Google Scholar の各公式検索URL形式を使用しています。</li>
+            <li>福祉住環境コーディネーター：東京商工会議所 検定公式サイト（<a href="https://kentei.tokyo-cci.or.jp/lp/fukushi/1001.html" target="_blank" rel="noopener">https://kentei.tokyo-cci.or.jp/lp/fukushi/1001.html</a>）。級構成・受験資格・合格基準は公式の試験概要、合格率は同公表の試験結果データ（2025年度）をもとにしています。</li>
+            <li>介護支援専門員：受験資格・試験の仕組みは厚生労働省の案内、合格率は厚生労働省「介護支援専門員実務研修受講試験の実施状況について」（第28回・2025年度）をもとにしています。</li>
+            <li>福祉用具専門相談員：介護保険法施行令第4条（国家資格保有者は講習なしで業務可能）および東京都福祉人材センター「福祉用語集」（<a href="http://www.fukushijinzai.metro.tokyo.lg.jp/keyword/syllabary06/shokushu41.html" target="_blank" rel="noopener">東京都福祉人材センターホームページ</a>）をもとにしています。</li>
+            <li>BLSの手順・数値：日本蘇生協議会（JRC）「JRC蘇生ガイドライン2025」をもとにしています。実際の対応では最新のガイドラインと各施設のプロトコルを優先してください。</li>
+            <li>研修・講習と新着文献の一覧は、実在の情報ではなくサンプルデータです。</li>
+          </ul>
+        </div>
+      </footer>
+      <div class="card" style="margin-top:14px;">
+        <h3 style="margin:0 0 6px; font-size:0.95rem;">感想・要望はこちら</h3>
+        <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">社会人向けページを使ってみた感想や、「こんな情報がほしい」という要望は、報告フォームから送れます。</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener" style="font-weight:700;">報告フォームを開く →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-stairs" aria-label="資格の階段">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">キャリアと資格</span></div>
+      <section id="stairs">
+        <div class="sec-head">
+          <h2>資格の階段</h2>
+          <span class="sec-sub">登録 → 認定 → 専門の順序を、次にやることが分かる形で</span>
+        </div>
+        <p class="sec-desc">協会の認定資格は「いきなり上は取れない」階段式です。下の段を取ってから、上の段に進みます。条件は要約です。正確な要件は各協会の公式ページで確認してください。</p>
+
+        <div class="tabs" role="tablist" aria-label="職種の切り替え">
+          <button type="button" role="tab" id="tab-ot" aria-selected="true" data-tab="ot">作業療法士（OT）</button>
+          <button type="button" role="tab" id="tab-pt" aria-selected="false" data-tab="pt">理学療法士（PT）</button>
+        </div>
+
+        <!-- OT -->
+        <div id="panel-ot" role="tabpanel" aria-labelledby="tab-ot">
+          <div class="stairs">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-card">
+                <h3>登録作業療法士</h3>
+                <p class="step-tag">土台の資格｜生涯学修制度（2025年度〜）</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>前期研修（最短2年）：eラーニング受講＋実地経験（上位OTの指導・修了確認）</li>
+                      <li>後期研修（最短3年）：講義・演習＋実地経験（セルフチェック）</li>
+                      <li>あわせて MTDLP基礎研修と臨床実習指導者講習会を受講</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>日本作業療法士協会のeラーニング／会員ポータルで受講・進捗管理</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-card">
+                <h3>認定作業療法士</h3>
+                <p class="step-tag">ジェネラリストの証｜臨床・教育・研究・管理運営をひととおり</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>協会の正会員で、会員歴が通算5年以上</li>
+                      <li>臨床実践経験が通算5年以上</li>
+                      <li>都道府県作業療法士会の正会員であること</li>
+                      <li>認定作業療法士取得研修（共通研修・選択研修の講座）の修了</li>
+                      <li>臨床実習指導者講習会の修了、臨床能力実績3つ</li>
+                      <li>書類審査で認定。有効期間は5年（更新あり）</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>日本作業療法士協会（会員ポータルサイトから申請書をダウンロードして申請）</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="step top-step">
+              <div class="step-num">3</div>
+              <div class="step-card">
+                <h3>専門作業療法士</h3>
+                <p class="step-tag">スペシャリストの証｜特定分野の高度な実践能力</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>前提：認定作業療法士であること</li>
+                      <li>12分野から選ぶ：福祉用具／認知症／手外科／特別支援教育／高次脳機能障害／精神科急性期／摂食嚥下／訪問／がん／就労支援／脳血管障害／運転と地域移動支援</li>
+                      <li>分野ごとの研修カリキュラム（研修実践）を修了し、書類審査と試験に合格</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>日本作業療法士協会（分野ごとに「取得のための手引き」が公式サイトに掲載）</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <p class="note">※2024年度までの入会者は、前期・後期研修ではなく「基礎ポイント50ポイントの取得＋最低5年度分の協会会員歴」など、移行期の別ルートがあります。自分の入会年度で進み方が変わるため、協会の案内で確認してください（<span class="verify">要確認</span>：読み替え申請の受付期間など移行措置の期限）。</p>
+        </div>
+
+        <!-- PT -->
+        <div id="panel-pt" role="tabpanel" aria-labelledby="tab-pt" hidden>
+          <div class="stairs">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-card">
+                <h3>登録理学療法士</h3>
+                <p class="step-tag">土台の資格｜生涯学習制度（2022年度〜）</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>前期研修（最短2年）：座学22コマ＋実地研修32コマ</li>
+                      <li>後期研修（最短3年）：座学51コマ＋実地経験</li>
+                      <li>更新は5年ごと：50ポイント取得＋更新時研修の受講（要件を満たせば自動更新で、申請手続きは不要）</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>都道府県理学療法士会の研修会や日本理学療法士協会のeラーニングで受講し、マイページで履修を管理</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-card">
+                <h3>認定理学療法士</h3>
+                <p class="step-tag">臨床実践のスペシャリスト｜21分野</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>前提：登録理学療法士であること</li>
+                      <li>指定研修カリキュラム＋臨床認定カリキュラム（必須・任意）を受講</li>
+                      <li>日本理学療法学術研修大会に参加</li>
+                      <li>認定試験に合格</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>日本理学療法士協会マイページ（申請受付は例年8月1日〜31日）</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="step top-step">
+              <div class="step-num">3</div>
+              <div class="step-card">
+                <h3>専門理学療法士</h3>
+                <p class="step-tag">研究分野のスペシャリスト｜13分野</p>
+                <dl>
+                  <dt>何が必要か</dt>
+                  <dd>
+                    <ul>
+                      <li>前提：登録理学療法士であること（認定理学療法士を経なくても、登録から目指せる別ルート）</li>
+                      <li>協会主催のeラーニングによる指定カリキュラムを受講</li>
+                      <li>学術大会での発表と論文が必要</li>
+                      <li>口頭試問に合格</li>
+                    </ul>
+                  </dd>
+                  <dt>申し込み</dt>
+                  <dd>日本理学療法士協会マイページ（申請受付は例年8月1日〜31日）</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+          <p class="note">※認定・専門はどちらも5年ごとの更新制です。前提の登録理学療法士が失効すると、認定・専門の更新もできなくなります。2022年度より前に協会へ入会した方は、登録理学療法士の取得条件が異なる場合があります（協会の案内で確認してください）。</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-qual" aria-label="関連資格を知る">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">キャリアと資格</span></div>
+      <section id="qualifications">
+        <div class="sec-head">
+          <h2>関連資格を知る</h2>
+          <span class="sec-sub">OT・PTが取りにいくことのある、周辺の資格</span>
+        </div>
+        <p class="sec-desc">協会の認定資格（上の「資格の階段」）とは別に、臨床の幅を広げるために取られることの多い資格です。難易度や合格率は目安で、年度によって変わります。</p>
+
+        <div class="card">
+          <h3 style="margin:0 0 2px; font-size:1.08rem;">福祉住環境コーディネーター</h3>
+          <p style="margin:0 0 10px; font-size:0.85rem; color:var(--teal-dark); font-weight:700;">主催：東京商工会議所｜医療・福祉・建築をつなぐ住環境の検定</p>
+          <dl style="margin:0 0 6px; display:grid; grid-template-columns:5.6em 1fr; gap:4px 10px; font-size:0.88rem;">
+            <dt style="color:var(--muted); font-weight:700; font-size:0.8rem; padding-top:2px;">どんな資格か</dt>
+            <dd style="margin:0;">高齢者や障がいのある人が安全で快適に暮らせるよう、住宅改修や福祉用具の選定など、住環境の改善を提案する専門家を認定する検定試験。3級・2級・1級の3段階で、全級とも受験資格はなし（学歴・年齢などの制限なし、どの級からでも受験可）。合格基準は100点満点中70点以上。</dd>
+            <dt style="color:var(--muted); font-weight:700; font-size:0.8rem; padding-top:2px;">活かし方</dt>
+            <dd style="margin:0;">退院前の家屋調査や住宅改修の提案、福祉用具の選定で力を発揮する。2級以上の合格者は、介護保険を使った住宅改修の「理由書」を作成できます（自治体により要件が異なる場合があります）。訪問リハや回復期の退院支援と相性がよい。</dd>
+          </dl>
+          <div class="grade-row">
+            <span class="grade-name">3級</span>
+            <div><p>入門レベル。福祉と住環境の基礎知識の理解度を確認する。</p><p class="grade-meta">多肢選択式90分・年2回（自宅IBT／テストセンターCBT）｜合格率の目安 約4〜5割</p></div>
+          </div>
+          <div class="grade-row">
+            <span class="grade-name">2級</span>
+            <div><p>実務レベル。知識を実務に活かし、専門職と連携して具体的な解決策を提案できる力を見る。OT・PTが目指すことが多いのはこの級。</p><p class="grade-meta">多肢選択式90分・年2回（IBT／CBT）｜合格率の目安 約2割前半</p></div>
+          </div>
+          <div class="grade-row">
+            <span class="grade-name">1級</span>
+            <div><p>最上位。地域・社会レベルでの住環境の企画・提案まで問われる。</p><p class="grade-meta">多肢選択式＋記述式・年1回（CBTのみ）｜合格率の目安 約2割</p></div>
+          </div>
+          <p class="note">合格率は東京商工会議所が公表した2025年度の実績（3級41.4％・2級23.0％・1級19.7％）をもとにした目安です。年度や回によって変動が大きいため、受験前に公式サイトで最新データを確認してください。</p>
+        </div>
+
+        <div class="qual-list" style="margin-top:14px;">
+          <div class="qual">
+            <h3>介護支援専門員（ケアマネジャー）</h3>
+            <p class="qual-sub">介護保険のケアプランを作る専門職</p>
+            <dl>
+              <dt>どんな資格か</dt>
+              <dd>要介護認定を受けた人の相談に乗り、ケアプランの作成、サービス事業所との連絡調整、モニタリングを行う専門職。都道府県に登録される。</dd>
+              <dt>主催</dt>
+              <dd>各都道府県（介護支援専門員実務研修受講試験は年1回）</dd>
+              <dt>難易度</dt>
+              <dd>受験資格は、法定資格（OT・PTも対象）に基づく業務か相談援助業務に通算5年以上・900日以上従事していること。試験合格後に実務研修の修了が必要。合格率は2〜3割程度で年度により変動（2025年度は25.6％）</dd>
+              <dt>活かし方</dt>
+              <dd>居宅介護支援事業所や施設のケアマネとして働く道が開ける。リハ職の視点を持つケアマネは、運動機能や生活行為を見立てたプラン作りで強みが出る。</dd>
+            </dl>
+          </div>
+          <div class="qual">
+            <h3>福祉用具専門相談員</h3>
+            <p class="qual-sub">福祉用具の選定・適合を助言する役割｜OT・PTは講習なしで担える</p>
+            <dl>
+              <dt>どんな資格か</dt>
+              <dd>介護保険の福祉用具貸与・販売の場面で、利用者に合った用具の選定や使い方を助言する役割。福祉用具貸与・販売事業所には2名以上の配置が求められる。</dd>
+              <dt>主催</dt>
+              <dd>都道府県知事が指定する講習事業者（指定講習の修了で資格取得。国家試験はない）</dd>
+              <dt>難易度</dt>
+              <dd>一般的には指定講習50時間（令和8年度から53時間の新カリキュラム）＋修了評価。ただし<strong>作業療法士・理学療法士などの国家資格保有者は、講習を受けなくても福祉用具専門相談員として業務にあたれます</strong>（介護保険法施行令第4条）。</dd>
+              <dt>活かし方</dt>
+              <dd>「取る」というより「すでに担える」資格。福祉用具の選定場面や、貸与事業所との連携、訪問リハでの用具提案で、役割として明示できると立ち位置がはっきりする。</dd>
+            </dl>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-links" aria-label="協会・士会リンク">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">キャリアと資格</span></div>
+      <section id="links">
+        <div class="sec-head">
+          <h2>協会・士会リンク</h2>
+          <span class="sec-sub">全国団体と、都道府県士会の入口</span>
+        </div>
+        <p class="sec-desc">リンクは公式サイト・公式一覧で実在を確認できたものだけを入れています。個別リンクが未確認の都道府県は、各協会の公式一覧ページからたどれます。</p>
+
+        <div class="org-grid">
+          <div class="org">
+            <h3>日本作業療法士協会</h3>
+            <p>作業療法士の職能・学術団体。生涯学修制度、認定・専門作業療法士の情報はこちら。</p>
+            <a class="go" href="https://www.jaot.or.jp/" target="_blank" rel="noopener">公式サイトを開く →</a>
+          </div>
+          <div class="org">
+            <h3>日本理学療法士協会</h3>
+            <p>理学療法士の職能・学術団体。生涯学習制度、認定・専門理学療法士の情報はこちら。</p>
+            <a class="go" href="https://www.japanpt.or.jp/" target="_blank" rel="noopener">公式サイトを開く →</a>
+          </div>
+        </div>
+
+        <div class="list-link">
+          <p>都道府県作業療法士会の一覧<small>日本作業療法士協会の公式ページ。全47都道府県の士会サイトへリンクしています。</small></p>
+          <a class="go" href="https://www.jaot.or.jp/link/todofuken/" target="_blank" rel="noopener">一覧を開く →</a>
+        </div>
+        <div class="list-link">
+          <p>都道府県理学療法士会の一覧<small>日本理学療法士協会「新人オリエンテーション」ページ。各都道府県士会のホームページURLが載っています。</small></p>
+          <a class="go" href="https://www.japanpt.or.jp/pt/privilege_guide/orientation/" target="_blank" rel="noopener">一覧を開く →</a>
+        </div>
+
+        <h3 style="margin:22px 2px 8px; font-size:1.02rem;">近畿の士会（個別リンク確認済み）</h3>
+        <div class="pref-table">
+          <div class="pref-row"><span class="pref-name">滋賀県</span><a href="http://www.shiga-ot.jp/" target="_blank" rel="noopener">滋賀県作業療法士会</a><a href="https://www.shiga-pt.or.jp/" target="_blank" rel="noopener">滋賀県理学療法士会</a></div>
+          <div class="pref-row"><span class="pref-name">京都府</span><a href="https://kyoto-ot.jimdoweb.com/" target="_blank" rel="noopener">京都府作業療法士会</a><a href="https://www.kpta.jp/" target="_blank" rel="noopener">京都府理学療法士会</a></div>
+          <div class="pref-row"><span class="pref-name">大阪府</span><a href="http://www.osaka-ot.jp/" target="_blank" rel="noopener">大阪府作業療法士会</a><a href="https://www.physiotherapist-osk.or.jp/" target="_blank" rel="noopener">大阪府理学療法士会</a></div>
+          <div class="pref-row"><span class="pref-name">兵庫県</span><a href="https://ot-hyogo.or.jp/" target="_blank" rel="noopener">兵庫県作業療法士会</a><a href="https://hyogo-pt.or.jp/" target="_blank" rel="noopener">兵庫県理学療法士会</a></div>
+          <div class="pref-row"><span class="pref-name">奈良県</span><a href="https://www.naraot.jp/" target="_blank" rel="noopener">奈良県作業療法士会</a><a href="https://narapt.jp/training/n=hyrr" target="_blank" rel="noopener">奈良県理学療法士協会</a></div>
+          <div class="pref-row"><span class="pref-name">和歌山県</span><a href="http://wakayama-ot.jp/" target="_blank" rel="noopener">和歌山県作業療法士会</a><a href="https://pt-wakayama.or.jp/" target="_blank" rel="noopener">和歌山県理学療法士会</a></div>
+          <div class="pref-row"><span class="pref-name">三重県</span><span class="unset">三重県作業療法士会（リンク未設定）</span><a href="https://mie-pt.jp/" target="_blank" rel="noopener">三重県理学療法士会</a></div>
+        </div>
+        <p class="note">近畿以外の都道府県士会は、上の公式一覧ページから確認できます。全都道府県ぶんの個別リンクは、順次確認して追加していく予定です。</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-courses" aria-label="研修・講習を探す">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">研修と研究</span></div>
+      <section id="courses">
+        <div class="sec-head">
+          <h2>研修・講習を探す</h2>
+          <span class="sec-sub">協会・士会だけでなく、病院や個人が開く講習も</span>
+        </div>
+        <div class="sample-banner"><strong>サンプル</strong><span>このセクションの講習はすべてサンプルデータです。実在の講習ではありません。今後、主催者から集めた実際の情報を載せていく予定です。</span></div>
+
+        <div class="filter-card">
+          <h3>あなたの地域</h3>
+          <p class="hint">地域を選ぶと、その地域の講習に絞られます。将来は、プロフィールに都道府県（または地方）を登録してもらい、最初から自分の地域の講習が出る形にする予定です。</p>
+          <div class="filter-grid">
+            <div>
+              <label for="region-select">地方</label>
+              <select id="region-select">
+                <option value="">すべての地方</option>
+                <option value="kanto">関東</option>
+                <option value="chubu">中部</option>
+                <option value="kinki">近畿</option>
+                <option value="kyushu">九州・沖縄</option>
+                <option value="online">オンライン</option>
+              </select>
+            </div>
+            <div>
+              <label for="pref-select">都道府県</label>
+              <select id="pref-select">
+                <option value="">すべての都道府県</option>
+                <option value="東京都" data-region="kanto">東京都</option>
+                <option value="神奈川県" data-region="kanto">神奈川県</option>
+                <option value="愛知県" data-region="chubu">愛知県</option>
+                <option value="京都府" data-region="kinki">京都府</option>
+                <option value="大阪府" data-region="kinki">大阪府</option>
+                <option value="兵庫県" data-region="kinki">兵庫県</option>
+                <option value="奈良県" data-region="kinki">奈良県</option>
+                <option value="福岡県" data-region="kyushu">福岡県</option>
+              </select>
+            </div>
+          </div>
+          <div class="chip-row" role="group" aria-label="分野で絞る">
+            <span class="chip-label">分野</span>
+            <button type="button" class="chip" data-filter-group="field" data-value="" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="脳血管" aria-pressed="false">脳血管</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="運動器" aria-pressed="false">運動器</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="精神・認知症" aria-pressed="false">精神・認知症</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="発達" aria-pressed="false">発達</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="訪問・地域" aria-pressed="false">訪問・地域</button>
+            <button type="button" class="chip" data-filter-group="field" data-value="がん" aria-pressed="false">がん</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="料金で絞る">
+            <span class="chip-label">料金</span>
+            <button type="button" class="chip" data-filter-group="fee" data-value="" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-filter-group="fee" data-value="free" aria-pressed="false">無料のみ</button>
+            <button type="button" class="chip" data-filter-group="fee" data-value="paid" aria-pressed="false">有料のみ</button>
+          </div>
+          <div class="chip-row" role="group" aria-label="主催で絞る">
+            <span class="chip-label">主催</span>
+            <button type="button" class="chip" data-filter-group="host" data-value="" aria-pressed="true">すべて</button>
+            <button type="button" class="chip" data-filter-group="host" data-value="協会" aria-pressed="false">協会</button>
+            <button type="button" class="chip" data-filter-group="host" data-value="士会" aria-pressed="false">士会</button>
+            <button type="button" class="chip" data-filter-group="host" data-value="病院" aria-pressed="false">病院</button>
+            <button type="button" class="chip" data-filter-group="host" data-value="個人・研究会" aria-pressed="false">個人・研究会</button>
+          </div>
+        </div>
+
+        <p class="result-count" id="course-count" aria-live="polite"></p>
+        <div class="course-list" id="course-list"></div>
+        <div class="empty-msg" id="course-empty" hidden>条件に合う講習（サンプル）がありません。地域や分野を広げてみてください。</div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-research" aria-label="学会発表・研究の参考資料">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">研修と研究</span></div>
+      <section id="research">
+        <div class="sec-head">
+          <h2>学会発表・研究の参考資料</h2>
+          <span class="sec-sub">文献を探す入口と、抄録の型</span>
+        </div>
+        <p class="sec-desc">キーワードを入れると、各文献データベースの検索結果を新しいタブで開きます。本文は載せず、検索への導線だけを置いています（著作権のため）。</p>
+
+        <div class="card">
+          <div class="search-box">
+            <input type="text" id="lit-keyword" placeholder="キーワード（例：脳卒中 上肢 作業療法）" aria-label="文献検索キーワード" />
+          </div>
+          <div class="search-btns">
+            <button type="button" data-search="cinii">CiNii Research で検索</button>
+            <button type="button" class="alt" data-search="pubmed">PubMed で検索</button>
+            <button type="button" class="alt" data-search="scholar">Google Scholar で検索</button>
+          </div>
+          <p class="note">※CiNii Articles は2022年4月に CiNii Research へ統合されました。PubMed は英語キーワードのほうが多くヒットします。</p>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px; font-size:1rem;">抄録の基本構成</h3>
+          <div class="abstract-grid">
+            <div class="abstract-item"><h4>1. 背景</h4><p>なぜこのテーマか。先行研究で分かっていることと、まだ分からないこと。</p></div>
+            <div class="abstract-item"><h4>2. 目的</h4><p>この研究・報告で明らかにしたいことを一文で。</p></div>
+            <div class="abstract-item"><h4>3. 対象と方法</h4><p>誰に（人数・条件）、何を（介入・評価）、どう測ったか。倫理的配慮もここ。</p></div>
+            <div class="abstract-item"><h4>4. 結果</h4><p>数値と事実だけを。解釈は書かない。</p></div>
+            <div class="abstract-item"><h4>5. 考察</h4><p>結果の意味、先行研究との違い、限界（できなかったこと）。</p></div>
+            <div class="abstract-item"><h4>6. 結論</h4><p>目的への答えを短く。臨床でどう活かせるかまで書けると締まる。</p></div>
+          </div>
+        </div>
+
+        <h3 style="margin:26px 2px 6px; font-size:1.08rem;">新着の有益な文献</h3>
+        <p class="sec-desc" style="margin-bottom:10px;">文献データベースに新しく登録された論文を、テーマ別に拾って並べるイメージです。</p>
+        <div class="sample-banner"><strong>サンプル</strong><span>以下はサンプルデータで、実在の論文ではありません。今後は PubMed や CiNii の公開APIから定期的に取得して差し替える予定です。</span></div>
+        <div class="chip-row" role="group" aria-label="文献のテーマで絞る" style="margin:0 0 14px;">
+          <button type="button" class="chip" data-filter-group="theme" data-value="" aria-pressed="true">すべて</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="脳卒中" aria-pressed="false">脳卒中</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="認知症" aria-pressed="false">認知症</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="運動器" aria-pressed="false">運動器</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="訪問・地域" aria-pressed="false">訪問・地域</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="発達" aria-pressed="false">発達</button>
+          <button type="button" class="chip" data-filter-group="theme" data-value="がん" aria-pressed="false">がん</button>
+        </div>
+        <div class="lit-list" id="lit-list"></div>
+        <div class="empty-msg" id="lit-empty" hidden>このテーマの新着文献（サンプル）はありません。</div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-knowhow" aria-label="カルテの書き方とSOAP">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">現場ノウハウ</span></div>
+      <section id="knowhow">
+        <div class="sec-head">
+          <h2>実務ノウハウ：カルテの書き方とSOAP</h2>
+          <span class="sec-sub">毎日の記録を、短く・正確に・伝わる形で</span>
+        </div>
+        <p class="sec-desc">SOAPは「S＝主観」「O＝客観」「A＝評価」「P＝計画」の4つに分けて書く記録の型です。欄ごとに役割が決まっているので、「どこに何を書くか」で迷わなくなります。</p>
+
+        <div class="soap-grid">
+          <div class="soap-item">
+            <div class="soap-head">
+              <span class="soap-letter">S</span>
+              <h3>Subjective<small>主観的情報｜患者・家族の言葉</small></h3>
+            </div>
+            <dl>
+              <dt>何を書くか</dt>
+              <dd>患者本人の訴え・感想・希望、家族の言葉。本人が話したことは、できるだけそのままの言葉で。</dd>
+              <dt>ポイント</dt>
+              <dd>本人の言葉は「　」でくくって原文のまま書く。痛み・疲れ・しびれなどの訴えは「ある／ない」も含めて記録する。自分の解釈はここには混ぜない。</dd>
+            </dl>
+            <div class="example"><span class="ex-label">記入例</span>「右手が思うように動かなくて、お箸がうまく持てない」と話す。痛みの訴えはない。「家に帰ったら台所に立ちたい」と希望を述べる。</div>
+          </div>
+          <div class="soap-item">
+            <div class="soap-head">
+              <span class="soap-letter">O</span>
+              <h3>Objective<small>客観的情報｜見たこと・測ったこと・実施内容</small></h3>
+            </div>
+            <dl>
+              <dt>何を書くか</dt>
+              <dd>バイタルサイン、関節可動域や筋力などの測定値、観察した動作の様子、その日に実施した訓練の内容と量。</dd>
+              <dt>ポイント</dt>
+              <dd>数値で残す（角度・筋力・時間・回数・介助量）。条件（座位／立位、右／左、補助具の有無）をそろえて書くと経過が追える。事実だけを書き、解釈はAへ。</dd>
+            </dl>
+            <div class="example"><span class="ex-label">記入例</span>右手指の分離運動は不十分で、母指対立は一部可能。補助箸を使用し、5分ほどで豆をつまむ課題を20回実施。食事は8割摂取し、むせ込みなし。</div>
+          </div>
+          <div class="soap-item">
+            <div class="soap-head">
+              <span class="soap-letter">A</span>
+              <h3>Assessment<small>評価・考察｜SとOをつなげた判断</small></h3>
+            </div>
+            <dl>
+              <dt>何を書くか</dt>
+              <dd>SとOを結びつけた解釈、問題点の整理、経過の判断、今後の見通し（予後）。</dd>
+              <dt>ポイント</dt>
+              <dd>「どのOから、そう考えたか」の根拠をセットで書く。解釈だと分かるよう「〜と考えられる」「〜が影響している可能性」と表現する。前回と比べてどう変わったかもここへ。</dd>
+            </dl>
+            <div class="example"><span class="ex-label">記入例</span>手指の巧緻性低下が、箸操作の困難さの主な要因と考えられる。練習への意欲は保たれており、課題の成功体験が自信につながっている様子。</div>
+          </div>
+          <div class="soap-item plan">
+            <div class="soap-head">
+              <span class="soap-letter">P</span>
+              <h3>Plan<small>計画｜次にやること</small></h3>
+            </div>
+            <dl>
+              <dt>何を書くか</dt>
+              <dd>次回以降の訓練内容・頻度・量、進め方の変更、再評価の時期、中止や変更を判断する条件。</dd>
+              <dt>ポイント</dt>
+              <dd>誰が読んでも同じ実施ができる具体さで書く（「継続」だけでは伝わらない）。短期目標とつながっているか、再評価のタイミングが入っているかが鍵。</dd>
+            </dl>
+            <div class="example"><span class="ex-label">記入例</span>補助箸での食事練習を継続し、つまむ物の大きさを段階的に小さくする。2週間後に箸操作と食事自立度を再評価する。</div>
+          </div>
+        </div>
+        <p class="note">※記入例は書き方のイメージを示す創作の一般例です。実在の患者の記録ではありません。</p>
+
+        <div class="card" style="margin-top:14px;">
+          <h3 style="margin:0 0 10px; font-size:1rem;">カルテ記録の基本（SOAP以前の土台）</h3>
+          <ul class="basics-list">
+            <li><strong>5W1Hで書く</strong>：いつ・どこで・誰が・何を・なぜ・どのように。読み手が場面を再現できる記録にする。</li>
+            <li><strong>事実と解釈を分ける</strong>：見たこと・測ったことはそのまま、自分の考えは「〜と考えられる」と分けて書く。混ざると申し送りで誤解のもとになる。</li>
+            <li><strong>介入と反応をセットで</strong>：「何をしたか」だけでも、「どうだったか」だけでも不十分。実施した訓練と、そのときの患者の反応・変化を対にして残す。</li>
+            <li><strong>数値で残す</strong>：測れるものは測って書く（関節可動域、筋力、歩行距離、所要時間、介助量など）。「良くなった」より「10m→30m」のほうが経過が伝わる。</li>
+            <li><strong>略語は施設のルールで</strong>：院内で通じる略語でも、他職種や転院先、将来の自分には伝わらないことがある。正式名称を基本に、略語は施設の決まりの範囲で。</li>
+            <li><strong>記録は申し送り</strong>：カルテは「次の担当者が、自分がいなくても同じケアを続けられるか」で書く。書いたら一度読み返す。</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-fees" aria-label="診療報酬メモ">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">現場ノウハウ</span></div>
+      <section id="fees">
+        <div class="sec-head">
+          <h2>診療報酬メモ</h2>
+          <span class="sec-sub">疾患別リハビリテーション料の早見</span>
+        </div>
+        <div class="sample-banner"><strong>注意</strong><span>2024年度（令和6年度）改定ベースのイメージです。診療報酬は改定で変わります。正確な算定要件は、必ず最新の告示・通知で確認してください。</span></div>
+        <p class="sec-desc">点数は1単位（20分の個別療法）あたり。区分（Ⅰ・Ⅱ・Ⅲ）は施設基準の違いです。日数は「標準算定日数（算定できる上限）」で、超えた場合の例外（改善が見込める場合の継続、月13単位まで等）があります。</p>
+
+        <div class="fee-list">
+          <div class="fee">
+            <h3>脳血管疾患等リハビリテーション料</h3>
+            <div class="points"><span>Ⅰ 245点</span><span>Ⅱ 200点</span><span>Ⅲ 100点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd><span class="limit">180日</span>（発症・手術・急性増悪、または診断された日から）</dd>
+              <dt>対象の要点</dt><dd>脳梗塞・脳出血などの脳血管疾患、脊髄損傷、高次脳機能障害、パーキンソン病など</dd>
+            </dl>
+          </div>
+          <div class="fee">
+            <h3>廃用症候群リハビリテーション料</h3>
+            <div class="points"><span>Ⅰ 180点</span><span>Ⅱ 146点</span><span>Ⅲ 77点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd><span class="limit">120日</span>（廃用症候群の診断、または急性増悪から）</dd>
+              <dt>対象の要点</dt><dd>急性疾患などに伴う安静で生じた廃用症候群で、基本動作・日常生活能力が一定以上低下した患者</dd>
+            </dl>
+          </div>
+          <div class="fee">
+            <h3>運動器リハビリテーション料</h3>
+            <div class="points"><span>Ⅰ 185点</span><span>Ⅱ 170点</span><span>Ⅲ 85点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd><span class="limit">150日</span>（発症・手術・急性増悪、または診断された日から）</dd>
+              <dt>対象の要点</dt><dd>骨折などの上・下肢の複合損傷、関節疾患、脊椎疾患、運動器の悪性腫瘍など</dd>
+            </dl>
+          </div>
+          <div class="fee">
+            <h3>心大血管疾患リハビリテーション料</h3>
+            <div class="points"><span>Ⅰ 205点</span><span>Ⅱ 125点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd><span class="limit">150日</span>（治療開始日から）</dd>
+              <dt>対象の要点</dt><dd>急性心筋梗塞、狭心症、開心術後、大血管疾患、慢性心不全（左室駆出率40%以下など）</dd>
+            </dl>
+          </div>
+          <div class="fee">
+            <h3>呼吸器リハビリテーション料</h3>
+            <div class="points"><span>Ⅰ 175点</span><span>Ⅱ 85点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd><span class="limit">90日</span>（治療開始日から）</dd>
+              <dt>対象の要点</dt><dd>肺炎・無気肺、肺腫瘍、肺塞栓、COPD（重症度分類Ⅱ以上の状態）、食道がん・胃がん等の手術前後など</dd>
+            </dl>
+          </div>
+          <div class="fee">
+            <h3>がん患者リハビリテーション料</h3>
+            <div class="points"><span>205点</span></div>
+            <dl>
+              <dt>算定上限</dt><dd>標準算定日数の設定なし（<span class="limit">入院中の患者</span>が対象）</dd>
+              <dt>対象の要点</dt><dd>がんの治療（手術・化学療法・放射線治療・移植など）を行う、または行う予定の入院患者</dd>
+            </dl>
+          </div>
+        </div>
+        <p class="note">出典：厚生労働省「第7部 リハビリテーション」（医科診療報酬点数表）および中央社会保険医療協議会資料（疾患別リハビリテーション料の概要）。疾患別リハビリテーション料は、患者1人につき原則1日6単位まで（別に定める患者は9単位まで）など、単位数の上限もあります。</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="view" id="view-pro-bls" aria-label="いざという時のBLS">
+    <div class="proscope">
+      <div class="page-bar"><button type="button" class="back-btn" data-proback>← もどる</button><span class="page-cat">現場ノウハウ</span></div>
+      <section id="bls">
+        <div class="sec-head">
+          <h2>いざという時のBLS</h2>
+          <span class="sec-sub">成人への一次救命処置の流れ（医療従事者向け）</span>
+        </div>
+        <p class="sec-desc">倒れている人を見つけたら、の基本の流れです。ここでは医療従事者向けの流れ（脈拍の確認を含む）でまとめています。数値や手順の根拠は日本蘇生協議会（JRC）の蘇生ガイドラインです。<strong>正確な手順は、必ず最新のガイドラインと各施設のプロトコルで確認してください。</strong></p>
+
+        <div class="stairs">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-card">
+              <h3>反応の確認</h3>
+              <p class="step-tag">まず周囲の安全を確認してから近づく</p>
+              <dl>
+                <dt>やること</dt>
+                <dd>両肩を軽く叩きながら、耳元で大きな声で「大丈夫ですか」と呼びかける。反応がない、または判断に迷う場合は心停止の可能性を考えて次へ進む。</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-card">
+              <h3>応援要請・119番通報・AEDの手配</h3>
+              <p class="step-tag">人を集めるのと、通報と、AEDは同時に</p>
+              <dl>
+                <dt>やること</dt>
+                <dd>
+                  <ul>
+                    <li>大声で周囲の助けを呼ぶ</li>
+                    <li>特定の人を指名して頼む：「あなたは119番通報を」「あなたはAEDを持ってきてください」</li>
+                    <li>院内では緊急コール（コード）で応援を呼ぶ。1人きりの場合は、自分の携帯電話で119番し、スピーカー機能で指示を聞きながら進める</li>
+                  </ul>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-card">
+              <h3>呼吸と脈の確認（10秒以内）</h3>
+              <p class="step-tag">医療従事者は、呼吸と同時に頸動脈の脈も確認する</p>
+              <dl>
+                <dt>やること</dt>
+                <dd>
+                  <ul>
+                    <li>胸と腹の動きを見て、普段どおりの呼吸があるかを確認する（10秒以内）</li>
+                    <li>医療従事者は、呼吸の確認と同時に頸動脈の拍動を触れて確認してもよい</li>
+                    <li>普段どおりの呼吸がない・脈を確実に触れない・判断に迷う場合は、心停止とみなして直ちに胸骨圧迫へ</li>
+                    <li>しゃくりあげるような途切れ途切れの呼吸（死戦期呼吸）は「呼吸なし」と判断する</li>
+                    <li>脈の確認のために、胸骨圧迫の開始を遅らせない</li>
+                  </ul>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-card">
+              <h3>胸骨圧迫（心肺蘇生）</h3>
+              <p class="step-tag">強く・速く・絶え間なく</p>
+              <dl>
+                <dt>やり方</dt>
+                <dd>
+                  <ul>
+                    <li>部位：胸骨の下半分（胸の真ん中）。硬く平らな面の上で仰臥位</li>
+                    <li>深さ：約5cm（6cmを超えない）</li>
+                    <li>テンポ：100〜120回／分</li>
+                    <li>毎回、胸壁が元の高さに完全に戻るまで力を抜く（手は胸から離さない）</li>
+                    <li>中断は可能なかぎり短く、最小限にする</li>
+                    <li>人工呼吸ができる場合は、胸骨圧迫30回に人工呼吸2回（1回約1秒、胸が上がる程度）。できない場合は胸骨圧迫のみでよい</li>
+                    <li>疲れると圧迫が浅くなるため、救助者が複数いれば1〜2分ごとに交代する</li>
+                  </ul>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-card">
+              <h3>AEDの装着と音声指示に従う</h3>
+              <p class="step-tag">AEDが着いたら、迷わず電源を入れる</p>
+              <dl>
+                <dt>やること</dt>
+                <dd>
+                  <ul>
+                    <li>胸骨圧迫を続けながら、AEDの電源を入れ、音声メッセージの指示に従う</li>
+                    <li>電極パッドを右胸上部と左脇腹下の素肌にしっかり貼る</li>
+                    <li>心電図の解析中と、電気ショックの前後は、誰も傷病者に触れない（「離れてください」と声をかけて目で確認）</li>
+                    <li>ショック後は、脈の確認をせず、直ちに胸骨圧迫から再開する</li>
+                  </ul>
+                </dd>
+              </dl>
+            </div>
+          </div>
+          <div class="step top-step">
+            <div class="step-num">6</div>
+            <div class="step-card">
+              <h3>救急隊への引き継ぎまで続ける</h3>
+              <p class="step-tag">CPRとAEDは、引き継ぐか心拍再開が明らかになるまで</p>
+              <dl>
+                <dt>やること</dt>
+                <dd>
+                  <ul>
+                    <li>救急隊（院内では蘇生チーム）が到着するまで、胸骨圧迫とAEDのサイクルを続ける</li>
+                    <li>引き継ぎでは、倒れた時刻・発見時の状態・実施した内容（胸骨圧迫の開始時刻、AEDのショック回数など）を簡潔に伝える</li>
+                  </ul>
+                </dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <p class="note">出典：日本蘇生協議会（JRC）「JRC蘇生ガイドライン2025」（2025年10月オンライン版公開）および同ガイドラインに基づく成人BLSの要点。圧迫の深さ・テンポなどの数値はガイドライン2020から2025で大きくは変わっていません。このページは要点のメモです。実際の対応は最新のガイドラインと各施設のプロトコルに従ってください。</p>
+      </section>
+    </div>
   </section>
 
 </main>
@@ -15117,7 +16076,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.12";
+var KB_APP_VERSION = "v3.13";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -15362,7 +16321,7 @@ function refreshHome(){
 }
 
 /* ビュー切替 */
-var VIEWS = ["home","menu","quiz","result","drill","report","word","muscle","bookmark"];
+var VIEWS = ["home","menu","quiz","result","drill","report","word","muscle","bookmark","pro","pro-stairs","pro-qual","pro-links","pro-courses","pro-research","pro-knowhow","pro-fees","pro-bls"];
 var currentView = "home";
 /* ホーム目次タブ: タップで該当セクションへスムーズスクロール＋現在位置ハイライト */
 (function(){
@@ -17112,6 +18071,7 @@ $("drill-exit").addEventListener("click", function(){ show("menu"); });
 $("drill-again").addEventListener("click", function(){ startDrill(); });
 $("drill-done-home").addEventListener("click", function(){ show("home"); });
 $("btn-drill-home").addEventListener("click", function(){ show("drill"); });
+$("btn-pro-home").addEventListener("click", function(){ show("pro"); });
 $("set-drill").addEventListener("click", function(){ show("drill"); });
 
 /* ===== v3.11: 分解ドリルの解放コード =====
@@ -17971,6 +18931,163 @@ if(kbHasResume()) kbShowResumeBanner();
 else if(kbSettings.showOne) startOne();
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profileSeen) openProfile(true);
+</script>
+
+<script>
+/* ===== v3.13: 社会人向けページ（beta） ===== */
+(function () {
+
+      /* ---------- OT / PT tabs ---------- */
+      (function () {
+        var tabs = document.querySelectorAll('.tabs button[data-tab]');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+            document.getElementById('panel-ot').hidden = tab.dataset.tab !== 'ot';
+            document.getElementById('panel-pt').hidden = tab.dataset.tab !== 'pt';
+          });
+        });
+      })();
+
+      /* ---------- chip filter helper ---------- */
+      function makeChipGroup(groupName, onChange) {
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-filter-group="' + groupName + '"]'));
+        var state = { value: '' };
+        chips.forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+            state.value = chip.dataset.value;
+            onChange();
+          });
+        });
+        return state;
+      }
+
+      /* ---------- courses (sample data) ---------- */
+      var COURSES = [
+        { title: '脳卒中後の上肢機能アプローチ入門', host: '病院', hostName: 'サンプル記念病院 リハビリテーション科', date: '2027年1月16日（土）', pref: '奈良県', region: 'kinki', place: '奈良県奈良市（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 3,000円', target: 'OT・PT' },
+        { title: '認知症のある人の「できる」を引き出す生活行為支援', host: '士会', hostName: 'サンプル県作業療法士会', date: '2027年1月24日（日）', pref: '大阪府', region: 'kinki', place: '大阪府大阪市（対面＋オンライン）', online: true, field: '精神・認知症', fee: 'free', feeLabel: '無料', target: 'OT' },
+        { title: '精神科デイケアのプログラム運営を考える', host: '病院', hostName: 'サンプル精神科病院', date: '2027年1月30日（土）', pref: '神奈川県', region: 'kanto', place: '神奈川県横浜市（対面）', online: false, field: '精神・認知症', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT' },
+        { title: '肩関節疾患の評価と運動療法アップデート', host: '個人・研究会', hostName: 'サンプル運動器リハ研究会', date: '2027年2月6日（土）', pref: '', region: 'online', place: 'オンライン開催', online: true, field: '運動器', fee: 'paid', feeLabel: '有料 5,000円', target: 'PT・OT' },
+        { title: '訪問リハで使えるリスク管理と多職種連携', host: '病院', hostName: 'サンプル訪問看護ステーション', date: '2027年2月14日（日）', pref: '京都府', region: 'kinki', place: '京都府京都市（対面）', online: false, field: '訪問・地域', fee: 'free', feeLabel: '無料', target: 'OT・PT' },
+        { title: '発達障害のある子どもの感覚統合アプローチ基礎', host: '協会', hostName: 'サンプル作業療法協会（全国団体）', date: '2027年2月21日（日）', pref: '東京都', region: 'kanto', place: '東京都（対面＋オンライン）', online: true, field: '発達', fee: 'paid', feeLabel: '有料 8,000円', target: 'OT' },
+        { title: 'がんリハビリテーション チーム実践の進め方', host: '病院', hostName: 'サンプル大学病院', date: '2027年3月7日（日）', pref: '愛知県', region: 'chubu', place: '愛知県名古屋市（対面）', online: false, field: 'がん', fee: 'paid', feeLabel: '有料 6,000円', target: 'OT・PT' },
+        { title: '高次脳機能障害のある人の社会復帰支援', host: '士会', hostName: 'サンプル県作業療法士会', date: '2027年3月13日（土）', pref: '兵庫県', region: 'kinki', place: '兵庫県神戸市（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 2,000円', target: 'OT・PT' },
+        { title: 'フレイル予防と地域づくり 実践報告会', host: '個人・研究会', hostName: 'サンプル地域リハ研究会', date: '2027年3月20日（土）', pref: '福岡県', region: 'kyushu', place: '福岡県福岡市（対面＋オンライン）', online: true, field: '訪問・地域', fee: 'free', feeLabel: '無料', target: 'OT・PT' }
+      ];
+
+      var regionSelect = document.getElementById('region-select');
+      var prefSelect = document.getElementById('pref-select');
+      var courseList = document.getElementById('course-list');
+      var courseEmpty = document.getElementById('course-empty');
+      var courseCount = document.getElementById('course-count');
+
+      var fieldState, feeState, hostState;
+      function renderCourses() {
+        var region = regionSelect.value;
+        var pref = prefSelect.value;
+        var shown = COURSES.filter(function (c) {
+          if (region && c.region !== region) return false;
+          if (pref && c.pref !== pref) return false;
+          if (fieldState.value && c.field !== fieldState.value) return false;
+          if (feeState.value && c.fee !== feeState.value) return false;
+          if (hostState.value && c.host !== hostState.value) return false;
+          return true;
+        });
+        courseList.innerHTML = shown.map(function (c) {
+          return '<article class="course">' +
+            '<div class="badges"><span class="badge sample">サンプル</span><span class="badge host">主催：' + c.host + '</span>' +
+            (c.fee === 'free' ? '<span class="badge free">無料</span>' : '<span class="badge paid">' + c.feeLabel + '</span>') +
+            (c.online ? '<span class="badge">オンライン可</span>' : '<span class="badge">対面のみ</span>') + '</div>' +
+            '<h3>' + c.title + '</h3>' +
+            '<dl>' +
+            '<dt>主催</dt><dd>' + c.hostName + '</dd>' +
+            '<dt>日時</dt><dd>' + c.date + '</dd>' +
+            '<dt>場所</dt><dd>' + c.place + '</dd>' +
+            '<dt>分野</dt><dd>' + c.field + '</dd>' +
+            '<dt>対象</dt><dd>' + c.target + '</dd>' +
+            '</dl></article>';
+        }).join('');
+        courseEmpty.hidden = shown.length !== 0;
+        courseCount.textContent = '講習（サンプル） ' + shown.length + ' 件 / 全 ' + COURSES.length + ' 件';
+      }
+      fieldState = makeChipGroup('field', renderCourses);
+      feeState = makeChipGroup('fee', renderCourses);
+      hostState = makeChipGroup('host', renderCourses);
+      regionSelect.addEventListener('change', function () {
+        if (prefSelect.value) {
+          var opt = prefSelect.options[prefSelect.selectedIndex];
+          if (opt && opt.dataset.region !== regionSelect.value) prefSelect.value = '';
+        }
+        renderCourses();
+      });
+      prefSelect.addEventListener('change', function () {
+        var opt = prefSelect.options[prefSelect.selectedIndex];
+        if (opt && opt.dataset.region) regionSelect.value = opt.dataset.region;
+        renderCourses();
+      });
+      renderCourses();
+
+      /* ---------- literature search links ---------- */
+      var SEARCH_URLS = {
+        cinii: function (q) { return 'https://cir.nii.ac.jp/all?q=' + encodeURIComponent(q) + '&lang=ja'; },
+        pubmed: function (q) { return 'https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(q); },
+        scholar: function (q) { return 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q) + '&hl=ja'; }
+      };
+      var keywordInput = document.getElementById('lit-keyword');
+      document.querySelectorAll('[data-search]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = keywordInput.value.trim();
+          if (!q) { keywordInput.focus(); return; }
+          window.open(SEARCH_URLS[btn.dataset.search](q), '_blank', 'noopener');
+        });
+      });
+      keywordInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var q = keywordInput.value.trim();
+          if (q) window.open(SEARCH_URLS.cinii(q), '_blank', 'noopener');
+        }
+      });
+
+      /* ---------- new literature (sample data) ---------- */
+      var LITERATURE = [
+        { title: '脳卒中後上肢麻痺に対する課題指向型訓練の効果：ランダム化比較試験', authors: '山田 花子、佐藤 一郎 ほか', source: 'リハビリテーション系学術誌 2026年（サンプル）', theme: '脳卒中', kw: '脳卒中 上肢 課題指向型訓練' },
+        { title: '認知症のある人の生活行為障害と住環境調整の関連：横断研究', authors: '鈴木 次郎、高橋 三郎 ほか', source: '作業療法系学術誌 2026年（サンプル）', theme: '認知症', kw: '認知症 生活行為 環境調整 作業療法' },
+        { title: '変形性膝関節症に対する運動療法の用量と効果の関係', authors: '田中 四郎、伊藤 五郎 ほか', source: '理学療法系学術誌 2026年（サンプル）', theme: '運動器', kw: '変形性膝関節症 運動療法' },
+        { title: '訪問リハビリテーション利用者の身体活動量と転倒リスクの検討', authors: '中村 六郎、山本 七子 ほか', source: '地域リハビリテーション系学術誌 2026年（サンプル）', theme: '訪問・地域', kw: '訪問リハビリテーション 身体活動量 転倒' },
+        { title: '発達障害のある子どもへの感覚統合アプローチの短期的効果', authors: '小林 八重、加藤 九郎 ほか', source: '小児リハビリテーション系学術誌 2026年（サンプル）', theme: '発達', kw: '発達障害 感覚統合 作業療法' },
+        { title: 'がん患者の倦怠感に対する運動介入：システマティックレビュー', authors: '渡辺 十郎、斎藤 冬子 ほか', source: 'がんリハビリテーション系学術誌 2026年（サンプル）', theme: 'がん', kw: 'がん 倦怠感 運動介入 リハビリテーション' }
+      ];
+      var litList = document.getElementById('lit-list');
+      var litEmpty = document.getElementById('lit-empty');
+      var themeState;
+      function renderLit() {
+        var shown = LITERATURE.filter(function (l) { return !themeState.value || l.theme === themeState.value; });
+        litList.innerHTML = shown.map(function (l) {
+          return '<article class="lit">' +
+            '<div class="badges" style="margin-bottom:6px;"><span class="badge sample">サンプル</span><span class="badge host">' + l.theme + '</span></div>' +
+            '<h3>' + l.title + '</h3>' +
+            '<p class="meta">' + l.authors + '｜' + l.source + '</p>' +
+            '<div class="lit-foot"><a href="' + SEARCH_URLS.cinii(l.kw) + '" target="_blank" rel="noopener">CiNii Research で探す →</a>' +
+            '<a href="' + SEARCH_URLS.pubmed(l.kw) + '" target="_blank" rel="noopener">PubMed で探す →</a></div>' +
+            '</article>';
+        }).join('');
+        litEmpty.hidden = shown.length !== 0;
+      }
+      themeState = makeChipGroup('theme', renderLit);
+      renderLit();
+
+      /* ---------- navigation（v3.13: 本体アプリの show() に接続） ---------- */
+      document.querySelectorAll('[data-progoto]').forEach(function (btn) {
+        btn.addEventListener('click', function () { show(btn.getAttribute('data-progoto')); });
+      });
+      document.querySelectorAll('[data-proback]').forEach(function (btn) {
+        btn.addEventListener('click', function () { show('pro'); });
+      });
+      var proToHome = document.getElementById('btn-pro-tohome');
+      if (proToHome) proToHome.addEventListener('click', function () { show('home'); });
+})();
 </script>
 </body>
 </html>
