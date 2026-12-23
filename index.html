@@ -2,6 +2,23 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<script>
+/* v3.18: 区分がCE学生・ST学生の保存済みプロフィールでは、起動時に専用ページへ自動で移動する（本体のチラ見えを防ぐため、headで最初に判定する）。
+   回避方法：URLに ?stay=1 を付けると移動しない。そのタブを開いている間（sessionStorageが残る間）は本体をそのまま使え、設定から区分も変更できる */
+(function(){
+  try{
+    if(/[?&]stay=1(?:&|$)/.test(location.search)){
+      try{ sessionStorage.setItem("kb-stay-main", "1"); }catch(e){}
+      return;
+    }
+    try{ if(sessionStorage.getItem("kb-stay-main") === "1") return; }catch(e){}
+    var d = JSON.parse(localStorage.getItem("kokushi-bunkai-v1") || "null");
+    var role = d && d.profile && d.profile.role;
+    if(role === "CE") location.replace("https://kokushibunkai.com/ce/");
+    else if(role === "ST") location.replace("https://kokushibunkai.com/st/");
+  }catch(e){}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#123c5e">
@@ -423,7 +440,19 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
   padding:2px; display:grid; place-items:center; min-height:0; width:54px; height:54px; justify-self:center}
 .icon-pick .avatar{width:44px; height:44px; font-size:1.15rem}
 .icon-pick.on{border-color:var(--accent)}
-.sheet-actions{display:grid; gap:10px; margin-top:24px}
+/* v3.18: ニックネーム欄とアイコンを横並びにし、アイコン候補は折り畳みにする */
+.name-icon-row{display:flex; gap:14px; align-items:flex-start}
+.name-icon-row .name-field{flex:1 1 52%; min-width:0}
+.name-icon-row .icon-field{flex:1 1 48%; min-width:0}
+.icon-current-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.icon-current-btn{border:3px solid transparent; background:transparent; border-radius:50%;
+  padding:2px; display:grid; place-items:center; min-height:0; cursor:pointer}
+.icon-current-btn .avatar{width:44px; height:44px; font-size:1.15rem}
+#profile-icon-toggle{min-height:44px; padding:8px 12px; font-size:.85rem}
+#profile-icons{margin-top:12px}
+.name-limit-note{color:var(--accent); font-weight:700}
+.sheet-actions{display:grid; gap:10px; margin-top:24px; position:sticky; bottom:0; z-index:5;
+  background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:10px} /* v3.18: 保存ボタンをシート下部に吸着表示（v3.11の演習開始バーと同じ考え方） */
 .ext-link.wide{grid-column:1/-1}
 .trend-note{margin:12px 0 0}
 @media (prefers-reduced-motion: reduce){
@@ -1074,7 +1103,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.17 beta（設定の説明文を整理）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.18 beta（起動時の自動振り分け・設定シート改善）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -2365,9 +2394,22 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <h2 id="profile-title">設定</h2>
     <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
-    <label class="field-lab" for="profile-name">ニックネーム</label>
-    <input class="field-input" id="profile-name" type="text" maxlength="12" autocomplete="off"
-      placeholder="例：たろう" enterkeyhint="done">
+    <div class="name-icon-row">
+      <div class="name-field">
+        <label class="field-lab" for="profile-name">ニックネーム</label>
+        <input class="field-input" id="profile-name" type="text" autocomplete="off"
+          placeholder="例：たろう" enterkeyhint="done">
+        <p class="small name-limit-note" id="profile-name-note" style="display:none;margin:6px 0 0">ニックネームは12文字までです</p>
+      </div>
+      <div class="icon-field">
+        <span class="field-lab" id="profile-icon-lab">アイコン</span>
+        <div class="icon-current-row">
+          <button type="button" class="icon-current-btn" id="profile-icon-current-btn" aria-label="アイコンを変更する"><span class="avatar" id="profile-icon-current"></span></button>
+          <button class="btn ghost" type="button" id="profile-icon-toggle" aria-expanded="false" aria-controls="profile-icons">アイコンを変更する</button>
+        </div>
+      </div>
+    </div>
+    <div class="icon-grid" id="profile-icons" role="group" aria-labelledby="profile-icon-lab" style="display:none"></div>
 
     <span class="field-lab" id="profile-role-lab">区分</span>
     <div class="role-seg" role="group" aria-labelledby="profile-role-lab">
@@ -2384,8 +2426,6 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
       <button type="button" id="btn-role-pro-ot">現役OT<small>現役PT・OT向けページへ ›</small></button>
     </div>
 
-    <span class="field-lab" id="profile-icon-lab">アイコン</span>
-    <div class="icon-grid" id="profile-icons" role="group" aria-labelledby="profile-icon-lab"></div>
 
     <span class="field-lab">表示設定</span>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer">
@@ -16251,7 +16291,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.17";
+var KB_APP_VERSION = "v3.18";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16407,6 +16447,8 @@ function renderProfileDraft(){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  var curIcon = $("profile-icon-current"); /* v3.18: 横並びの現在アイコン表示も下書きに同期する */
+  if(curIcon){ var dic = profileIcon(draftIcon); curIcon.innerHTML = dic.svg; curIcon.style.background = dic.color; }
   $("profile-save").disabled = !$("profile-name").value.trim();
 }
 function openProfile(firstRun){
@@ -16418,6 +16460,8 @@ function openProfile(firstRun){
   $("profile-save").textContent = firstRun ? "保存して1問目へ" : "保存する";
   $("profile-skip").textContent = firstRun ? "あとで設定する（1問目へ）" : "キャンセル";
   renderProfileDraft();
+  kbSetIconPicker(!profile); /* v3.18: プロフィール未設定（初回）は候補を最初から開き、設定済みは現在アイコンだけ表示する */
+  var nameNote = $("profile-name-note"); if(nameNote) nameNote.style.display = "none";
   if(typeof kbApplyShowOne === "function") kbApplyShowOne();
   if(typeof kbApplyCommentsVisible === "function") kbApplyCommentsVisible();
   if(typeof kbApplyRankingJoin === "function") kbApplyRankingJoin(); /* ランキング参加ON/OFFも保存値と同期 */ /* 質問・コメント表示も保存値と同期 */ /* 「とりあえず1問を表示する」を保存値と同期（初回設定・設定モーダル共通シート） */
@@ -16438,6 +16482,15 @@ PROFILE_ICONS.forEach(function(ic, i){
   b.addEventListener("click", function(){ draftIcon = i; renderProfileDraft(); });
   $("profile-icons").appendChild(b);
 });
+/* v3.18: アイコン候補の折り畳み開閉（開閉状態は保存に影響しない） */
+var iconPickerOpen = false;
+function kbSetIconPicker(open){
+  iconPickerOpen = !!open;
+  var g = $("profile-icons"); if(g) g.style.display = iconPickerOpen ? "" : "none";
+  var t = $("profile-icon-toggle"); if(t) t.setAttribute("aria-expanded", iconPickerOpen ? "true" : "false");
+}
+$("profile-icon-toggle").addEventListener("click", function(){ kbSetIconPicker(!iconPickerOpen); });
+$("profile-icon-current-btn").addEventListener("click", function(){ kbSetIconPicker(!iconPickerOpen); });
 document.querySelectorAll(".role-seg button").forEach(function(b){
   b.addEventListener("click", function(){ draftRole = b.getAttribute("data-role"); renderProfileDraft(); });
 });
@@ -16447,7 +16500,19 @@ document.querySelectorAll(".role-seg button").forEach(function(b){
   var b = $(pair[0]);
   if(b) b.addEventListener("click", function(){ kbSetProRole(pair[1]); closeProfile(); show("pro"); });
 });
-$("profile-name").addEventListener("input", renderProfileDraft);
+/* v3.18: ニックネームは12文字まで。超えた分はその場で切り捨て、そのときだけ注記を出す（常設ラベルは置かない）。数え方はコードポイント単位（日本語1文字＝1） */
+var PROFILE_NAME_MAX = 12;
+$("profile-name").addEventListener("input", function(){
+  var chars = Array.from(this.value);
+  var note = $("profile-name-note");
+  if(chars.length > PROFILE_NAME_MAX){
+    this.value = chars.slice(0, PROFILE_NAME_MAX).join("");
+    if(note) note.style.display = "";
+  }else if(note){
+    note.style.display = "none";
+  }
+  renderProfileDraft();
+});
 $("profile-name").addEventListener("keydown", function(e){
   if(e.key === "Enter" && this.value.trim()) $("profile-save").click();
 });
