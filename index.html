@@ -295,6 +295,17 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .tax-panel .chip-label:first-child{margin-top:0}
 .op-msg-text{width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; background:var(--surface); color:var(--ink)}
 .tax-row:disabled{opacity:.45; cursor:not-allowed}
+/* v3.21: 演習の条件指定の大項目・中項目も、ホームの項目別と同じカード形式（.tax-row）に統一する。
+   選択中はホームの選択色（ネイビー枠＋選択色背景）で示し、右端の丸にチェックが入る */
+.f-cards{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+.tax-row .t-check{flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:2px solid var(--line);
+  display:grid; place-items:center; font-size:.78rem; font-weight:900; color:transparent; background:var(--surface)}
+.tax-row.on{border-color:var(--navy); background:var(--sel-bg); box-shadow:0 0 0 1px var(--navy), var(--shadow)}
+.tax-row.on .t-check{background:var(--navy); border-color:var(--navy); color:#fff}
+@media (prefers-color-scheme: dark){
+  .tax-row.on{border-color:#1e5b8a; box-shadow:0 0 0 1px #1e5b8a, var(--shadow)}
+  .tax-row.on .t-check{background:#1e5b8a; border-color:#1e5b8a}
+}
 .chip-label{font-size:.78rem; font-weight:900; color:var(--sub); margin:16px 0 0}
 .chip:disabled{opacity:.38; cursor:not-allowed}
 .chip .cnt{font-size:.72rem; opacity:.75; margin-left:4px}
@@ -302,6 +313,14 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 #year-seg button{flex:0 0 auto; padding:9px 13px; border-radius:999px}
 #year-seg button.on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:none}
 @media (prefers-color-scheme: dark){ #year-seg button.on{background:#1e5b8a; border-color:#1e5b8a} }
+/* v3.20: 区分タブ（#cat-seg）の視認性改善。選択中は年度チップと同じネイビー背景＋白文字ではっきり示し、
+   非選択は本文色にして読みやすくする。対象外（disabled）は薄くするだけでは伝わらないため、
+   不透明に戻したうえで「対象外」の小ラベルを付け、選べないことが見た目で分かるようにする（並び・動作は従来どおり） */
+#cat-seg button{color:var(--ink)}
+#cat-seg button.on{background:var(--navy); color:#fff; box-shadow:none}
+@media (prefers-color-scheme: dark){ #cat-seg button.on{background:#1e5b8a} }
+#cat-seg button:disabled{opacity:1; color:var(--sub); background:transparent; box-shadow:none; cursor:not-allowed}
+#cat-seg button:disabled::after{content:"対象外"; display:block; font-size:.62rem; font-weight:700; letter-spacing:.08em; margin-top:1px}
 #sub-chips{display:block}
 /* v3.11: 演習の開始バー（該当数＋「この条件で解く」）を画面下部・下部タブバーの上に吸着表示する */
 .filter-bar{position:sticky; bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; background:var(--sel-bg); border:2px solid var(--line); border-radius:16px; box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:10px 12px; margin-top:12px} /* v3.19: 保存バーと同じく色付き背景＋太枠＋濃い影で浮かせ、本体との境界を一目で分かるようにした（stickyの仕組み・文言・動作は従来どおり） */
@@ -1115,7 +1134,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.19 beta（バーの視認性改善・演習メニュー2列化）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.21 beta（項目別カードの表示統一）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16305,7 +16324,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.19";
+var KB_APP_VERSION = "v3.21";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16832,9 +16851,10 @@ function unitProgress(cat, name){
   return {done: done, total: total};
 }
 function renderUnitProgress(){
+  var rateMaps = historyRateMaps(); /* v3.21: ホームの項目別カードにも本人の正答率（レポート・演習側カードと同一定義）を併記する */
   unitProgEls.forEach(function(e){
     var p = unitProgress(e.cat, e.name);
-    e.num.textContent = "解いた " + p.done + "／" + p.total + "問";
+    e.num.textContent = "解いた " + p.done + "／" + p.total + "問 ・ " + rateLabel(rateMaps.units[unitKey(e.cat, e.name)]);
     e.bar.style.width = p.total ? Math.round(p.done / p.total * 100) + "%" : "0%";
   });
 }
@@ -17138,6 +17158,80 @@ function filteredQuestions(){
            questionMatchesClass(q);
   });
 }
+/* v3.20: 大項目・中項目チップに出す本人の正答率。
+   集計の定義は学習レポートの大項目別・中項目別集計と同一にする：
+   studyHistory の試行（解き直し含む）を、問題コードから現在の区分・大項目・中項目へ読み替えて数え、
+   プロフィール範囲外の問題の記録はレポート同様に除く。正答率 = Math.round(正解数/試行数*100)、試行0は「未挑戦」 */
+var qByCodeForRate = null;
+function historyRateMaps(){
+  if(!qByCodeForRate){
+    qByCodeForRate = {};
+    QUESTIONS.forEach(function(q){ qByCodeForRate[q[0]] = q; });
+  }
+  var units = {}, subs = {};
+  studyHistory.forEach(function(h){
+    var q = qByCodeForRate[h.code];
+    if(!q || !profileAllowsQuestion(q)) return;
+    var uk = qUnitKey(q), sk = qSubKey(q);
+    if(!units[uk]) units[uk] = {total:0, correct:0};
+    units[uk].total++; if(h.correct) units[uk].correct++;
+    if(!subs[sk]) subs[sk] = {total:0, correct:0};
+    subs[sk].total++; if(h.correct) subs[sk].correct++;
+  });
+  return {units:units, subs:subs};
+}
+function rateLabel(st){
+  return (!st || !st.total) ? "未挑戦" : "正答率" + Math.round(st.correct/st.total*100) + "%";
+}
+function qByCodeMap(){
+  if(!qByCodeForRate){
+    qByCodeForRate = {};
+    QUESTIONS.forEach(function(q){ qByCodeForRate[q[0]] = q; });
+  }
+  return qByCodeForRate;
+}
+/* v3.21: 演習カードに出す進捗（解いた問題数）。分母は件数表示と同じ条件（プロフィール範囲・選択中の年度）で数える */
+function unitProgressFor(key){
+  var parts = key.split("|");
+  var total = unitCountFor(key), seen = {}, done = 0;
+  if(total){
+    var map = qByCodeMap();
+    studyHistory.forEach(function(h){
+      if(!h || seen[h.code]) return;
+      var q = map[h.code];
+      if(q && profileAllowsQuestion(q) && qCat(q) === parts[0] && qMajor(q) === parts[1] &&
+         (!filterYears.length || yearSelected(q[1]))){ seen[h.code] = 1; done++; }
+    });
+  }
+  return {done:done, total:total};
+}
+function subProgressFor(key){
+  var parts = key.split("|");
+  var total = subCountFor(key), seen = {}, done = 0;
+  if(total){
+    var map = qByCodeMap();
+    studyHistory.forEach(function(h){
+      if(!h || seen[h.code]) return;
+      var q = map[h.code];
+      if(q && profileAllowsQuestion(q) && qCat(q) === parts[0] && qMajor(q) === parts[1] && qSub(q) === parts[2] &&
+         (!filterYears.length || yearSelected(q[1]))){ seen[h.code] = 1; done++; }
+    });
+  }
+  return {done:done, total:total};
+}
+/* カードの番号バッジ（ホームの項目別カードと同じ番号・色を引く） */
+function unitBadgeFor(cat, name){
+  var list = unitTaxonomyFor(cat);
+  for(var i = 0; i < list.length; i++){
+    if(list[i].name === name) return {num:list[i].num || "", color:list[i].color || "#5b6b77"};
+  }
+  return {num:(cat === "pt" ? "PT" : cat === "ot" ? "OT" : "共通"), color:"#5b6b77"};
+}
+function cardProgHTML(prog, rateText){
+  return '<span class="t-prog"><span class="t-bar"><i style="width:' +
+    (prog.total ? Math.round(prog.done / prog.total * 100) : 0) + '%"></i></span>' +
+    '<span class="t-prog-num">解いた ' + prog.done + '／' + prog.total + '問 ・ ' + rateText + '</span></span>';
+}
 function unitCountFor(key){
   var parts = key.split("|");
   return QUESTIONS.filter(function(q){
@@ -17193,25 +17287,34 @@ function subsForMajor(cat, major){
   return subs;
 }
 function renderUnitChips(){
+  chipsBox.className = "f-cards"; /* v3.21: チップ並びからホームと同じカード形式へ */
   chipsBox.innerHTML = "";
   var all = document.createElement("button");
-  all.type = "button"; all.className = "chip" + (!filterUnits.length ? " on" : "");
-  all.textContent = "すべての大項目";
+  all.type = "button"; all.className = "tax-row" + (!filterUnits.length ? " on" : "");
+  all.setAttribute("aria-pressed", !filterUnits.length ? "true" : "false");
+  all.innerHTML = '<span class="t-main"><span class="t-name">すべての大項目</span></span><span class="t-check" aria-hidden="true">✓</span>';
   all.addEventListener("click", clearUnits);
   chipsBox.appendChild(all);
   var list = classListForCats();
   var label = $("unit-label");
   if(label) label.textContent = "大項目（" + list.length + "項目・複数選択可）";
+  var rateMaps = historyRateMaps(); /* v3.20: チップに本人の正答率（レポートと同一集計）を併記する */
   list.forEach(function(item){
     var n = unitCountFor(item.key);
     if(n === 0 && !unitSelected(item.key) && !showEmptyChips) return; /* v3.11: 収録なしの大項目は初期非表示（切り替えで表示） */
+    var sel = unitSelected(item.key);
+    var badge = unitBadgeFor(item.cat, item.name);
+    var subN = subsForMajor(item.cat, item.name).length;
     var b = document.createElement("button");
-    b.type = "button"; b.className = "chip" + (unitSelected(item.key) ? " on" : "");
+    b.type = "button"; b.className = "tax-row" + (sel ? " on" : "");
     b.setAttribute("data-unit", item.key);
-    var prefix = item.num ? item.num + " "
-      : (filterCat === "all" && item.cat !== "common" ? (item.cat === "pt" ? "PT専門 " : "OT専門 ") : "");
-    b.innerHTML = esc(prefix + item.name) + '<span class="cnt">' + (n ? n + "問" : "収録なし") + '</span>';
-    b.disabled = n === 0 && !unitSelected(item.key);
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+    b.innerHTML = '<span class="t-num" style="background:' + badge.color + '">' + esc(badge.num) + '</span>' +
+      '<span class="t-main"><span class="t-name">' + esc(item.name) + '</span>' +
+      '<span class="t-sub">中項目' + subN + ' ・ ' + (n ? n + "問収録" : "収録なし") + '</span>' +
+      (n ? cardProgHTML(unitProgressFor(item.key), rateLabel(rateMaps.units[item.key])) : '') + '</span>' +
+      '<span class="t-check" aria-hidden="true">✓</span>';
+    b.disabled = n === 0 && !sel;
     b.addEventListener("click", function(){ toggleUnit(item.key); });
     chipsBox.appendChild(b);
   });
@@ -17255,6 +17358,7 @@ function renderSubChips(){
   var arrow = $("sub-arrow");
   if(arrow) arrow.textContent = subExpanded ? "▾" : "▸";
   box.style.display = subExpanded ? "" : "none";
+  var rateMaps = historyRateMaps(); /* v3.20: 中項目チップにも同じ形式で正答率を併記する */
   filterUnits.forEach(function(key){
     var parts = key.split("|");
     var cat = parts[0], major = parts[1];
@@ -17263,11 +17367,12 @@ function renderSubChips(){
     head.textContent = major + " の中項目";
     box.appendChild(head);
     var row = document.createElement("div");
-    row.className = "chips";
+    row.className = "f-cards"; /* v3.21: 中項目もカード形式へ */
     var selSubs = subsForUnit(key);
     var allB = document.createElement("button");
-    allB.type = "button"; allB.className = "chip" + (!selSubs.length ? " on" : "");
-    allB.textContent = "すべて";
+    allB.type = "button"; allB.className = "tax-row" + (!selSubs.length ? " on" : "");
+    allB.setAttribute("aria-pressed", !selSubs.length ? "true" : "false");
+    allB.innerHTML = '<span class="t-main"><span class="t-name">すべて</span></span><span class="t-check" aria-hidden="true">✓</span>';
     allB.addEventListener("click", function(){ clearSubsFor(key); });
     row.appendChild(allB);
     subsForMajor(cat, major).forEach(function(name){
@@ -17275,8 +17380,12 @@ function renderSubChips(){
       var n = subCountFor(sk);
       if(n === 0 && !subSelected(sk) && !showEmptyChips) return; /* v3.11: 収録なしの中項目は初期非表示（切り替えで表示） */
       var b = document.createElement("button");
-      b.type = "button"; b.className = "chip" + (subSelected(sk) ? " on" : "");
-      b.innerHTML = esc(name) + '<span class="cnt">' + (n ? n + '問' : '収録なし') + '</span>';
+      b.type = "button"; b.className = "tax-row" + (subSelected(sk) ? " on" : "");
+      b.setAttribute("aria-pressed", subSelected(sk) ? "true" : "false");
+      b.innerHTML = '<span class="t-main"><span class="t-name">' + esc(name) + '</span>' +
+        '<span class="t-sub">' + (n ? n + "問収録" : "収録なし") + '</span>' +
+        (n ? cardProgHTML(subProgressFor(sk), rateLabel(rateMaps.subs[sk])) : '') + '</span>' +
+        '<span class="t-check" aria-hidden="true">✓</span>';
       b.disabled = n === 0 && !subSelected(sk);
       b.addEventListener("click", function(){ toggleSub(sk); });
       row.appendChild(b);
