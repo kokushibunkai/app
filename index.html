@@ -403,6 +403,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 @media(min-width:640px){ .sheet{place-items:center; padding:20px} .sheet-card{border-radius:26px} }
 .sheet-card h2{font-size:1.3rem; font-weight:900}
 .sheet-card .lead{margin:7px 0 0; color:var(--sub); font-size:.9rem; line-height:1.7}
+.sheet-card .lead .lead-note{display:block; margin-top:6px; font-size:.78rem}
 .field-lab{display:block; font-size:.82rem; font-weight:900; margin:20px 0 8px}
 .field-input{width:100%; font:inherit; font-weight:700; padding:13px 15px; min-height:52px;
   border:2px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink)}
@@ -1073,7 +1074,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.16 beta（現役PT・OTの職種引き継ぎ）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.17 beta（設定の説明文を整理）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1368,6 +1369,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
       <div class="sec-head"><h2>がんばったランキング</h2><span class="small">解いた問題の種類数（正解・不正解は問いません）</span></div>
       <div class="card">
         <p class="small" id="rank-counts" style="margin:0 0 8px;display:none"></p>
+        <p class="small" style="margin:0 0 8px;font-size:.78rem">登録人数を数えるため、匿名の合図が送信されます。</p>
         <p class="small" id="rank-note" style="margin:0 0 8px">読み込み中…</p>
         <div id="rank-me" style="margin:0 0 6px"></div>
         <div class="rank-frame"><div id="rank-list" class="rank-scroll"></div><div class="rank-fade" aria-hidden="true"></div></div>
@@ -2361,7 +2363,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分を設定すると、ホームと学習レポートに表示されます。区分を設定すると、専門問題は自分の区分に合わせて出題されます。プロフィール未設定の場合は、PT専門・OT専門の両方から出題されます。CE学生を選んだ場合は、このアプリでは共通問題のみが出題され、ホームにCE版への入口が出ます。ST学生を選んだ場合は、ST版へ移動します。ニックネームはこの端末にだけ保存されます。登録人数の集計のため、匿名の合図だけが送信されます。あとからいつでも変更できます。</p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <label class="field-lab" for="profile-name">ニックネーム</label>
     <input class="field-input" id="profile-name" type="text" maxlength="12" autocomplete="off"
@@ -16249,7 +16251,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.16";
+var KB_APP_VERSION = "v3.17";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16420,7 +16422,7 @@ function openProfile(firstRun){
   if(typeof kbApplyCommentsVisible === "function") kbApplyCommentsVisible();
   if(typeof kbApplyRankingJoin === "function") kbApplyRankingJoin(); /* ランキング参加ON/OFFも保存値と同期 */ /* 質問・コメント表示も保存値と同期 */ /* 「とりあえず1問を表示する」を保存値と同期（初回設定・設定モーダル共通シート） */
   $("profile-sheet").classList.add("on");
-  if(!firstRun) $("profile-name").focus();
+  if(!profile) $("profile-name").focus(); /* v3.17: フォーカスはプロフィール未設定のときだけ（設定済みで開いたときに変更を促されるように見えないように） */
 }
 function closeProfile(){
   $("profile-sheet").classList.remove("on");
@@ -16989,7 +16991,7 @@ function updateProfileScopeUI(){
   var note = $("cat-profile-note");
   if(note){
     note.textContent = profile
-      ? (profileIsCE() ? "プロフィール区分が「CE学生」のため、このアプリでは共通問題のみ出題されます。CEの国家試験対策はCE版をご利用ください。"
+      ? (profileIsCE() ? "プロフィール区分が「CE学生」のため、CEの国家試験対策はCE版をご利用ください（このアプリでは共通問題のみ出題されます）。"
               : only ? "プロフィール区分に合わせて、出題範囲は" + profileScopeLabel() + "です。" + (only==="pt" ? "OT専門" : "PT専門") + "は表示されません。"
               : "プロフィール区分が「その他」のため、共通・PT専門・OT専門のすべてを選べます。")
       : "プロフィール未設定のため、共通・PT専門・OT専門のすべてを選べます。区分を設定すると、専門問題は自分の区分に合わせて出題されます。";
