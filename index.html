@@ -140,6 +140,16 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .today-card .btn{margin-top:12px}
 .today-num.one{background:var(--teal)}
 .today-card + .today-card{margin-top:12px}
+/* v3.24: ホーム冒頭の「とりあえず1問」「今日の5問」も項目別グリッドと同じ2列に横並びにする（狭い画面では1列）。
+   注記は各カードと同じセル（.start-cell）に入れ、表示ON/OFFはセルごと切り替える。
+   片方だけ表示のときは .single で残ったカードを全幅にする */
+.start-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:stretch}
+.start-grid.single{grid-template-columns:1fr}
+@media(max-width:560px){ .start-grid{grid-template-columns:1fr} }
+.start-cell{display:flex; flex-direction:column; min-width:0}
+.start-cell .today-card{flex:1}
+.start-grid .today-num{width:60px; height:60px; border-radius:16px}
+.start-grid .today-num b{font-size:1.55rem}
 .q-figure{margin:0 0 14px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px}
 .q-figure img{max-width:min(100%,340px); max-height:420px; width:auto; height:auto}
 .q-note{font-size:.84rem; color:var(--sub); background:var(--surface2); border-radius:12px; padding:10px 13px; margin:0 0 14px; line-height:1.65}
@@ -155,6 +165,12 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .unit-card p,.year-card p{margin:3px 0 0; font-size:.8rem; color:var(--sub)}
 .year-card .big{font-size:1.5rem; font-weight:900; color:var(--navy)}
 .year-card .big.fit{font-size:1.08rem; letter-spacing:-.02em; white-space:nowrap}
+/* v3.24: ホーム「年度別に解く」の年度カードは3列にする（他の .grid2 は2列のまま）。
+   3列でも読みやすいよう、年度カードだけ余白と文字を少し詰める */
+#home-sec-year .grid2{grid-template-columns:1fr 1fr 1fr}
+#home-sec-year .year-card{padding:13px 11px}
+#home-sec-year .year-card .big{font-size:1.28rem}
+#home-sec-year .year-card p{font-size:.74rem; line-height:1.55}
 
 .link-row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .ext-link{display:block; text-decoration:none; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
@@ -297,7 +313,11 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .tax-row:disabled{opacity:.45; cursor:not-allowed}
 /* v3.21: 演習の条件指定の大項目・中項目も、ホームの項目別と同じカード形式（.tax-row）に統一する。
    選択中はホームの選択色（ネイビー枠＋選択色背景）で示し、右端の丸にチェックが入る */
-.f-cards{display:flex; flex-direction:column; gap:10px; margin-top:12px}
+/* v3.24: 演習のカード並び（.f-cards）もホームの .tax-list と同じ2列グリッドにする（狭い画面では1列）。
+   「すべての大項目」「すべて」の行は .f-wide で全幅のまま */
+.f-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+@media(max-width:560px){ .f-cards{grid-template-columns:1fr} }
+.f-cards > .f-wide{grid-column:1/-1}
 .tax-row .t-check{flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:2px solid var(--line);
   display:grid; place-items:center; font-size:.78rem; font-weight:900; color:transparent; background:var(--surface)}
 .tax-row.on{border-color:var(--navy); background:var(--sel-bg); box-shadow:0 0 0 1px var(--navy), var(--shadow)}
@@ -915,26 +935,32 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     </div>
 
     <div class="sec" id="home-sec-start">
-      <div class="card today-card" id="home-one-card">
-        <div class="today-num one"><div><b>1</b><br><span>問</span></div></div>
-        <div style="flex:1; min-width:0">
-          <span class="tag">とりあえず1問</span>
-          <h3 style="margin-top:7px">開いたら、まず1問だけ</h3>
-          <p id="home-one-note">第61回〜第41回の共通問題2,100問＋PT・OT専門問題4,200問、全6,300問から1問出題。解いたら選択肢ごとの分解解説が見られます。</p>
-          <button class="btn" id="btn-one" type="button">とりあえず1問を解く</button>
+      <div class="start-grid" id="start-grid">
+        <div class="start-cell" id="home-one-cell">
+          <div class="card today-card" id="home-one-card">
+            <div class="today-num one"><div><b>1</b><br><span>問</span></div></div>
+            <div style="flex:1; min-width:0">
+              <span class="tag">とりあえず1問</span>
+              <h3 style="margin-top:7px">開いたら、まず1問だけ</h3>
+              <p id="home-one-note">第61回〜第41回の共通問題2,100問＋PT・OT専門問題4,200問、全6,300問から1問出題。解いたら選択肢ごとの分解解説が見られます。</p>
+              <button class="btn" id="btn-one" type="button">とりあえず1問を解く</button>
+            </div>
+          </div>
+          <p class="small" id="home-one-setting-note" style="margin:8px 2px 0">次回からとりあえず1問をスキップしたい場合は、設定でオフにできます。</p>
+        </div>
+        <div class="start-cell" id="home-today-cell">
+          <div class="card today-card" id="home-sec-today">
+            <div class="today-num"><div><b>5</b><br><span>問</span></div></div>
+            <div style="flex:1; min-width:0">
+              <span class="tag accent">今日の5問</span>
+              <h3 style="margin-top:7px">選択肢を分解して解く、今日の5問</h3>
+              <p>正解だけでなく「なぜ他の選択肢が違うか」まで確認できます。</p>
+              <button class="btn accent" id="btn-today" type="button">今日の5問をはじめる</button>
+            </div>
+          </div>
+          <p class="small" id="home-today-setting-note" style="margin:8px 2px 0">次回から今日の5問をスキップしたい場合は、設定でオフにできます。</p>
         </div>
       </div>
-      <p class="small" id="home-one-setting-note" style="margin:8px 2px 0">次回からとりあえず1問をスキップしたい場合は、設定でオフにできます。</p>
-      <div class="card today-card" id="home-sec-today">
-        <div class="today-num"><div><b>5</b><br><span>問</span></div></div>
-        <div style="flex:1; min-width:0">
-          <span class="tag accent">今日の5問</span>
-          <h3 style="margin-top:7px">選択肢を分解して解く、今日の5問</h3>
-          <p>正解だけでなく「なぜ他の選択肢が違うか」まで確認できます。</p>
-          <button class="btn accent" id="btn-today" type="button">今日の5問をはじめる</button>
-        </div>
-      </div>
-      <p class="small" id="home-today-setting-note" style="margin:8px 2px 0">次回から今日の5問をスキップしたい場合は、設定でオフにできます。</p>
     </div>
 
     <div class="sec" id="home-sec-unit">
@@ -1150,7 +1176,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.23 beta（更新バナーの修正）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.24 beta（カードの列を調整）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16149,12 +16175,24 @@ function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.strin
 /* v3.16: 社会人向けページの職種（現役PT/OTボタンで保持。profile.roleとは独立で、区分・出題プール・ランキングには使わない） */
 function kbProRole(){ return kbSettings.proRole === "pt" ? "pt" : "ot"; }
 function kbSetProRole(r){ if(r !== "pt" && r !== "ot") return; if(kbSettings.proRole === r) return; kbSettings.proRole = r; kbSaveSettings(); }
+/* v3.24: 1問・5問の2列グリッド調整。片方だけ表示のときは残った方を全幅（.single）にし、両方オフならグリッド自体を隠す */
+function kbSyncStartGrid(){
+  var g = $("start-grid"); if(!g) return;
+  var n = (kbSettings.showOne ? 1 : 0) + (kbSettings.showToday ? 1 : 0);
+  g.classList.toggle("single", n === 1);
+  g.style.display = n === 0 ? "none" : "";
+}
 function kbApplyShowOne(){
-  var card = $("home-one-card"); if(card) card.style.display = kbSettings.showOne ? "" : "none";
-  var note = $("home-one-setting-note"); if(note) note.style.display = kbSettings.showOne ? "" : "none";
+  var cell = $("home-one-cell");
+  if(cell) cell.style.display = kbSettings.showOne ? "" : "none";
+  else{
+    var card = $("home-one-card"); if(card) card.style.display = kbSettings.showOne ? "" : "none";
+    var note = $("home-one-setting-note"); if(note) note.style.display = kbSettings.showOne ? "" : "none";
+  }
   var chip = document.querySelector('#home-toc button[data-toc="home-sec-start"]');
   if(chip) chip.style.display = kbSettings.showOne ? "" : "none";
   var cb = $("set-show-one"); if(cb) cb.checked = kbSettings.showOne;
+  kbSyncStartGrid();
 }
 kbLoadSettings();
 var kbSetOneEl = $("set-show-one");
@@ -16163,11 +16201,16 @@ if(kbSetOneEl) kbSetOneEl.addEventListener("change", function(){
 });
 /* v3.22: 今日の5問の表示ON/OFF（showOne と同じ仕組み） */
 function kbApplyShowToday(){
-  var card = $("home-sec-today"); if(card) card.style.display = kbSettings.showToday ? "" : "none";
-  var note = $("home-today-setting-note"); if(note) note.style.display = kbSettings.showToday ? "" : "none";
+  var cell = $("home-today-cell");
+  if(cell) cell.style.display = kbSettings.showToday ? "" : "none";
+  else{
+    var card = $("home-sec-today"); if(card) card.style.display = kbSettings.showToday ? "" : "none";
+    var note = $("home-today-setting-note"); if(note) note.style.display = kbSettings.showToday ? "" : "none";
+  }
   var chip = document.querySelector('#home-toc button[data-toc="home-sec-today"]');
   if(chip) chip.style.display = kbSettings.showToday ? "" : "none";
   var cb = $("set-show-today"); if(cb) cb.checked = kbSettings.showToday;
+  kbSyncStartGrid();
 }
 kbApplyShowToday();
 var kbSetTodayDispEl = $("set-show-today");
@@ -16475,7 +16518,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.23";
+var KB_APP_VERSION = "v3.24";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -17442,7 +17485,7 @@ function renderUnitChips(){
   chipsBox.className = "f-cards"; /* v3.21: チップ並びからホームと同じカード形式へ */
   chipsBox.innerHTML = "";
   var all = document.createElement("button");
-  all.type = "button"; all.className = "tax-row" + (!filterUnits.length ? " on" : "");
+  all.type = "button"; all.className = "tax-row f-wide" + (!filterUnits.length ? " on" : "");
   all.setAttribute("aria-pressed", !filterUnits.length ? "true" : "false");
   all.innerHTML = '<span class="t-main"><span class="t-name">すべての大項目</span></span><span class="t-check" aria-hidden="true">✓</span>';
   all.addEventListener("click", clearUnits);
@@ -17522,7 +17565,7 @@ function renderSubChips(){
     row.className = "f-cards"; /* v3.21: 中項目もカード形式へ */
     var selSubs = subsForUnit(key);
     var allB = document.createElement("button");
-    allB.type = "button"; allB.className = "tax-row" + (!selSubs.length ? " on" : "");
+    allB.type = "button"; allB.className = "tax-row f-wide" + (!selSubs.length ? " on" : "");
     allB.setAttribute("aria-pressed", !selSubs.length ? "true" : "false");
     allB.innerHTML = '<span class="t-main"><span class="t-name">すべて</span></span><span class="t-check" aria-hidden="true">✓</span>';
     allB.addEventListener("click", function(){ clearSubsFor(key); });
