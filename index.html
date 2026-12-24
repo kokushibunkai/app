@@ -12,8 +12,10 @@
       return;
     }
     try{ if(sessionStorage.getItem("kb-stay-main") === "1") return; }catch(e){}
+    var sh = null;
+    try{ sh = JSON.parse(localStorage.getItem("kokushi-bunkai-profile-v1") || "null"); }catch(e){}
     var d = JSON.parse(localStorage.getItem("kokushi-bunkai-v1") || "null");
-    var role = d && d.profile && d.profile.role;
+    var role = (sh && sh.name && sh.role) || (d && d.profile && d.profile.role);
     if(role === "CE") location.replace("https://kokushibunkai.com/ce/");
     else if(role === "ST") location.replace("https://kokushibunkai.com/st/");
   }catch(e){}
@@ -947,14 +949,14 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     </div>
 
     <div class="card split-banner subtle" id="ce-banner">
-      <a class="split-half" href="https://kokushibunkai.com/ce/">
+      <a class="split-half" id="ce-half" href="https://kokushibunkai.com/ce/">
         <span class="tag">臨床工学技士（CE）</span>
         <h3 style="margin-top:7px">国試分解 CE版はこちら</h3>
         <p>CE版に第39回〜第32回の全1,440問が入りました。CE学生の方はこちらからどうぞ。</p>
         <p class="split-days">第40回試験まで あと<b id="ce-days-left">–</b>日</p>
         <span class="ce-go">CE版を開く →</span>
       </a>
-      <a class="split-half" href="https://kokushibunkai.com/st/">
+      <a class="split-half" id="st-half" href="https://kokushibunkai.com/st/">
         <span class="tag">言語聴覚士（ST）</span>
         <h3 style="margin-top:7px">国試分解 ST版はこちら</h3>
         <p>ST版に第28回と第25回（午前）の全300問が入りました。ST学生の方はこちらからどうぞ。</p>
@@ -1122,7 +1124,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.27 beta（演習カード3列のはみ出し修正）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.28 beta（プロフィール統一・CE/ST版との連携強化）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16217,6 +16219,7 @@ if(kbSetTodayDispEl) kbSetTodayDispEl.addEventListener("change", function(){
    運用ルール：ここに載せるのは機能追加・収録追加クラスの大きな更新だけ。
    細かい表示調整・文言修正は載せない。更新は新しい順に先頭へ足すだけ。 */
 var NEWS_ITEMS = [
+  {date:"2026-12-24", title:"プロフィールをPT・OT版／CE版／ST版で統一しました", body:"ニックネームとアイコンが3つの版で共通になりました。あわせて、CE版・ST版でも引き継ぎコードや使い方・説明書が使えるようになり、ホームのCE・STバナーは選んでいる区分に合わせて表示するようになりました。"},
   {date:"2026-12-24", title:"筋肉ノートが83筋に増え、骨分解ノートとイラスト筋肉クイズを追加しました", body:"分解筋肉ノートの収録を50筋から83筋に増やしました。あわせて、骨のランドマークをまとめた「骨分解ノート」（全44件）と、イラストを見て筋肉名を当てるミニゲーム「イラスト筋肉クイズ」を追加しました。どちらもホームの「調べる・覚える」から開けます。"},
   {date:"2026-12-24", title:"使い方・説明書とお知らせを追加しました", body:"各機能の使い方と設定の説明ページを追加しました。アプリの更新情報は、この「お知らせ」でお伝えします。"},
   {date:"2026-12-23", title:"全8,040問になりました", body:"PT・OTの過去問21年分6,300問に、臨床工学技士（CE）1,440問、言語聴覚士（ST）300問を合わせて、全8,040問を収録しました。"},
@@ -16283,6 +16286,72 @@ if(kbCmtHideEl) kbCmtHideEl.addEventListener("click", function(){ kbSetCommentsV
 var kbCmtShowEl = $("cmt-show");
 if(kbCmtShowEl) kbCmtShowEl.addEventListener("click", function(){ kbSetCommentsVisible(true); });
 
+/* ===== v3.28: プロフィールの3版統一 =====
+   ニックネーム・アイコン・uid は PT・OT版／CE版／ST版で共通の保存キー
+   （kokushi-bunkai-profile-v1）に一本化する。学習記録・表示設定は従来どおり版ごとに保存する。
+   移行：共通キーにプロフィールが無い場合は、この端末に残っている各版の既存プロフィール
+   （この版→PT・OT版→CE版→ST版の優先順）と uid（同じ優先順）から共通キーを作る。
+   既存ユーザーのプロフィールが消えることはない。
+   採用：共通キーにプロフィールがあれば、この版の profile として読み込み、この版の
+   保存（state）にも写す（旧版や本体の起動時振り分けとの互換のため）。
+   保存：プロフィールを保存したら共通キーへも書き出す（kbProfilePublish）。 */
+var KB_PROFILE_KEY = "kokushi-bunkai-profile-v1";
+var KB_PROFILE_ROLES = ["PT","OT","CE","ST","その他"];
+function kbSharedProfileRead(){
+  try{ var d = JSON.parse(localStorage.getItem(KB_PROFILE_KEY));
+    return (d && typeof d === "object" && !Array.isArray(d)) ? d : null;
+  }catch(e){ return null; }
+}
+function kbSharedProfileWrite(p){
+  try{ localStorage.setItem(KB_PROFILE_KEY, JSON.stringify(p)); }catch(e){}
+}
+function kbLegacyProfileFrom(stateKey){
+  try{ var d = JSON.parse(localStorage.getItem(stateKey));
+    if(d && d.profile && typeof d.profile === "object" && d.profile.name)
+      return {name:String(d.profile.name).slice(0,12),
+              role:KB_PROFILE_ROLES.indexOf(d.profile.role) !== -1 ? d.profile.role : "その他",
+              icon:d.profile.icon|0};
+  }catch(e){}
+  return null;
+}
+function kbLegacyUidFrom(settingsKey){
+  try{ var d = JSON.parse(localStorage.getItem(settingsKey));
+    if(d && typeof d.uid === "string" && d.uid) return d.uid;
+  }catch(e){}
+  return null;
+}
+function kbProfileUnify(){
+  var shared = kbSharedProfileRead() || {};
+  var changed = false;
+  if(!shared.name){
+    var prof = profile || kbLegacyProfileFrom("kokushi-bunkai-v1") || kbLegacyProfileFrom("kokushi-bunkai-ce-v1") || kbLegacyProfileFrom("kokushi-bunkai-st-v1");
+    if(prof){ shared.name = prof.name; shared.role = prof.role; shared.icon = prof.icon|0; changed = true; }
+  }
+  if(!shared.uid){
+    var uid = kbSettings.uid || kbLegacyUidFrom("kokushi-bunkai-settings-v1") || kbLegacyUidFrom("kokushi-bunkai-ce-settings-v1") || kbLegacyUidFrom("kokushi-bunkai-st-settings-v1");
+    if(uid){ shared.uid = uid; changed = true; }
+  }
+  if(changed) kbSharedProfileWrite(shared);
+  if(shared.name){
+    profile = {name:String(shared.name).slice(0,12),
+               role:KB_PROFILE_ROLES.indexOf(shared.role) !== -1 ? shared.role : (profile ? profile.role : "その他"),
+               icon:shared.icon|0};
+    profileSeen = true;
+    saveState();
+  }
+  if(shared.uid && kbSettings.uid !== shared.uid){
+    kbSettings.uid = shared.uid;
+    kbSaveSettings();
+  }
+}
+function kbProfilePublish(){
+  var shared = kbSharedProfileRead() || {};
+  if(kbSettings.uid) shared.uid = kbSettings.uid;
+  if(profile){ shared.name = profile.name; shared.role = profile.role; shared.icon = profile.icon|0; }
+  kbSharedProfileWrite(shared);
+}
+kbProfileUnify();
+
 /* 登録人数カウント: プロフィール登録時に匿名の合図だけを1回送る。
    ニックネーム・職種・アイコン・学習記録は送らない。
    既存プロフィールで更新後に初回起動した場合も、起動時の呼び出しで1回数える。
@@ -16322,6 +16391,10 @@ function kbUid(){
   if(!kbSettings.uid){
     kbSettings.uid = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     kbSaveSettings();
+    /* v3.28: 新しく作ったuidは3版共通キーにも写し、版ごとに別uidが育たないようにする */
+    var sh = kbSharedProfileRead();
+    if(sh){ if(sh.uid !== kbSettings.uid){ sh.uid = kbSettings.uid; kbSharedProfileWrite(sh); } }
+    else kbSharedProfileWrite({uid: kbSettings.uid});
   }
   return kbSettings.uid;
 }
@@ -16514,7 +16587,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.27";
+var KB_APP_VERSION = "v3.28";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16743,6 +16816,7 @@ $("profile-save").addEventListener("click", function(){
   var name = $("profile-name").value.trim().slice(0,12);
   if(!name) return;
   profile = {name:name, role:draftRole, icon:draftIcon};
+  kbProfilePublish(); /* v3.28: 3版共通キーへも保存する */
   closeProfile();
   if(draftRole === "CE"){ location.href = "https://kokushibunkai.com/ce/"; return; }
   if(draftRole === "ST"){ location.href = "https://kokushibunkai.com/st/"; return; }
@@ -16769,6 +16843,11 @@ function kbDaysLeft(y, m, d){
 function refreshHome(){
   var ceB = document.getElementById("ce-banner");
   if(ceB) ceB.style.display = (profile && (profile.role === "PT" || profile.role === "OT")) ? "none" : "";
+  /* v3.28: バナーは選んでいる区分に合わせて出す（CE学生にはCE版だけ、ST学生にはST版だけ） */
+  var ceHalf = document.getElementById("ce-half"), stHalf = document.getElementById("st-half");
+  var kbRole328 = profile ? profile.role : "";
+  if(ceHalf) ceHalf.style.display = kbRole328 === "ST" ? "none" : "";
+  if(stHalf) stHalf.style.display = kbRole328 === "CE" ? "none" : "";
   var ceDaysEl = document.getElementById("ce-days-left");
   if(ceDaysEl) ceDaysEl.textContent = kbDaysLeft(2027, 3, 7);
   var stDaysEl = document.getElementById("st-days-left");
@@ -18967,6 +19046,7 @@ function kbHandoverApply(data){
     kbSaveSettings();
   }
   saveState();
+  kbProfilePublish(); /* v3.28: 引き継いだプロフィール・uidを3版共通キーにも反映 */
   var msg = $("handover-load-msg");
   if(msg) msg.textContent = "引き継ぎが完了しました。画面を更新します…";
   setTimeout(function(){ location.reload(); }, 900);
