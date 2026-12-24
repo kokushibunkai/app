@@ -317,9 +317,27 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 @media(max-width:560px){ .f-cards{grid-template-columns:1fr} }
 .f-cards > .f-wide{grid-column:1/-1}
 /* v3.26: 演習の項目別カード（.f-cards）は広い画面（PC幅）では3列にする（スマホは1列・中幅は2列のまま） */
-@media(min-width:900px){ .f-cards{grid-template-columns:1fr 1fr 1fr} }
+/* v3.27: 3列でカードがコンテナ幅を超えてはみ出す不具合の修正。原因は grid の 1fr が
+   minmax(auto,1fr) 扱いで、カード内テキストの最小幅よりトラックが縮まなかったこと。
+   トラックを minmax(0,1fr) にし、カードにも min-width:0 を付けて縮めるようにした。
+   あわせて3列では余白・バッジ・文字を少し詰め、3列が自然に収まる形にした（スマホ・中幅は従来どおり） */
+@media(min-width:900px){
+  .f-cards{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .f-cards > .tax-row{min-width:0; padding:9px 10px; gap:8px}
+  .f-cards .tax-row .t-num{min-width:36px; font-size:.66rem; padding:5px 3px}
+  .f-cards .tax-row .t-name{font-size:.88rem}
+  .f-cards .tax-row .t-sub{font-size:.7rem}
+  .f-cards .tax-row .t-check{width:20px; height:20px; font-size:.7rem}
+  .f-cards .tax-row .t-prog{gap:6px; margin-top:5px}
+  .f-cards .tax-row .t-prog-num{font-size:.68rem; min-width:0; overflow:hidden; text-overflow:ellipsis}
+}
 /* v3.26: イラスト筋肉クイズ */
 .iq-note{font-size:.72rem; color:var(--sub); line-height:1.6; margin:12px 0 0}
+/* v3.27: スタート画面のイラスト見本サムネイル（収録イラストから4筋を小さく並べる） */
+.iq-thumbs{display:flex; gap:8px; margin-top:14px}
+.iq-thumbs figure{flex:1 1 0; min-width:0; margin:0; text-align:center}
+.iq-thumbs img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:10px; background:#f6f8fa; display:block}
+.iq-thumbs figcaption{font-size:.68rem; font-weight:700; color:var(--sub); margin-top:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .iq-hud{display:flex; justify-content:space-between; align-items:center; font-weight:700; margin-bottom:8px}
 .iq-hud .iq-score{color:var(--navy); font-size:1.05rem}
 .iq-hud .iq-combo{color:var(--accent); font-size:.95rem; min-height:1.2em}
@@ -1104,7 +1122,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.26 beta（ホーム整理・筋肉ノート83筋・骨ノートとイラストクイズ追加）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.27 beta（演習カード3列のはみ出し修正）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1516,6 +1534,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <div class="sec-head"><h2>イラスト筋肉クイズ</h2><button class="btn ghost" type="button" data-kb-home="1">← ホーム</button></div>
     <div class="card" id="iq-screen-start">
       <p style="margin:0;line-height:1.8">赤く光っている筋肉の<strong>名前</strong>を4択から選ぶミニゲームです。全13問・1問8秒。速く答えるほどスピードボーナス（残り時間×10点）が入ります。連続正解でコンボ！</p>
+      <div class="iq-thumbs" id="iq-thumbs" aria-hidden="true"></div>
       <button class="btn block" type="button" id="iq-btn-start" style="margin-top:14px">スタート</button>
       <p class="iq-note">※イラストは位置のイメージです。正確な形や付着部は教科書等でご確認ください。イラストは随時見直し・更新しています。</p>
     </div>
@@ -1879,7 +1898,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
           <h2>研修・講習を探す</h2>
           <span class="sec-sub">協会・士会だけでなく、病院や個人が開く講習も</span>
         </div>
-        <div class="sample-banner"><strong>サンプル</strong><span>このセクションの講習はすべてサンプルデータです。実在の講習ではありません。今後、主催者から集めた実際の情報を載せていく予定です。</span></div>
+        <div class="sample-banner"><strong>お知らせ</strong><span>掲載している講習は、各主催者の公式案内をもとにした実在の情報です。日時・料金・申込方法は変わることがあるため、必ず主催者の案内でご確認ください。</span></div>
 
         <div class="filter-card">
           <h3>あなたの地域</h3>
@@ -1939,7 +1958,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 
         <p class="result-count" id="course-count" aria-live="polite"></p>
         <div class="course-list" id="course-list"></div>
-        <div class="empty-msg" id="course-empty" hidden>条件に合う講習（サンプル）がありません。地域や分野を広げてみてください。</div>
+        <div class="empty-msg" id="course-empty" hidden>条件に合う講習がありません。地域や分野を広げてみてください。</div>
         <div class="card" style="margin-top:14px;">
           <h3 style="margin:0 0 6px; font-size:0.95rem;">勉強会・講習会を主催している方へ</h3>
           <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">このページへの掲載希望は、こちらのフォームからお送りください。内容を確認のうえ掲載します。</p>
@@ -16495,7 +16514,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.26";
+var KB_APP_VERSION = "v3.27";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -19473,11 +19492,21 @@ function renderBones(){
     if(kw && (b[0] + " " + b[1]).toLowerCase().indexOf(kw) < 0) return;
     entries.push({b: b, i: i});
   });
+  /* v3.27: 一覧は骨名を見出しにし、部位・ランドマークはサブ表示へ。
+     並びは「グループ（従来の登場順）→骨名」で並び替え、同じ骨の部位がまとまるようにする */
+  var kbGroupRank = {};
+  KB_BONES.forEach(function(b){ if(!(b[5] in kbGroupRank)) kbGroupRank[b[5]] = Object.keys(kbGroupRank).length; });
+  entries.sort(function(x, y){
+    var g = kbGroupRank[x.b[5]] - kbGroupRank[y.b[5]];
+    if(g) return g;
+    var n = x.b[0].localeCompare(y.b[0], "ja");
+    return n || (x.i - y.i);
+  });
   entries.forEach(function(e){
     var b = e.b;
     var btn = document.createElement("button");
     btn.type = "button"; btn.className = "kb-item";
-    btn.innerHTML = '<span class="kb-item-main"><b>' + esc(b[1]) + '</b> <span class="small">' + esc(b[0]) + '</span>' +
+    btn.innerHTML = '<span class="kb-item-main"><b>' + esc(b[0]) + '</b> <span class="small">' + esc(b[1]) + '</span>' +
       '<span class="kb-item-sub">' + esc(b[5]) + ' ／ ' + esc(b[3]) + '</span></span><span class="kb-rel-go">›</span>';
     btn.addEventListener("click", function(){ openBone(e.i); });
     box.appendChild(btn);
@@ -19558,6 +19587,21 @@ function kbIqToStart(){
   kbIqState = null;
   kbIqScreen("start");
 }
+/* v3.27: スタート画面に見本サムネイル（収録イラストから先頭4筋）を並べる */
+(function(){
+  var box = $("iq-thumbs"); if(!box) return;
+  var seen = {}, picks = [];
+  KB_ILLUST_QUIZ.forEach(function(q){ if(!seen[q.m]){ seen[q.m] = 1; picks.push(q); } });
+  picks.slice(0, 4).forEach(function(q){
+    var fig = document.createElement("figure");
+    var img = document.createElement("img");
+    img.src = kbIqImg(q); img.alt = q.name + "のイラスト";
+    var cap = document.createElement("figcaption");
+    cap.textContent = q.name;
+    fig.appendChild(img); fig.appendChild(cap);
+    box.appendChild(fig);
+  });
+})();
 function kbIqStart(){
   kbIqStop();
   kbIqState = { order: kbIqShuffle(KB_ILLUST_QUIZ), idx: 0, score: 0, correct: 0, combo: 0, maxCombo: 0, missed: [], remain: KB_IQ_TIME, locked: false };
@@ -19770,17 +19814,19 @@ if(!profileSeen) openProfile(true);
         return state;
       }
 
-      /* ---------- courses (sample data) ---------- */
+      /* ---------- courses ---------- */
       var COURSES = [
-        { title: '脳卒中後の上肢機能アプローチ入門', host: '病院', hostName: 'サンプル記念病院 リハビリテーション科', date: '2027年1月16日（土）', pref: '奈良県', region: 'kinki', place: '奈良県奈良市（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 3,000円', target: 'OT・PT' },
-        { title: '認知症のある人の「できる」を引き出す生活行為支援', host: '士会', hostName: 'サンプル県作業療法士会', date: '2027年1月24日（日）', pref: '大阪府', region: 'kinki', place: '大阪府大阪市（対面＋オンライン）', online: true, field: '精神・認知症', fee: 'free', feeLabel: '無料', target: 'OT' },
-        { title: '精神科デイケアのプログラム運営を考える', host: '病院', hostName: 'サンプル精神科病院', date: '2027年1月30日（土）', pref: '神奈川県', region: 'kanto', place: '神奈川県横浜市（対面）', online: false, field: '精神・認知症', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT' },
-        { title: '肩関節疾患の評価と運動療法アップデート', host: '個人・研究会', hostName: 'サンプル運動器リハ研究会', date: '2027年2月6日（土）', pref: '', region: 'online', place: 'オンライン開催', online: true, field: '運動器', fee: 'paid', feeLabel: '有料 5,000円', target: 'PT・OT' },
-        { title: '訪問リハで使えるリスク管理と多職種連携', host: '病院', hostName: 'サンプル訪問看護ステーション', date: '2027年2月14日（日）', pref: '京都府', region: 'kinki', place: '京都府京都市（対面）', online: false, field: '訪問・地域', fee: 'free', feeLabel: '無料', target: 'OT・PT' },
-        { title: '発達障害のある子どもの感覚統合アプローチ基礎', host: '協会', hostName: 'サンプル作業療法協会（全国団体）', date: '2027年2月21日（日）', pref: '東京都', region: 'kanto', place: '東京都（対面＋オンライン）', online: true, field: '発達', fee: 'paid', feeLabel: '有料 8,000円', target: 'OT' },
-        { title: 'がんリハビリテーション チーム実践の進め方', host: '病院', hostName: 'サンプル大学病院', date: '2027年3月7日（日）', pref: '愛知県', region: 'chubu', place: '愛知県名古屋市（対面）', online: false, field: 'がん', fee: 'paid', feeLabel: '有料 6,000円', target: 'OT・PT' },
-        { title: '高次脳機能障害のある人の社会復帰支援', host: '士会', hostName: 'サンプル県作業療法士会', date: '2027年3月13日（土）', pref: '兵庫県', region: 'kinki', place: '兵庫県神戸市（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 2,000円', target: 'OT・PT' },
-        { title: 'フレイル予防と地域づくり 実践報告会', host: '個人・研究会', hostName: 'サンプル地域リハ研究会', date: '2027年3月20日（土）', pref: '福岡県', region: 'kyushu', place: '福岡県福岡市（対面＋オンライン）', online: true, field: '訪問・地域', fee: 'free', feeLabel: '無料', target: 'OT・PT' }
+        { title: '令和8年度 第2回 基礎研修「入門セミナー」', host: '協会', hostName: '日本ハンドセラピィ学会', date: '2027年1月4日（月）〜1月29日（金）', pref: '', region: 'online', place: 'オンライン（オンデマンド配信）', online: true, field: '運動器', fee: 'paid', feeLabel: '有料 14,000円（学会員 7,000円）', target: 'OT・PT', url: 'https://jhts.or.jp/uploads/meetings/RS270104270129.pdf', urlLabel: '主催者の案内ページ（PDF）' },
+        { title: 'STEP BY STEPセミナー「事例から学ぶ精神科作業療法 領域別実践編 ―精神科療養病棟における作業療法―」', host: '個人・研究会', hostName: '一歩一歩・事例を大事にする会', date: '2027年1月9日（土）20:00〜21:30', pref: '', region: 'online', place: 'オンライン（Zoom）', online: true, field: '精神・認知症', fee: 'paid', feeLabel: '有料 会員2,000円／非会員4,000円', target: 'OT', url: 'https://sites.google.com/view/stepbystepseminar/%E3%83%9B%E3%83%BC%E3%83%A0', urlLabel: '主催者の案内ページ' },
+        { title: '第50回 促通反復療法 実技基礎講習会『肩甲帯・体幹』', host: '個人・研究会', hostName: '京都促通反復療法研究会', date: '2027年1月10日（日）10:30〜16:00', pref: '大阪府', region: 'kinki', place: '大阪市立鶴見区民センター（大阪市鶴見区）（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 4,000円（会員 3,000円）', target: 'OT・PT', url: 'https://kyotorfe.jimdoweb.com/', urlLabel: '主催者公式HPで確認する' },
+        { title: '介護報酬改定対応 通所リハ・訪問リハ従事者研修', host: '協会', hostName: '日本作業療法士協会（正会員限定）', date: '2027年1月24日（日）9:00〜17:00', pref: '', region: 'online', place: 'オンライン（Web開催）', online: true, field: '訪問・地域', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT', url: 'https://www.jaot.or.jp/kenshuukai/kensyuukaiitiran/detail/20260022000300020/', urlLabel: '主催者の案内ページ' },
+        { title: '第8回 生涯学習研修集会 ADVANCE', host: '士会', hostName: '大阪府理学療法士会 生涯学習センター', date: '2027年1月24日（日）', pref: '大阪府', region: 'kinki', place: '森ノ宮医療大学（大阪市住之江区）（対面）', online: false, field: '訪問・地域', fee: 'paid', feeLabel: '有料 5,000円／1日', target: 'PT', url: 'https://pt-osk.or.jp/cms/wp-content/uploads/2026/09/670af91bbc7b84503f0690ba970089e0.pdf', urlLabel: '主催者の案内ページ（PDF）' },
+        { title: 'STEP BY STEPセミナー「作業療法士のための統計セミナー 統計・入門セミナー」', host: '個人・研究会', hostName: '一歩一歩・事例を大事にする会', date: '2027年1月25日（月）20:00〜21:30', pref: '', region: 'online', place: 'オンライン（Zoom）', online: true, field: 'その他', fee: 'paid', feeLabel: '有料 会員2,000円／非会員4,000円', target: 'OT', url: 'https://sites.google.com/view/stepbystepseminar/%E3%83%9B%E3%83%BC%E3%83%A0', urlLabel: '主催者の案内ページ' },
+        { title: '厚生労働省指定 臨床実習指導者講習会', host: '協会', hostName: '日本作業療法士協会（正会員限定）', date: '2027年1月30日（土）〜1月31日（日）', pref: '', region: 'online', place: 'オンライン（Web開催）', online: true, field: 'その他', fee: 'paid', feeLabel: '有料 500円', target: 'OT', url: 'https://www.jaot.or.jp/kenshuukai/kensyuukaiitiran/detail/20260004000201001/', urlLabel: '主催者の案内ページ' },
+        { title: '5歳児健診への作業療法士参画に関する研修会（実践編）', host: '協会', hostName: '日本作業療法士協会（正会員限定）', date: '2027年1月30日（土）〜1月31日（日）', pref: '愛知県', region: 'chubu', place: '名駅プレミアホール＆会議室403（名古屋市中村区）（対面）', online: false, field: '発達', fee: 'paid', feeLabel: '有料 8,000円', target: 'OT', url: 'https://www.jaot.or.jp/kenshuukai/kensyuukaiitiran/detail/20260022000300015/', urlLabel: '主催者の案内ページ' },
+        { title: '認知症訪問作業療法実践プロトコル研修会③', host: '協会', hostName: '日本作業療法士協会（正会員限定）', date: '2027年1月31日（日）12:30〜16:10', pref: '', region: 'online', place: 'オンライン（Web開催）', online: true, field: '精神・認知症', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT', url: 'https://www.jaot.or.jp/kenshuukai/kensyuukaiitiran/detail/20260022000300008/', urlLabel: '主催者の案内ページ' },
+        { title: '第51回 促通反復療法 実技基礎講習会『肘・前腕編』', host: '個人・研究会', hostName: '京都促通反復療法研究会', date: '2027年2月14日（日）10:30〜16:00', pref: '大阪府', region: 'kinki', place: '大阪市立鶴見区民センター（大阪市鶴見区）（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT・PT', url: 'https://kyotorfe.jimdoweb.com/', urlLabel: '主催者公式HPで確認する' },
+        { title: '第52回 促通反復療法 実技基礎講習会『手・手指編』', host: '個人・研究会', hostName: '京都促通反復療法研究会', date: '2027年2月28日（日）10:30〜16:00', pref: '大阪府', region: 'kinki', place: '大阪市立鶴見区民センター（大阪市鶴見区）（対面）', online: false, field: '脳血管', fee: 'paid', feeLabel: '有料 4,000円', target: 'OT・PT', url: 'https://kyotorfe.jimdoweb.com/', urlLabel: '主催者公式HPで確認する' }
       ];
 
       var regionSelect = document.getElementById('region-select');
@@ -19803,7 +19849,7 @@ if(!profileSeen) openProfile(true);
         });
         courseList.innerHTML = shown.map(function (c) {
           return '<article class="course">' +
-            '<div class="badges"><span class="badge sample">サンプル</span><span class="badge host">主催：' + c.host + '</span>' +
+            '<div class="badges"><span class="badge host">主催：' + c.host + '</span>' +
             (c.fee === 'free' ? '<span class="badge free">無料</span>' : '<span class="badge paid">' + c.feeLabel + '</span>') +
             (c.online ? '<span class="badge">オンライン可</span>' : '<span class="badge">対面のみ</span>') + '</div>' +
             '<h3>' + c.title + '</h3>' +
@@ -19813,10 +19859,11 @@ if(!profileSeen) openProfile(true);
             '<dt>場所</dt><dd>' + c.place + '</dd>' +
             '<dt>分野</dt><dd>' + c.field + '</dd>' +
             '<dt>対象</dt><dd>' + c.target + '</dd>' +
+            (c.url ? '<dt>申込・詳細</dt><dd><a href="' + c.url + '" target="_blank" rel="noopener">' + c.urlLabel + ' →</a></dd>' : '') +
             '</dl></article>';
         }).join('');
         courseEmpty.hidden = shown.length !== 0;
-        courseCount.textContent = '講習（サンプル） ' + shown.length + ' 件 / 全 ' + COURSES.length + ' 件';
+        courseCount.textContent = '講習 ' + shown.length + ' 件 / 全 ' + COURSES.length + ' 件';
       }
       fieldState = makeChipGroup('field', renderCourses);
       feeState = makeChipGroup('fee', renderCourses);
