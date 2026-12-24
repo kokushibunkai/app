@@ -305,6 +305,9 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .tax-row .t-bar{flex:1; height:5px; border-radius:99px; background:var(--surface2); overflow:hidden}
 .tax-row .t-bar i{display:block; height:100%; width:0; background:var(--teal); border-radius:99px}
 .tax-row .t-prog-num{font-size:.72rem; font-weight:700; color:var(--sub); white-space:nowrap}
+/* v3.29: 進捗行はテキストを先・バーを後にし、上の行（.t-sub）とテキストの左端をそろえる */
+.tax-row .t-prog-num{order:1}
+.tax-row .t-bar{order:2}
 .tax-row.open{border-color:var(--teal)}
 .tax-panel{grid-column:1/-1; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px; box-shadow:var(--shadow)}
 .tax-panel .chip-label{margin:12px 0 6px}
@@ -564,6 +567,10 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 }
 
 .kb-muscle-flex{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"head illust" "main illust";gap:4px 16px;align-items:start}
+/* v3.29: イラストが無い項目は1カラムにしてテキストを全幅にする（骨ノート詳細で使用） */
+.kb-muscle-flex.kb-flex-1col{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "main"}
+/* v3.29: ノート詳細の文章は、日本語の単語の途中ではなるべく割れない折り返しにする */
+#bone-detail .kb-f p, #muscle-detail .kb-f p{line-break:strict; word-break:keep-all; overflow-wrap:anywhere}
 .kb-muscle-head{grid-area:head;min-width:0}
 .kb-muscle-main{grid-area:main;min-width:0}
 .kb-illust{grid-area:illust}
@@ -1124,7 +1131,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.28 beta（プロフィール統一・CE/ST版との連携強化）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.29 beta（バナー表示とノート表示の見直し）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16587,7 +16594,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.28";
+var KB_APP_VERSION = "v3.29";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16842,12 +16849,14 @@ function kbDaysLeft(y, m, d){
 }
 function refreshHome(){
   var ceB = document.getElementById("ce-banner");
-  if(ceB) ceB.style.display = (profile && (profile.role === "PT" || profile.role === "OT")) ? "none" : "";
-  /* v3.28: バナーは選んでいる区分に合わせて出す（CE学生にはCE版だけ、ST学生にはST版だけ） */
+  /* v3.29: CE・STバナーは、区分が決まっている人（PT/OT/CE/ST学生）には両方とも出さない。
+     その他・未設定の人にだけ両方出す（v3.28の出し分けは廃止） */
+  var kbRole329 = profile ? profile.role : "";
+  var kbRoleDecided = kbRole329 === "PT" || kbRole329 === "OT" || kbRole329 === "CE" || kbRole329 === "ST";
+  if(ceB) ceB.style.display = kbRoleDecided ? "none" : "";
   var ceHalf = document.getElementById("ce-half"), stHalf = document.getElementById("st-half");
-  var kbRole328 = profile ? profile.role : "";
-  if(ceHalf) ceHalf.style.display = kbRole328 === "ST" ? "none" : "";
-  if(stHalf) stHalf.style.display = kbRole328 === "CE" ? "none" : "";
+  if(ceHalf) ceHalf.style.display = "";
+  if(stHalf) stHalf.style.display = "";
   var ceDaysEl = document.getElementById("ce-days-left");
   if(ceDaysEl) ceDaysEl.textContent = kbDaysLeft(2027, 3, 7);
   var stDaysEl = document.getElementById("st-days-left");
@@ -19610,7 +19619,7 @@ function openBone(i){
   d.innerHTML =
     '<button type="button" class="btn ghost" id="bone-back">← 一覧へ戻る</button>' +
     '<div class="card" style="margin-top:12px">' +
-    '<div class="kb-muscle-flex">' +
+    '<div class="kb-muscle-flex' + (ill ? '' : ' kb-flex-1col') + '">' +
     '<div class="kb-muscle-head">' +
     '<h3 style="margin:0 0 6px">' + esc(b[1]) + '</h3>' +
     '<p class="small" style="margin:0 0 12px">' + esc(b[0]) + ' ／ ' + esc(b[5]) + '</p>' +
