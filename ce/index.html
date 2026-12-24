@@ -250,6 +250,31 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .tax-panel .chip-label:first-child{margin-top:0}
 .op-msg-text{width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; background:var(--surface); color:var(--ink)}
 .tax-row:disabled{opacity:.45; cursor:not-allowed}
+/* cev10: 演習の大項目カードを本体と同じ .f-cards グリッドにする（広い画面では3列） */
+.f-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+@media(max-width:560px){ .f-cards{grid-template-columns:1fr} }
+.f-cards > .f-wide{grid-column:1/-1}
+@media(min-width:900px){
+  .f-cards{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+  .f-cards > .tax-row{min-width:0; padding:9px 10px; gap:8px}
+  .f-cards .tax-row .t-num{min-width:36px; font-size:.66rem; padding:5px 3px}
+  .f-cards .tax-row .t-name{font-size:.88rem}
+  .f-cards .tax-row .t-sub{font-size:.7rem}
+  .f-cards .tax-row .t-check{width:20px; height:20px; font-size:.7rem}
+  .f-cards .tax-row .t-prog{gap:6px; margin-top:5px}
+  .f-cards .tax-row .t-prog-num{font-size:.68rem; min-width:0; overflow:hidden; text-overflow:ellipsis}
+}
+.tax-row .t-check{flex:0 0 auto; width:24px; height:24px; border-radius:50%; border:2px solid var(--line);
+  display:grid; place-items:center; font-size:.78rem; font-weight:900; color:transparent; background:var(--surface)}
+.tax-row.on{border-color:var(--navy); background:var(--sel-bg); box-shadow:0 0 0 1px var(--navy), var(--shadow)}
+.tax-row.on .t-check{background:var(--navy); border-color:var(--navy); color:#fff}
+@media (prefers-color-scheme: dark){
+  .tax-row.on{border-color:#1e5b8a; box-shadow:0 0 0 1px #1e5b8a, var(--shadow)}
+  .tax-row.on .t-check{background:#1e5b8a; border-color:#1e5b8a}
+}
+/* cev10: 進捗行はテキストを先・バーを後にし、上の行（.t-sub）とテキストの左端をそろえる（本体 v3.29 と同じ） */
+.tax-row .t-prog-num{order:1}
+.tax-row .t-bar{order:2}
 .chip-label{font-size:.78rem; font-weight:900; color:var(--sub); margin:16px 0 0}
 .chip:disabled{opacity:.38; cursor:not-allowed}
 .chip .cnt{font-size:.72rem; opacity:.75; margin-left:4px}
@@ -379,6 +404,10 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
   border-radius:14px; padding:12px 4px; font-weight:900; min-height:52px}
 .role-seg button small{display:block; font-size:.7rem; font-weight:700; margin-top:1px}
 .role-seg button.on{border-color:var(--teal); background:var(--sel-bg); color:var(--ink)}
+.pro-seg{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
+.pro-seg button{border:2px dashed var(--line); background:var(--surface); color:var(--sub);
+  border-radius:14px; padding:12px 4px; font-weight:900; min-height:52px}
+.pro-seg button small{display:block; font-size:.7rem; font-weight:700; margin-top:1px}
 .icon-grid{display:grid; grid-template-columns:repeat(8,1fr); gap:8px}
 @media(max-width:420px){ .icon-grid{grid-template-columns:repeat(4,1fr)} }
 .icon-pick{border:3px solid transparent; background:transparent; border-radius:50%;
@@ -715,7 +744,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v9 beta（プロフィール統一・引き継ぎ対応・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v10 beta（設定画面と演習カードを本体と統一・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1099,7 +1128,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームとアイコンは、この端末にだけ保存され、PT・OT版／CE版／ST版で共通です。CE版では第39回〜第32回の全1,440問が対象です。あとからいつでも変更できます。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -1118,9 +1147,20 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     </div>
     <div class="icon-grid" id="profile-icons" role="group" aria-labelledby="profile-icon-lab" style="display:none"></div>
 
-    <span class="field-lab">区分</span>
-    <p class="small" style="margin:0 0 6px">臨床工学技士（CE）版です。区分の選択はありません。</p>
-    <p class="small" style="margin:0 0 6px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
+    <span class="field-lab" id="profile-role-lab">区分</span>
+    <div class="role-seg" role="group" aria-labelledby="profile-role-lab">
+      <button type="button" data-role="PT">PT学生<small>理学療法士</small></button>
+      <button type="button" data-role="OT">OT学生<small>作業療法士</small></button>
+      <button type="button" data-role="CE">CE学生<small>臨床工学技士</small></button>
+      <button type="button" data-role="ST">ST学生<small>言語聴覚士</small></button>
+      <button type="button" data-role="その他">その他<small>上記以外</small></button>
+    </div>
+
+    <p class="small" style="margin:14px 0 8px">現役の方は、下のボタンから現役PT・OT向けページへ移動できます（区分は変わりません）。問題を解く場合は、上のPT学生／OT学生を選んでください。</p>
+    <div class="pro-seg" role="group" aria-label="現役の方はこちら">
+      <button type="button" id="btn-role-pro-pt">現役PT<small>現役PT・OT向けページへ ›</small></button>
+      <button type="button" id="btn-role-pro-ot">現役OT<small>現役PT・OT向けページへ ›</small></button>
+    </div>
 
     <span class="field-lab">表示設定</span>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer">
@@ -4960,7 +5000,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev9";
+var KB_APP_VERSION = "cev10";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -5131,7 +5171,8 @@ function renderProfileDraft(){
 }
 function openProfile(firstRun){
   profileFirstRun = !!firstRun;
-  draftRole = profile ? profile.role : "CE";
+  var kbSharedRole = (kbSharedProfileRead() || {}).role;
+  draftRole = KB_PROFILE_ROLES.indexOf(kbSharedRole) !== -1 ? kbSharedRole : (profile ? profile.role : "CE");
   draftIcon = profile ? profile.icon : 0;
   $("profile-name").value = profile ? profile.name : "";
   $("profile-title").textContent = firstRun ? "プロフィール設定" : "設定";
@@ -5174,6 +5215,20 @@ $("profile-icon-current-btn").addEventListener("click", function(){ kbSetIconPic
 document.querySelectorAll(".role-seg button").forEach(function(b){
   b.addEventListener("click", function(){ draftRole = b.getAttribute("data-role"); renderProfileDraft(); });
 });
+/* cev10: 現役PT・現役OTは本体の現役PT・OT向けページへの入口（本体と同じボタン）。
+   選んだ職種は本体の設定キーへ先に書き、区分が CE のままでも本体に残れるよう ?stay=1 で開く */
+[["btn-role-pro-pt", "pt"], ["btn-role-pro-ot", "ot"]].forEach(function(pair){
+  var b = $(pair[0]);
+  if(b) b.addEventListener("click", function(){
+    try{
+      var ms = JSON.parse(localStorage.getItem("kokushi-bunkai-settings-v1") || "{}");
+      if(!ms || typeof ms !== "object" || Array.isArray(ms)) ms = {};
+      ms.proRole = pair[1];
+      localStorage.setItem("kokushi-bunkai-settings-v1", JSON.stringify(ms));
+    }catch(e){}
+    location.href = "https://kokushibunkai.com/?stay=1";
+  });
+});
 /* ニックネームは12文字まで。超えた分はその場で切り捨て、そのときだけ注記を出す（本体 v3.18 と同じ） */
 var PROFILE_NAME_MAX = 12;
 $("profile-name").addEventListener("input", function(){
@@ -5193,9 +5248,18 @@ $("profile-name").addEventListener("keydown", function(e){
 $("profile-save").addEventListener("click", function(){
   var name = $("profile-name").value.trim().slice(0,12);
   if(!name) return;
-  profile = {name:name, role:draftRole, icon:draftIcon};
+  var chosenRole = draftRole;
+  profile = {name:name, role:"CE", icon:draftIcon};
   kbProfilePublish(); /* 3版共通キーへも保存する */
+  /* cev10: 選んだ区分は共通キーの role へ明示的に反映する（kbProfilePublish は区分を上書きしない設計のため） */
+  var kbSh = kbSharedProfileRead() || {};
+  kbSh.name = name; kbSh.icon = draftIcon|0; kbSh.role = chosenRole;
+  if(kbSettings.uid) kbSh.uid = kbSettings.uid;
+  kbSharedProfileWrite(kbSh);
   closeProfile();
+  /* cev10: 選んだ区分と今いる版が違う場合は、対応する版へ移動する */
+  if(chosenRole === "ST"){ location.href = "https://kokushibunkai.com/st/"; return; }
+  if(chosenRole !== "CE"){ location.href = "https://kokushibunkai.com/"; return; }
   sendProfileCountSignal(); kbRegisterSend();
   if(typeof setCat==="function") setCat("all");
   refreshHome();
@@ -5628,20 +5692,58 @@ function unitCountFor(name){
            qMajor(q)===name;
   }).length;
 }
+/* cev10: 演習の大項目カード（本体の cardProgHTML と同じ形式・同じ情報項目） */
+function cardProgHTML(prog, rateText){
+  return '<span class="t-prog"><span class="t-bar"><i style="width:' +
+    (prog.total ? Math.round(prog.done / prog.total * 100) : 0) + '%"></i></span>' +
+    '<span class="t-prog-num">解いた ' + prog.done + '／' + prog.total + '問 ・ ' + rateText + '</span></span>';
+}
+function kbMenuUnitProgress(name){
+  var total = unitCountFor(name), seen = {}, done = 0;
+  if(total){
+    studyHistory.forEach(function(h){
+      if(!h || seen[h.code]) return;
+      var q = KB_UNIT_QMAP[h.code];
+      if(q && profileAllowsQuestion(q) && qMajor(q)===name &&
+         (filterCat==="all" || qCat(q)===filterCat) &&
+         (filterYear==="all" || String(q[1])===filterYear)){ seen[h.code] = 1; done++; }
+    });
+  }
+  return {done:done, total:total};
+}
+function kbUnitRateLabel(name){
+  var total = 0, correct = 0;
+  studyHistory.forEach(function(h){
+    if(!h) return;
+    var q = KB_UNIT_QMAP[h.code];
+    if(q && profileAllowsQuestion(q) && qMajor(q)===name){ total++; if(h.correct) correct++; }
+  });
+  return (!total) ? "未挑戦" : "正答率" + Math.round(correct/total*100) + "%";
+}
 function renderUnitChips(){
+  chipsBox.className = "f-cards"; /* cev10: チップ並びから本体と同じカード形式へ */
   chipsBox.innerHTML = "";
-  ["all"].concat(TAXONOMY.map(function(u){return u.name;})).forEach(function(name){
+  var all = document.createElement("button");
+  all.type = "button"; all.className = "tax-row f-wide" + (filterUnit === "all" ? " on" : "");
+  all.setAttribute("data-unit", "all");
+  all.setAttribute("aria-pressed", filterUnit === "all" ? "true" : "false");
+  all.innerHTML = '<span class="t-main"><span class="t-name">すべての科目</span></span><span class="t-check" aria-hidden="true">✓</span>';
+  all.addEventListener("click", function(){ setFilter(filterYear, "all", "all"); });
+  chipsBox.appendChild(all);
+  TAXONOMY.forEach(function(u){
+    var n = unitCountFor(u.name);
+    var sel = filterUnit === u.name;
     var b = document.createElement("button");
-    b.type="button"; b.className="chip" + (filterUnit===name ? " on" : ""); b.setAttribute("data-unit", name);
-    if(name==="all"){
-      b.textContent = "すべての科目";
-    } else {
-      var u = TAXONOMY.filter(function(x){ return x.name===name; })[0];
-      var n = unitCountFor(name);
-      b.innerHTML = esc(u.num+" "+name) + '<span class="cnt">'+(n ? n+"問" : "収録なし")+'</span>';
-      b.disabled = n===0 && filterUnit!==name;
-    }
-    b.addEventListener("click", function(){ setFilter(filterYear, name, "all"); });
+    b.type = "button"; b.className = "tax-row" + (sel ? " on" : "");
+    b.setAttribute("data-unit", u.name);
+    b.setAttribute("aria-pressed", sel ? "true" : "false");
+    b.innerHTML = '<span class="t-num" style="background:' + u.color + '">' + esc(u.num) + '</span>' +
+      '<span class="t-main"><span class="t-name">' + esc(u.name) + '</span>' +
+      '<span class="t-sub">節' + u.subs.length + ' ・ ' + (n ? n + "問収録" : "収録なし") + '</span>' +
+      (n ? cardProgHTML(kbMenuUnitProgress(u.name), kbUnitRateLabel(u.name)) : '') + '</span>' +
+      '<span class="t-check" aria-hidden="true">✓</span>';
+    b.disabled = n === 0 && !sel;
+    b.addEventListener("click", function(){ setFilter(filterYear, u.name, "all"); });
     chipsBox.appendChild(b);
   });
 }
@@ -5671,7 +5773,7 @@ function setFilter(year, unit, sub){
   document.querySelectorAll("#year-seg button").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-y")===year);
   });
-  document.querySelectorAll("#unit-chips .chip").forEach(function(b){
+  document.querySelectorAll("#unit-chips .tax-row").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-unit")===unit);
   });
   renderUnitChips();
