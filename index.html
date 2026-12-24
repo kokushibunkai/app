@@ -83,12 +83,9 @@ p{line-height:1.7}
 .hero .days b{font-size:4.4rem; line-height:1; font-weight:900; font-variant-numeric:tabular-nums}
 .hero .days span{font-size:1.3rem; font-weight:900}
 .hero .date{opacity:.92; font-size:.92rem}
-.hero-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; position:relative; z-index:1}
-.hero-stat{background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.22); border-radius:14px; padding:12px 14px}
-.hero-stat .lab{font-size:.74rem; font-weight:700; opacity:.9}
-.hero-stat .val{font-size:1.45rem; font-weight:900; line-height:1.25}
-.hero-stat .val small{font-size:.82rem; font-weight:700}
-.hero-stat .note{font-size:.72rem; opacity:.85}
+/* v3.25: 継続日数はカウントダウン横のチップに集約（下部の2箱は廃止） */
+.hero .days .streak-chip{align-self:center; margin-left:auto; display:inline-flex; align-items:baseline; gap:4px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:6px 13px; font-size:.8rem; font-weight:700; white-space:nowrap}
+.hero .days .streak-chip b{font-size:1.05rem; font-weight:900; font-variant-numeric:tabular-nums}
 
 .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
 /* v3.10: がんばったランキングの順位リストだけを枠内スクロールにする（1行=アバター38px+上下padding7px=約52px。5行=260pxに6行目の頭約18pxを足して max-height:278px） */
@@ -918,20 +915,8 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 
     <div class="hero">
       <div class="kicker">第62回 PT・OT国家試験まで</div>
-      <div class="days"><span>あと</span><b id="count-days">–</b><span>日</span></div>
+      <div class="days"><span>あと</span><b id="count-days">–</b><span>日</span><span class="streak-chip">継続<b id="streak-val">0</b>日目</span></div>
       <div class="date">2027年2月21日（予定）</div>
-      <div class="hero-grid">
-        <div class="hero-stat">
-          <div class="lab">継続日数</div>
-          <div class="val"><span id="streak-val">0</span><small> 日目</small></div>
-          <div class="note" id="streak-note">とりあえず1問からスタート</div>
-        </div>
-        <div class="hero-stat">
-          <div class="lab">今日解いた問題</div>
-          <div class="val"><span id="today-done">0</span><small> / 5問</small></div>
-          <div class="note" id="today-note">まずは5問から</div>
-        </div>
-      </div>
     </div>
 
     <div class="sec" id="home-sec-start">
@@ -965,7 +950,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 
     <div class="sec" id="home-sec-unit">
       <div class="sec-head unit-head"><h2>出題基準の項目別に解く</h2><span class="small">令和6年版／共通・PT専門・OT専門</span></div>
-      <p class="small" style="margin:0 0 4px">厚生労働省「理学療法士作業療法士国家試験出題基準（令和6年版）」の項目で分けています。共通は専門基礎分野、PT専門・OT専門はそれぞれの専門分野の項目です。タブで区分を切り替えられます。大項目を選ぶと、中項目まで絞って解けます。</p>
+      <p class="small" style="margin:0 0 4px;text-wrap:balance">厚生労働省「理学療法士作業療法士国家試験出題基準（令和6年版）」の項目で分けています。共通は専門基礎分野、PT専門・OT専門はそれぞれの専門分野です。タブで区分を切り替えられます。大項目から中項目まで絞って解けます。</p>
       <div class="seg" id="unit-tabs" style="margin:2px 0 12px"></div>
       <div id="unit-grid"></div>
     </div>
@@ -1176,7 +1161,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.24 beta（カードの列を調整）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.25 beta（カウントダウンをスマートに）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16518,7 +16503,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.24";
+var KB_APP_VERSION = "v3.25";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -16783,14 +16768,9 @@ function refreshHome(){
                         new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
   $("count-days").textContent = days > 0 ? days : 0;
   $("streak-val").textContent = streakDays();
-  $("streak-note").textContent = studiedToday() ? "今日も学習中。この調子で続けよう"
-    : (streakDays() > 0 ? "今日解くと継続がつながります" : "とりあえず1問からスタート");
   updateDrillBadges();
   renderProfileBars();
   syncUnitSection();
-  var tc = todayCount();
-  $("today-done").textContent = Math.min(tc,5);
-  $("today-note").textContent = tc >= 5 ? "今日の5問、達成" : (tc > 0 ? "あと" + (5-tc) + "問で今日の目標" : "まずは5問から");
 }
 
 /* ビュー切替 */
