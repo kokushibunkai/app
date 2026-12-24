@@ -385,7 +385,27 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
   padding:2px; display:grid; place-items:center; min-height:0; width:54px; height:54px; justify-self:center}
 .icon-pick .avatar{width:44px; height:44px; font-size:1.15rem}
 .icon-pick.on{border-color:var(--accent)}
-.sheet-actions{display:grid; gap:10px; margin-top:24px}
+.sheet-actions{display:grid; gap:10px; margin-top:24px; position:sticky; bottom:0; z-index:5;
+  background:var(--sel-bg); border:2px solid var(--line); border-radius:16px;
+  box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:10px}
+/* v9: 本体と共通の設定シート・演習メニュー用スタイル */
+.name-icon-row{display:flex; gap:14px; align-items:flex-start}
+.name-field{flex:1 1 52%; min-width:0}
+.icon-field{flex:1 1 48%; min-width:0}
+.icon-current-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.icon-current-btn{border:3px solid transparent; background:transparent; border-radius:50%;
+  padding:2px; display:grid; place-items:center; min-height:0; cursor:pointer}
+.icon-current-btn .avatar{width:44px; height:44px; font-size:1.15rem}
+.lead-note{display:block; margin-top:6px; font-size:.78rem}
+.name-limit-note{color:var(--accent); font-weight:700}
+.news-badge { background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; flex: 0 0 auto; }
+.menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
+.menu-grid .set-row{margin-top:0; flex-direction:column; align-items:flex-start; gap:8px; padding:14px; position:relative; height:100%}
+.menu-grid .set-row .n{width:46px; height:46px; border-radius:13px; font-size:1rem}
+.menu-grid .set-row h3{font-size:.95rem; line-height:1.35}
+.menu-grid .set-row p{font-size:.76rem; line-height:1.5}
+.menu-grid .set-row .arr{position:absolute; top:16px; right:14px; margin-left:0}
+.menu-grid .set-row:last-child{grid-column:1/-1}
 .ext-link.wide{grid-column:1/-1}
 .trend-note{margin:12px 0 0}
 @media (prefers-reduced-motion: reduce){
@@ -694,14 +714,15 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     </div>
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
-    <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/">PT/OT版（国試分解トップ）へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v8 beta（数式・図の修正・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v9 beta（プロフィール統一・引き継ぎ対応・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
   <section class="view" id="view-menu" aria-label="演習">
     <div class="sec-head"><h2>演習</h2><span class="small">選択肢の順番は毎回入れ替わります</span></div>
 
+    <div class="menu-grid">
     <button class="set-row" type="button" id="set-one">
       <span class="n" style="background:var(--teal)">1</span>
       <span><h3>とりあえず1問</h3><p id="set-one-note">全1,440問から1問だけ。スキップもできます</p></span>
@@ -733,6 +754,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       <span><h3>分解ドリル（○×クイズ）</h3><p id="menu-drill-note">○×クイズ・高速二択の一問一答</p></span>
       <span class="arr">›</span>
     </button>
+    </div>
 
     <div class="sec">
       <div class="sec-head"><h2>出題基準の項目・年度で絞る</h2><span class="small">令和8年版 ・ 全9科目</span></div>
@@ -998,10 +1020,64 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
         <p style="margin:0">個別相談・ミーティングはPT/OT版のみのサービスです。臨床工学技士（CE）の個別相談・ミーティングは現在対応していません。</p>
       </div>
       <p class="small" style="margin:10px 2px 0">※臨床工学技士（CE）の個別相談・ミーティングは現在対応していません。</p>
-      <p class="source">無料演習の続きは <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。機種変更やブラウザのデータ削除、ページのURLが変わった場合は引き継がれません。</p>
+      <p class="source">無料演習の続きは <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
     </div>
   </section>
-  </main>
+  <section class="view" id="view-guide" aria-label="使い方・説明書">
+    <div class="sec-head"><h2>使い方・説明書</h2><button class="btn ghost" type="button" id="btn-guide-back">← ホーム</button></div>
+    <p class="small" style="margin:0 2px 12px">国試分解 CE版の各機能の使い方と、設定でできることの説明です。</p>
+    <div>
+      <div class="card">
+        <h3>はじめに</h3>
+        <p>国試分解 CE版は、臨床工学技士国家試験の過去問（第39回〜第32回・全1,440問）を、選択肢ごとの分解解説で解けるアプリです。登録は不要で、すべて無料で使えます。学習の記録は、この端末の中にだけ保存されます。<span style="display:block;margin-top:8px">アプリストアでの公開も目標にしていますが、問題や解説をすぐ直せる速さを優先して、今はWebアプリで提供しています。ホーム画面に追加すると、アプリのように開けます。</span></p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>プロフィール設定</h3>
+        <p>ホームの「設定」から、ニックネームとアイコンを設定できます。ニックネームとアイコンは、PT・OT版／CE版／ST版で共通です（どれかで変更すると、他の版にも反映されます）。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>とりあえず1問</h3>
+        <p>ホームを開いてすぐ解ける1問です。スキップもできます。1・2年生のうちから、少しずつ国試の問題に触れるための入口です。設定の「とりあえず1問を表示する」をオフにすると、カードと、開いたときの1問がスキップされます。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>今日の5問</h3>
+        <p>日付で決まる、その日だけの5問セットです。日付が変わると次のセットになります。1・2年生が毎日少しずつ国試に慣れるための入口です。設定の「今日の5問を表示する」をオフにすると、ホームのカードが表示されなくなります（演習メニューの「今日の5問」からは解けます）。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>項目別・年度別に解く</h3>
+        <p>出題基準の大分類（9科目）・中分類（節）ごとに絞って解けます。年度別では第39回〜第32回から選んで解けます。受験学年では、この項目別・年度別演習と分解ドリルが学習の中心になります。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>分解ドリル</h3>
+        <p>過去問の選択肢を1つずつ○×問題にしたクイズです。最初の10問は無料のお試しです。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>学習レポートとランキング</h3>
+        <p>レポートでは、正答率や解いた問題数、項目ごとの得意・苦手が見られます。がんばったランキングは、解いた問題の種類数で順位が付きます。ランキングへの参加は、設定でオン／オフできます。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>引き継ぎコード</h3>
+        <p>端末を変えるときは、設定の「別の端末へ引き継ぐ」からコードを発行し、新しい端末で入力すると、学習記録を引き継げます。コードは発行から24時間有効で、使えるのは1回だけです。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>設定でできること</h3>
+        <p>設定では、プロフィールの変更のほか、「とりあえず1問」と「今日の5問」の表示オン／オフ、みんなの質問・コメントの表示、ランキングへの参加、端末への引き継ぎができます。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>困ったとき</h3>
+        <p>問題の誤りの報告や、使い方の質問、要望は、報告フォームから送ってください。</p>
+        <p style="margin-top:8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener" style="font-weight:700;">報告フォームを開く →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-news" aria-label="お知らせ">
+    <div class="sec-head"><h2>お知らせ</h2><button class="btn ghost" type="button" id="btn-news-back">← ホーム</button></div>
+    <p class="small" style="margin:0 2px 12px">アプリの更新情報です。機能追加や収録追加など、大きな更新をお伝えします。</p>
+    <div id="news-list"></div>
+  </section>
+
+</main>
 
 <div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="celebrate-title">
   <div class="confetti" id="confetti" aria-hidden="true"></div>
@@ -1023,23 +1099,37 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームとアイコンを設定すると、ホームと学習レポートに表示されます。CE版では第39回〜第32回の全1,440問が対象です。ニックネームはこの端末にだけ保存されます。あとからいつでも変更できます。</p>
+    <p class="lead" id="profile-lead">ニックネームとアイコンは、この端末にだけ保存され、PT・OT版／CE版／ST版で共通です。CE版では第39回〜第32回の全1,440問が対象です。あとからいつでも変更できます。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
-    <label class="field-lab" for="profile-name">ニックネーム</label>
-    <input class="field-input" id="profile-name" type="text" maxlength="12" autocomplete="off"
-      placeholder="例：たろう" enterkeyhint="done">
+    <div class="name-icon-row">
+      <div class="name-field">
+        <label class="field-lab" for="profile-name">ニックネーム</label>
+        <input class="field-input" id="profile-name" type="text" autocomplete="off"
+          placeholder="例：たろう" enterkeyhint="done">
+        <p class="small name-limit-note" id="profile-name-note" style="display:none;margin:6px 0 0">ニックネームは12文字までです</p>
+      </div>
+      <div class="icon-field">
+        <span class="field-lab" id="profile-icon-lab">アイコン</span>
+        <div class="icon-current-row">
+          <button type="button" class="icon-current-btn" id="profile-icon-current-btn" aria-label="アイコンを変更する"><span class="avatar" id="profile-icon-current"></span></button>
+          <button class="btn ghost" type="button" id="profile-icon-toggle" aria-expanded="false" aria-controls="profile-icons">アイコンを変更する</button>
+        </div>
+      </div>
+    </div>
+    <div class="icon-grid" id="profile-icons" role="group" aria-labelledby="profile-icon-lab" style="display:none"></div>
 
     <span class="field-lab">区分</span>
     <p class="small" style="margin:0 0 6px">臨床工学技士（CE）版です。区分の選択はありません。</p>
-    <p class="small" style="margin:0 0 6px"><a href="https://kokushibunkai.com/">PT/OT版（国試分解トップ）へ戻る</a></p>
-
-    <span class="field-lab" id="profile-icon-lab">アイコン</span>
-    <div class="icon-grid" id="profile-icons" role="group" aria-labelledby="profile-icon-lab"></div>
+    <p class="small" style="margin:0 0 6px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
 
     <span class="field-lab">表示設定</span>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer">
       <span style="font-weight:700">とりあえず1問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「とりあえず1問」と、開いたときの1問がスキップされます</small></span>
       <input type="checkbox" id="set-show-one" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="とりあえず1問を表示する">
+    </label>
+    <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
+      <span style="font-weight:700">今日の5問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「今日の5問」が表示されなくなります（演習メニューの「今日の5問」からは解けます）</small></span>
+      <input type="checkbox" id="set-show-today" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="今日の5問を表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
       <span style="font-weight:700">みんなの質問・コメントを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、問題画面で答え合わせのあとに出る「みんなの質問・コメント」欄が表示されなくなります</small></span>
@@ -1049,6 +1139,22 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです</small></span>
       <input type="checkbox" id="set-join-ranking" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="がんばったランキングに参加する">
     </label>
+    <button class="btn ghost block" type="button" id="btn-guide-set" style="margin-top:10px">使い方・説明書を見る</button>
+    <button class="btn ghost block" type="button" id="btn-news-set" style="margin-top:10px">お知らせを見る <span class="news-badge" id="news-badge-set" style="display:none">NEW</span></button>
+    <span class="field-lab" style="margin-top:18px">別の端末へ引き継ぐ</span>
+    <p class="small" style="margin:0 0 8px">スマホとパソコンなど、別の端末でも同じ学習記録で使えます。引き継ぎ元の端末でコードを発行し、引き継ぎ先の端末で入力してください。コードは発行から24時間有効で、1回だけ使えます。発行すると、いまの学習記録が引き継ぎ用にサーバーへ一時保存されます。</p>
+    <button class="btn ghost block" type="button" id="handover-issue-btn">引き継ぎコードを発行する</button>
+    <div id="handover-issued" style="display:none;margin-top:10px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px">
+      <div class="small">引き継ぎコード</div>
+      <div id="handover-code" style="font-size:34px;font-weight:800;letter-spacing:6px;margin:2px 0 6px"></div>
+      <button class="btn ghost" type="button" id="handover-copy-btn">コードをコピー</button>
+      <p class="small" id="handover-exp" style="margin:8px 0 0"></p>
+    </div>
+    <p class="small" id="handover-issue-msg" style="margin:8px 0 0"></p>
+    <span class="field-lab" style="margin-top:14px">コードで引き継ぐ</span>
+    <input class="field-input" id="handover-code-input" type="text" autocomplete="off" autocapitalize="characters" placeholder="引き継ぎコード（6文字）" enterkeyhint="done">
+    <button class="btn ghost block" type="button" id="handover-load-btn" style="margin-top:8px">このコードで引き継ぐ</button>
+    <p class="small" id="handover-load-msg" style="margin:8px 0 0"></p>
     <button class="btn ghost block" type="button" id="kb-reload-btn" style="margin-top:10px">アプリを再読み込み</button>
 
     <div class="sheet-actions">
@@ -4240,11 +4346,13 @@ function saveState(){
 loadState();
 /* ===== v12: 表示設定（とりあえず1問の表示ON/OFF。端末に保存） ===== */
 var KB_SETTINGS_KEY = "kokushi-bunkai-ce-settings-v1";
-var kbSettings = {showOne:true, commentsVisible:true, rankingJoin:true};
+var kbSettings = {showOne:true, showToday:true, commentsVisible:true, rankingJoin:true, newsSeen:""};
 function kbLoadSettings(){
   try{ var d = JSON.parse(localStorage.getItem(KB_SETTINGS_KEY));
     if(d && typeof d.showOne === "boolean") kbSettings.showOne = d.showOne;
+    if(d && typeof d.showToday === "boolean") kbSettings.showToday = d.showToday;
     if(d && typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
+    if(d && typeof d.newsSeen === "string") kbSettings.newsSeen = d.newsSeen;
     if(d && typeof d.uid === "string" && d.uid) kbSettings.uid = d.uid;
     if(d && typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
     if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
@@ -4263,6 +4371,57 @@ var kbSetOneEl = $("set-show-one");
 if(kbSetOneEl) kbSetOneEl.addEventListener("change", function(){
   kbSettings.showOne = !!this.checked; kbSaveSettings(); kbApplyShowOne();
 });
+/* 今日の5問の表示ON/OFF（本体 v3.22 と同じ仕組み。ホームのカードだけを隠す） */
+function kbApplyShowToday(){
+  var card = $("home-sec-today"); if(card) card.style.display = kbSettings.showToday ? "" : "none";
+  var cb = $("set-show-today"); if(cb) cb.checked = kbSettings.showToday;
+}
+kbApplyShowToday();
+var kbSetTodayDispEl = $("set-show-today");
+if(kbSetTodayDispEl) kbSetTodayDispEl.addEventListener("change", function(){
+  kbSettings.showToday = !!this.checked; kbSaveSettings(); kbApplyShowToday();
+});
+
+/* ===== お知らせ（更新情報）: 本体 v3.22 と同じ仕組み。
+   運用ルール：ここに載せるのは機能追加・収録追加クラスの大きな更新だけ。 */
+var NEWS_ITEMS = [
+  {date:"2026-12-24", title:"プロフィールを3版で統一し、引き継ぎコードに対応しました", body:"ニックネームとアイコンが、PT・OT版／CE版／ST版で共通になりました。CE版でも設定から引き継ぎコードを発行・入力できるようになり、使い方・説明書とお知らせも追加しました。"},
+  {date:"2026-12-23", title:"数式と図の表記を直しました", body:"問題文の数式の表記（累乗・分数など）と、一部の図を公式資料に合わせて修正しました。"},
+  {date:"2026-12-23", title:"全8,040問になりました", body:"PT・OTの過去問21年分6,300問に、臨床工学技士（CE）1,440問と言語聴覚士（ST）300問を合わせて、全8,040問を収録しました。"}
+];
+function kbNewsLatest(){ return NEWS_ITEMS.length ? NEWS_ITEMS[0] : null; }
+function kbNewsHasUnread(){
+  var seen = kbSettings.newsSeen || "";
+  for(var i=0;i<NEWS_ITEMS.length;i++){ if(NEWS_ITEMS[i].date > seen) return true; }
+  return false;
+}
+function kbApplyNews(){
+  var unread = kbNewsHasUnread();
+  var b2 = $("news-badge-set"); if(b2) b2.style.display = unread ? "" : "none";
+}
+function kbNewsDateLabel(ds){
+  var p = String(ds).split("-");
+  if(p.length !== 3) return ds;
+  return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
+}
+function kbRenderNews(){
+  var wrap = $("news-list"); if(!wrap) return;
+  var html = "";
+  NEWS_ITEMS.forEach(function(n, i){
+    html += '<div class="card"' + (i ? ' style="margin-top:12px"' : '') + '>'
+      + '<p class="small" style="margin:0 0 4px">' + kbNewsDateLabel(n.date) + '</p>'
+      + "<h3>" + n.title + "</h3>"
+      + "<p>" + n.body + "</p></div>";
+  });
+  wrap.innerHTML = html;
+}
+function kbMarkNewsSeen(){
+  var latest = kbNewsLatest(); if(!latest) return;
+  if(kbSettings.newsSeen !== latest.date){ kbSettings.newsSeen = latest.date; kbSaveSettings(); }
+  kbApplyNews();
+}
+kbApplyNews();
+
 
 /* みんなの質問・コメントの表示ON/OFF（デフォルトON。OFFで問題画面の欄自体を出さない） */
 function kbApplyCommentsVisible(){
@@ -4284,6 +4443,75 @@ var kbCmtHideEl = $("cmt-hide");
 if(kbCmtHideEl) kbCmtHideEl.addEventListener("click", function(){ kbSetCommentsVisible(false); });
 var kbCmtShowEl = $("cmt-show");
 if(kbCmtShowEl) kbCmtShowEl.addEventListener("click", function(){ kbSetCommentsVisible(true); });
+
+/* ===== cev9: プロフィールの3版統一 =====
+   ニックネーム・アイコン・uid は PT・OT版／CE版／ST版で共通の保存キー
+   （kokushi-bunkai-profile-v1）に一本化する。学習記録・表示設定は従来どおり版ごとに保存する。
+   移行：共通キーにプロフィールが無い場合は、この端末に残っている各版の既存プロフィール
+   （この版→PT・OT版→CE版→ST版の優先順）と uid（同じ優先順）から共通キーを作る。
+   既存ユーザーのプロフィールが消えることはない。
+   採用：共通キーにプロフィールがあれば、この版の profile として読み込み、この版の
+   保存（state）にも写す（旧版や本体の起動時振り分けとの互換のため）。
+   保存：プロフィールを保存したら共通キーへも書き出す（kbProfilePublish）。 */
+var KB_PROFILE_KEY = "kokushi-bunkai-profile-v1";
+var KB_PROFILE_ROLES = ["PT","OT","CE","ST","その他"];
+function kbSharedProfileRead(){
+  try{ var d = JSON.parse(localStorage.getItem(KB_PROFILE_KEY));
+    return (d && typeof d === "object" && !Array.isArray(d)) ? d : null;
+  }catch(e){ return null; }
+}
+function kbSharedProfileWrite(p){
+  try{ localStorage.setItem(KB_PROFILE_KEY, JSON.stringify(p)); }catch(e){}
+}
+function kbLegacyProfileFrom(stateKey){
+  try{ var d = JSON.parse(localStorage.getItem(stateKey));
+    if(d && d.profile && typeof d.profile === "object" && d.profile.name)
+      return {name:String(d.profile.name).slice(0,12),
+              role:KB_PROFILE_ROLES.indexOf(d.profile.role) !== -1 ? d.profile.role : "その他",
+              icon:d.profile.icon|0};
+  }catch(e){}
+  return null;
+}
+function kbLegacyUidFrom(settingsKey){
+  try{ var d = JSON.parse(localStorage.getItem(settingsKey));
+    if(d && typeof d.uid === "string" && d.uid) return d.uid;
+  }catch(e){}
+  return null;
+}
+function kbProfileUnify(){
+  var shared = kbSharedProfileRead() || {};
+  var changed = false;
+  if(!shared.name){
+    var prof = profile || kbLegacyProfileFrom("kokushi-bunkai-v1") || kbLegacyProfileFrom("kokushi-bunkai-ce-v1") || kbLegacyProfileFrom("kokushi-bunkai-st-v1");
+    if(prof){ shared.name = prof.name; shared.role = prof.role; shared.icon = prof.icon|0; changed = true; }
+  }
+  if(!shared.uid){
+    var uid = kbSettings.uid || kbLegacyUidFrom("kokushi-bunkai-settings-v1") || kbLegacyUidFrom("kokushi-bunkai-ce-settings-v1") || kbLegacyUidFrom("kokushi-bunkai-st-settings-v1");
+    if(uid){ shared.uid = uid; changed = true; }
+  }
+  if(changed) kbSharedProfileWrite(shared);
+  if(shared.name){
+    profile = {name:String(shared.name).slice(0,12),
+               role:"CE",
+               icon:shared.icon|0};
+    profileSeen = true;
+    saveState();
+  }
+  if(shared.uid && kbSettings.uid !== shared.uid){
+    kbSettings.uid = shared.uid;
+    kbSaveSettings();
+  }
+}
+function kbProfilePublish(){
+  var shared = kbSharedProfileRead() || {};
+  if(kbSettings.uid) shared.uid = kbSettings.uid;
+  if(profile){
+    shared.name = profile.name; shared.icon = profile.icon|0;
+    if(!shared.role) shared.role = "CE"; /* 区分はPT・OT版で選ぶもの。ここでは既存の共通区分を上書きしない */
+  }
+  kbSharedProfileWrite(shared);
+}
+kbProfileUnify();
 
 /* 登録人数カウント: プロフィール登録時に匿名の合図だけを1回送る。
    ニックネーム・職種・アイコン・学習記録は送らない。
@@ -4326,6 +4554,10 @@ function kbUid(){
   if(!kbSettings.uid){
     kbSettings.uid = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
     kbSaveSettings();
+    /* v3.28: 新しく作ったuidは3版共通キーにも写し、版ごとに別uidが育たないようにする */
+    var sh = kbSharedProfileRead();
+    if(sh){ if(sh.uid !== kbSettings.uid){ sh.uid = kbSettings.uid; kbSharedProfileWrite(sh); } }
+    else kbSharedProfileWrite({uid: kbSettings.uid});
   }
   return kbSettings.uid;
 }
@@ -4492,10 +4724,243 @@ function kbRenderRanking(data){
   }).join("");
 }
 
+
+/* ===== 引き継ぎコード（本体 v3.12 と同じ実装・受け口も共通） =====
+   発行（この端末）：学習データ一式を受け口へ POST {type:'handover_save', data} で送り、
+   受け口が発行した6文字のコードと有効期限（24時間・1回限り）を表示する。
+   復元（別の端末）：POST {type:'handover_load', code} でデータを受け取り、
+   確認のうえで現在の記録とマージする。
+   マージ方針は本体と同じ（履歴は問題ごとに新しい方、学習日は和集合、
+   ドリルのお試し消費数は大きい方、解放はどちらか解放済みなら解放済み、
+   プロフィールと uid は引き継ぎ元のものを採用）。 */
+var kbHandoverIssuing = false;
+var kbHandoverLoading = false;
+function kbHandoverCollect(){
+  return {
+    v: 1,
+    uid: kbUid(),
+    state: {
+      history: studyHistory,
+      lastResult: lastResult,
+      studyDates: studyDates,
+      drillUnlocked: drillUnlocked,
+      drillTrialUsed: drillTrialUsed,
+      drillStats: drillStats,
+      profile: profile,
+      profileSeen: profileSeen,
+      profileCounted: profileCounted,
+      timeRecords: timeRecords,
+      timeAttackBestRec: timeAttackBestRec
+    }
+  };
+}
+function kbHandoverIssue(){
+  if(kbHandoverIssuing) return;
+  var msg = $("handover-issue-msg");
+  if(typeof fetch !== "function"){
+    if(msg) msg.textContent = "通信状況により発行できませんでした。時間をおいてもう一度お試しください。";
+    return;
+  }
+  kbHandoverIssuing = true;
+  var btn = $("handover-issue-btn"); if(btn) btn.disabled = true;
+  if(msg) msg.textContent = "発行中です…";
+  fetch(PROFILE_COUNT_URL, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=UTF-8"},
+    body: JSON.stringify({type: "handover_save", data: kbHandoverCollect()})
+  }).then(function(r){ return r.json(); }).then(function(data){
+    kbHandoverIssuing = false;
+    if(btn) btn.disabled = false;
+    if(data && data.ok && data.code){
+      var box = $("handover-issued"); if(box) box.style.display = "";
+      var codeEl = $("handover-code"); if(codeEl) codeEl.textContent = data.code;
+      var expEl = $("handover-exp");
+      if(expEl){
+        var t = "発行から24時間有効・1回だけ使えます。";
+        var d = data.expiresAt ? new Date(data.expiresAt) : null;
+        if(d && !isNaN(d.getTime())){
+          t = "有効期限：" + d.getFullYear() + "/" + (d.getMonth() + 1) + "/" + d.getDate() + " " +
+              ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + " まで（1回だけ使えます）";
+        }
+        expEl.textContent = t;
+      }
+      if(msg) msg.textContent = "発行しました。引き継ぎ先の端末でこのコードを入力してください。";
+    } else if(data && data.reason === "toolarge"){
+      if(msg) msg.textContent = "学習データが大きすぎて発行できませんでした。";
+    } else {
+      if(msg) msg.textContent = "発行できませんでした。時間をおいてもう一度お試しください。";
+    }
+  }, function(){
+    kbHandoverIssuing = false;
+    if(btn) btn.disabled = false;
+    if(msg) msg.textContent = "通信状況により発行できませんでした。時間をおいてもう一度お試しください。";
+  });
+}
+function kbHandoverReasonText(reason){
+  if(reason === "expired") return "このコードは有効期限（24時間）を過ぎています。引き継ぎ元の端末で新しいコードを発行してください。";
+  if(reason === "used") return "このコードはすでに使われています。引き継ぎ元の端末で新しいコードを発行してください。";
+  if(reason === "notfound" || reason === "invalid") return "コードを確認できませんでした。入力内容を確認してください。";
+  return "引き継ぎができませんでした。時間をおいてもう一度お試しください。";
+}
+function kbHandoverLoad(){
+  if(kbHandoverLoading) return;
+  var inp = $("handover-code-input");
+  var msg = $("handover-load-msg");
+  var code = inp ? inp.value.replace(/[\s　]/g, "").toUpperCase() : "";
+  if(!code){ if(msg) msg.textContent = "引き継ぎコードを入力してください。"; return; }
+  if(typeof fetch !== "function"){
+    if(msg) msg.textContent = "通信状況により確認できませんでした。時間をおいてもう一度お試しください。";
+    return;
+  }
+  kbHandoverLoading = true;
+  var btn = $("handover-load-btn"); if(btn) btn.disabled = true;
+  if(msg) msg.textContent = "確認中です…";
+  fetch(PROFILE_COUNT_URL, {
+    method: "POST",
+    headers: {"Content-Type": "text/plain;charset=UTF-8"},
+    body: JSON.stringify({type: "handover_load", code: code})
+  }).then(function(r){ return r.json(); }).then(function(data){
+    kbHandoverLoading = false;
+    if(btn) btn.disabled = false;
+    if(data && data.ok && data.data && data.data.state){
+      var cnt = Array.isArray(data.data.state.history) ? data.data.state.history.length : 0;
+      if(window.confirm("引き継ぎ元の記録（解答履歴" + cnt + "件など）を、この端末の記録と合わせます。今の記録だけにあるものも残ります。引き継ぎますか？")){
+        kbHandoverApply(data.data);
+      } else {
+        if(msg) msg.textContent = "引き継ぎをやめました。このコードは確認済みのため、もう使えません。引き継ぎ元の端末で新しいコードを発行してください。";
+      }
+    } else {
+      if(msg) msg.textContent = kbHandoverReasonText(data && data.reason);
+    }
+  }, function(){
+    kbHandoverLoading = false;
+    if(btn) btn.disabled = false;
+    if(msg) msg.textContent = "通信状況により確認できませんでした。時間をおいてもう一度お試しください。";
+  });
+}
+function kbHandoverCleanHistory(list){
+  var out = [];
+  (Array.isArray(list) ? list : []).forEach(function(h){
+    if(!h || typeof h.code !== "string" || !h.code) return;
+    out.push({
+      code: h.code,
+      year: h.year | 0,
+      unit: typeof h.unit === "string" ? h.unit : "",
+      sub: typeof h.sub === "string" ? h.sub : "",
+      correct: !!h.correct,
+      date: typeof h.date === "string" ? h.date : ""
+    });
+  });
+  return out;
+}
+function kbHandoverGroupByCode(list){
+  var g = {};
+  list.forEach(function(h){
+    if(!g[h.code]) g[h.code] = [];
+    g[h.code].push(h);
+  });
+  return g;
+}
+function kbHandoverMaxDate(list){
+  var m = "";
+  for(var i = 0; i < list.length; i++){ if(list[i].date > m) m = list[i].date; }
+  return m;
+}
+function kbHandoverApply(data){
+  var s = (data && data.state) || {};
+  var localByCode = kbHandoverGroupByCode(kbHandoverCleanHistory(studyHistory));
+  var remoteByCode = kbHandoverGroupByCode(kbHandoverCleanHistory(s.history));
+  var codeSet = {};
+  Object.keys(localByCode).forEach(function(c){ codeSet[c] = 1; });
+  Object.keys(remoteByCode).forEach(function(c){ codeSet[c] = 1; });
+  var merged = [];
+  Object.keys(codeSet).forEach(function(code){
+    var L = localByCode[code] || [];
+    var R = remoteByCode[code] || [];
+    var ld = kbHandoverMaxDate(L), rd = kbHandoverMaxDate(R);
+    if(rd > ld){ merged = merged.concat(R); }
+    else if(ld > rd){ merged = merged.concat(L); }
+    else {
+      var seen = {}, both = [];
+      L.concat(R).forEach(function(h){
+        var key = h.code + "|" + h.date + "|" + (h.correct ? 1 : 0);
+        if(!seen[key]){ seen[key] = 1; both.push(h); }
+      });
+      merged = merged.concat(both);
+    }
+  });
+  studyHistory = merged.map(function(h, i){ return {h: h, i: i}; })
+    .sort(function(a, b){
+      if(a.h.date < b.h.date) return -1;
+      if(a.h.date > b.h.date) return 1;
+      return a.i - b.i;
+    })
+    .map(function(x){ return x.h; });
+  lastResult = {};
+  studyHistory.forEach(function(h){ lastResult[h.code] = !!h.correct; });
+  var sdSet = {};
+  studyDates.forEach(function(d){ if(typeof d === "string" && d) sdSet[d] = 1; });
+  (Array.isArray(s.studyDates) ? s.studyDates : []).forEach(function(d){ if(typeof d === "string" && d) sdSet[d] = 1; });
+  studyDates = Object.keys(sdSet).sort();
+  var rTrial = Math.max(0, Math.min(10, (s.drillTrialUsed | 0)));
+  drillTrialUsed = Math.max(drillTrialUsed | 0, rTrial);
+  drillUnlocked = !!drillUnlocked || !!s.drillUnlocked;
+  var rStats = s.drillStats ? {total: s.drillStats.total | 0, correct: s.drillStats.correct | 0} : {total: 0, correct: 0};
+  if(rStats.total > drillStats.total || (rStats.total === drillStats.total && rStats.correct > drillStats.correct)){
+    drillStats = rStats;
+  }
+  var trSeen = {}, trMerged = [];
+  timeRecords.concat(Array.isArray(s.timeRecords) ? s.timeRecords : []).forEach(function(r){
+    if(!r || !isFinite(r.totalSec)) return;
+    var key = [r.date, r.totalSec, r.avgSec, r.label, r.mode, r.correct].join("|");
+    if(trSeen[key]) return;
+    trSeen[key] = 1;
+    trMerged.push(r);
+  });
+  timeRecords = trMerged.slice(-20);
+  var rBest = (s.timeAttackBestRec && isFinite(s.timeAttackBestRec.totalSec)) ? s.timeAttackBestRec : null;
+  if(rBest && (!timeAttackBestRec || rBest.totalSec < timeAttackBestRec.totalSec)) timeAttackBestRec = rBest;
+  if(s.profile && typeof s.profile === "object" && s.profile.name){
+    profile = {name: String(s.profile.name).slice(0, 12), role: "CE", icon: s.profile.icon | 0};
+  }
+  profileSeen = !!profileSeen || !!s.profileSeen || !!profile;
+  profileCounted = !!s.profileCounted;
+  if(typeof data.uid === "string" && data.uid){
+    kbSettings.uid = data.uid;
+    if("regRole" in kbSettings) delete kbSettings.regRole;
+    kbSaveSettings();
+  }
+  saveState();
+  kbProfilePublish(); /* 引き継いだプロフィール・uidを3版共通キーにも反映 */
+  var msg = $("handover-load-msg");
+  if(msg) msg.textContent = "引き継ぎが完了しました。画面を更新します…";
+  setTimeout(function(){ location.reload(); }, 900);
+}
+var kbHoIssueBtn = $("handover-issue-btn");
+if(kbHoIssueBtn) kbHoIssueBtn.addEventListener("click", kbHandoverIssue);
+var kbHoLoadBtn = $("handover-load-btn");
+if(kbHoLoadBtn) kbHoLoadBtn.addEventListener("click", kbHandoverLoad);
+var kbHoCopyBtn = $("handover-copy-btn");
+if(kbHoCopyBtn) kbHoCopyBtn.addEventListener("click", function(){
+  var codeEl = $("handover-code");
+  var t = codeEl ? codeEl.textContent.replace(/\s+/g, "") : "";
+  var done = function(){
+    kbHoCopyBtn.textContent = "コピーしました";
+    setTimeout(function(){ kbHoCopyBtn.textContent = "コードをコピー"; }, 1600);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText && t){
+    navigator.clipboard.writeText(t).then(done, done);
+  } else { done(); }
+});
+var kbHoInput = $("handover-code-input");
+if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); kbHandoverLoad(); }
+});
+
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev8";
+var KB_APP_VERSION = "cev9";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
@@ -4524,6 +4989,14 @@ document.addEventListener("visibilitychange", function(){
 });
 var kbReloadBtn = $("kb-reload-btn");
 if(kbReloadBtn) kbReloadBtn.addEventListener("click", function(){ location.reload(); });
+var kbGuideSetEl = $("btn-guide-set");
+if(kbGuideSetEl) kbGuideSetEl.addEventListener("click", function(){ closeProfile(); show("guide"); });
+var kbGuideBackEl = $("btn-guide-back");
+if(kbGuideBackEl) kbGuideBackEl.addEventListener("click", function(){ show("home"); });
+var kbNewsSetEl = $("btn-news-set");
+if(kbNewsSetEl) kbNewsSetEl.addEventListener("click", function(){ closeProfile(); show("news"); });
+var kbNewsBackEl = $("btn-news-back");
+if(kbNewsBackEl) kbNewsBackEl.addEventListener("click", function(){ show("home"); });
 
 
 /* 運営へのメッセージ: アプリ内からの一言送信（シート「国試分解 メッセージ」へ追記）。
@@ -4652,6 +5125,8 @@ function renderProfileDraft(){
     b.classList.toggle("on", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
+  var curIcon = $("profile-icon-current"); /* 本体 v3.18 と同じ: 現在アイコン表示も下書きに同期する */
+  if(curIcon){ var dic = profileIcon(draftIcon); curIcon.innerHTML = dic.svg; curIcon.style.background = dic.color; }
   $("profile-save").disabled = !$("profile-name").value.trim();
 }
 function openProfile(firstRun){
@@ -4663,10 +5138,15 @@ function openProfile(firstRun){
   $("profile-save").textContent = firstRun ? "保存して1問目へ" : "保存する";
   $("profile-skip").textContent = firstRun ? "あとで設定する（1問目へ）" : "キャンセル";
   renderProfileDraft();
+  kbSetIconPicker(!profile); /* プロフィール未設定（初回）は候補を最初から開き、設定済みは現在アイコンだけ表示する */
+  var nameNote = $("profile-name-note"); if(nameNote) nameNote.style.display = "none";
   if(typeof kbApplyShowOne === "function") kbApplyShowOne();
-  if(typeof kbApplyCommentsVisible === "function") kbApplyCommentsVisible(); /* 質問・コメント表示も保存値と同期 */ /* 「とりあえず1問を表示する」を保存値と同期（初回設定・設定モーダル共通シート） */
+  if(typeof kbApplyShowToday === "function") kbApplyShowToday();
+  if(typeof kbApplyCommentsVisible === "function") kbApplyCommentsVisible();
+  if(typeof kbApplyRankingJoin === "function") kbApplyRankingJoin();
+  if(typeof kbApplyNews === "function") kbApplyNews();
   $("profile-sheet").classList.add("on");
-  if(!firstRun) $("profile-name").focus();
+  if(!profile) $("profile-name").focus(); /* フォーカスはプロフィール未設定のときだけ（本体 v3.17 と同じ） */
 }
 function closeProfile(){
   $("profile-sheet").classList.remove("on");
@@ -4682,10 +5162,31 @@ PROFILE_ICONS.forEach(function(ic, i){
   b.addEventListener("click", function(){ draftIcon = i; renderProfileDraft(); });
   $("profile-icons").appendChild(b);
 });
+/* アイコン候補の折り畳み開閉（本体 v3.18 と同じ。開閉状態は保存に影響しない） */
+var iconPickerOpen = false;
+function kbSetIconPicker(open){
+  iconPickerOpen = !!open;
+  var g = $("profile-icons"); if(g) g.style.display = iconPickerOpen ? "" : "none";
+  var t = $("profile-icon-toggle"); if(t) t.setAttribute("aria-expanded", iconPickerOpen ? "true" : "false");
+}
+$("profile-icon-toggle").addEventListener("click", function(){ kbSetIconPicker(!iconPickerOpen); });
+$("profile-icon-current-btn").addEventListener("click", function(){ kbSetIconPicker(!iconPickerOpen); });
 document.querySelectorAll(".role-seg button").forEach(function(b){
   b.addEventListener("click", function(){ draftRole = b.getAttribute("data-role"); renderProfileDraft(); });
 });
-$("profile-name").addEventListener("input", renderProfileDraft);
+/* ニックネームは12文字まで。超えた分はその場で切り捨て、そのときだけ注記を出す（本体 v3.18 と同じ） */
+var PROFILE_NAME_MAX = 12;
+$("profile-name").addEventListener("input", function(){
+  var chars = Array.from(this.value);
+  var note = $("profile-name-note");
+  if(chars.length > PROFILE_NAME_MAX){
+    this.value = chars.slice(0, PROFILE_NAME_MAX).join("");
+    if(note) note.style.display = "";
+  }else if(note){
+    note.style.display = "none";
+  }
+  renderProfileDraft();
+});
 $("profile-name").addEventListener("keydown", function(e){
   if(e.key === "Enter" && this.value.trim()) $("profile-save").click();
 });
@@ -4693,6 +5194,7 @@ $("profile-save").addEventListener("click", function(){
   var name = $("profile-name").value.trim().slice(0,12);
   if(!name) return;
   profile = {name:name, role:draftRole, icon:draftIcon};
+  kbProfilePublish(); /* 3版共通キーへも保存する */
   closeProfile();
   sendProfileCountSignal(); kbRegisterSend();
   if(typeof setCat==="function") setCat("all");
@@ -4725,7 +5227,7 @@ function refreshHome(){
 }
 
 /* ビュー切替 */
-var VIEWS = ["home","menu","quiz","result","drill","report"];
+var VIEWS = ["home","menu","quiz","result","drill","report","guide","news"];
 var currentView = "home";
 /* ホーム目次タブ: タップで該当セクションへスムーズスクロール＋現在位置ハイライト */
 (function(){
@@ -4802,6 +5304,7 @@ function show(view){
   if(view==="menu" && typeof updateTimeAttackNote === "function") updateTimeAttackNote();
   if(view==="report"){ renderReport(); kbRankingLoad(); }
   if(view==="drill") enterDrill();
+  if(view==="news"){ kbRenderNews(); kbMarkNewsSeen(); }
 }
 document.querySelectorAll(".bottom-nav button").forEach(function(b){
   b.addEventListener("click", function(){ show(b.getAttribute("data-tab")); });
