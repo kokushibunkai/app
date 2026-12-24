@@ -417,15 +417,17 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .sheet-actions{display:grid; gap:10px; margin-top:24px; position:sticky; bottom:0; z-index:5;
   background:var(--sel-bg); border:2px solid var(--line); border-radius:16px;
   box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:10px}
-/* v9: 本体と共通の設定シート・演習メニュー用スタイル */
+/* v3.18: ニックネーム欄とアイコンを横並びにし、アイコン候補は折り畳みにする */
 .name-icon-row{display:flex; gap:14px; align-items:flex-start}
-.name-field{flex:1 1 52%; min-width:0}
-.icon-field{flex:1 1 48%; min-width:0}
+.name-icon-row .name-field{flex:1 1 52%; min-width:0}
+.name-icon-row .icon-field{flex:1 1 48%; min-width:0}
 .icon-current-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
 .icon-current-btn{border:3px solid transparent; background:transparent; border-radius:50%;
   padding:2px; display:grid; place-items:center; min-height:0; cursor:pointer}
 .icon-current-btn .avatar{width:44px; height:44px; font-size:1.15rem}
-.lead-note{display:block; margin-top:6px; font-size:.78rem}
+#profile-icon-toggle{min-height:44px; padding:8px 12px; font-size:.85rem}
+#profile-icons{margin-top:12px}
+.sheet-card .lead .lead-note{display:block; margin-top:6px; font-size:.78rem}
 .name-limit-note{color:var(--accent); font-weight:700}
 .news-badge { background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; flex: 0 0 auto; }
 .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
@@ -744,7 +746,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v10 beta（設定画面と演習カードを本体と統一・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v11 beta（設定のアイコン並びを本体と統一・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1153,7 +1155,6 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       <button type="button" data-role="OT">OT学生<small>作業療法士</small></button>
       <button type="button" data-role="CE">CE学生<small>臨床工学技士</small></button>
       <button type="button" data-role="ST">ST学生<small>言語聴覚士</small></button>
-      <button type="button" data-role="その他">その他<small>上記以外</small></button>
     </div>
 
     <p class="small" style="margin:14px 0 8px">現役の方は、下のボタンから現役PT・OT向けページへ移動できます（区分は変わりません）。問題を解く場合は、上のPT学生／OT学生を選んでください。</p>
@@ -5000,7 +5001,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev10";
+var KB_APP_VERSION = "cev11";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
