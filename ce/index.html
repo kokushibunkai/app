@@ -556,6 +556,12 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 </head>
 <body>
 <main class="wrap">
+  <!-- v3.32: 見学モードの案内バー（見学中だけJSで表示する） -->
+  <div id="kb-guest-bar" role="note" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf3e0;border:1px solid #ecd9ac;border-radius:12px;color:#6d5712;padding:8px 12px;margin:0 0 12px;font-size:.82rem;line-height:1.55">
+    <span id="kb-guest-bar-text" style="flex:1;min-width:180px"></span>
+    <a id="kb-guest-bar-home" href="https://kokushibunkai.com/" style="display:none;color:#0e7c7b;font-weight:800;text-decoration:none;white-space:nowrap">所属の版へ戻る</a>
+    <button type="button" id="kb-guest-bar-act" style="display:none;background:#123c5e;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer;white-space:nowrap">この職種に変更する</button>
+  </div>
 
   <!-- ===== ホーム ===== -->
   <section class="view on" id="view-home" aria-label="ホーム">
@@ -711,7 +717,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v12 beta（更新中の表示を追加・ホームを本体の構成に統一・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v13 beta（見学モードと表示設定の共通化・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -4364,7 +4370,7 @@ function kbLoadSettings(){
     if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
   }catch(e){}
 }
-function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.stringify(kbSettings)); }catch(e){} }
+function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.stringify(kbSettings)); }catch(e){} if(typeof kbDisplayWrite === "function" && kbDisplayUnified) kbDisplayWrite(); }
 function kbApplyShowOne(){
   var card = $("home-one-card"); if(card) card.style.display = kbSettings.showOne ? "" : "none";
   var note = $("home-one-setting-note"); if(note) note.style.display = kbSettings.showOne ? "" : "none";
@@ -4373,6 +4379,36 @@ function kbApplyShowOne(){
   var cb = $("set-show-one"); if(cb) cb.checked = kbSettings.showOne;
 }
 kbLoadSettings();
+/* ===== v3.32: 表示設定の3版共通化 =====
+   表示設定の4項目（とりあえず1問／今日の5問／みんなの質問・コメント／ランキング参加）は
+   3版共通キー（kokushi-bunkai-display-v1）に一本化する。どの版で変えても他版に同じ設定が効く。
+   移行：共通キーが無い初回だけ、今開いている版の既存設定値を引き継いで共通キーを作る
+   （オフにしていた人の設定が初期値に戻らないように）。版別の設定キーにも同じ値を
+   写し続けるので、既存の保存が壊れることはない。 */
+var KB_DISPLAY_KEY = "kokushi-bunkai-display-v1";
+var kbDisplayUnified = false;
+function kbDisplayWrite(){
+  try{ localStorage.setItem(KB_DISPLAY_KEY, JSON.stringify({
+    showOne:!!kbSettings.showOne, showToday:!!kbSettings.showToday,
+    commentsVisible:!!kbSettings.commentsVisible,
+    rankingJoin:(typeof kbSettings.rankingJoin === "boolean" ? kbSettings.rankingJoin : true)
+  })); }catch(e){}
+}
+(function kbDisplayUnify(){
+  var d = null;
+  try{ d = JSON.parse(localStorage.getItem(KB_DISPLAY_KEY)); }catch(e){}
+  if(d && typeof d === "object" && !Array.isArray(d)){
+    if(typeof d.showOne === "boolean") kbSettings.showOne = d.showOne;
+    if(typeof d.showToday === "boolean") kbSettings.showToday = d.showToday;
+    if(typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
+    if(typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
+  }else{
+    kbDisplayWrite(); /* 初回は今開いている版の設定値を引き継ぐ */
+  }
+  kbDisplayUnified = true;
+  kbSaveSettings(); /* 版別キー側にも共通の値を写しておく */
+})();
+
 var kbSetOneEl = $("set-show-one");
 if(kbSetOneEl) kbSetOneEl.addEventListener("change", function(){
   kbSettings.showOne = !!this.checked; kbSaveSettings(); kbApplyShowOne();
@@ -4519,6 +4555,63 @@ function kbProfilePublish(){
 }
 kbProfileUnify();
 
+/* ===== v3.32: 見学モード =====
+   所属（共通プロフィールの区分）と、この版の所属職種が一致しない人は「見学モード」になる。
+   見学中は、この版の受け口へ register（登録）と score（スコア）を送らず、
+   ランキング・参加人数には載らない。ランキングの閲覧と学習機能は通常どおり使える。
+   プロフィール未設定の人も見学扱い。直接URLで開いても追い出さず、見学として滞在できる。 */
+var KB_EDITION = "ce";
+var KB_HOME_ROLES = ["CE"];
+function kbEditionForRole(role){ return role === "CE" ? "ce" : (role === "ST" ? "st" : "main"); }
+function kbBoardForRole(role){ return role === "CE" ? "ce" : (role === "ST" ? "st" : ""); }
+function kbEditionUrlForRole(role){ return role === "CE" ? "https://kokushibunkai.com/ce/" : (role === "ST" ? "https://kokushibunkai.com/st/" : "https://kokushibunkai.com/"); }
+function kbBelongRole(){
+  var sh = kbSharedProfileRead();
+  return (sh && sh.name) ? (sh.role || "") : "";
+}
+function kbGuestMode(){
+  var role = kbBelongRole();
+  if(!role) return true; /* プロフィール未設定は見学扱い */
+  return KB_HOME_ROLES.indexOf(role) === -1;
+}
+/* 指定したボードへ optout を送る（所属変更のときに旧所属ボードのランキング行を消すため） */
+function kbRankingOptOutBoard(board){
+  if(typeof fetch !== "function") return;
+  var payload = {type:"optout", uid:kbUid()};
+  if(board) payload.board = board;
+  fetch(PROFILE_COUNT_URL, {
+    method:"POST", mode:"no-cors", keepalive:true,
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify(payload)
+  }).then(function(){}, function(){ /* 静かに無視 */ });
+}
+function kbGuestBarRender(){
+  var bar = $("kb-guest-bar"); if(!bar) return;
+  if(!kbGuestMode()){ bar.style.display = "none"; return; }
+  var role = kbBelongRole();
+  var txt = $("kb-guest-bar-text"), home = $("kb-guest-bar-home"), act = $("kb-guest-bar-act");
+  if(role === "PT" || role === "OT" || role === "CE" || role === "ST"){
+    if(txt) txt.textContent = "見学モード中（所属：" + kbRoleLabel(role) + "）｜この版のランキング・参加人数にはカウントされません";
+    if(home){ home.href = kbEditionUrlForRole(role); home.style.display = ""; }
+    if(act){ act.textContent = "この職種に変更する"; act.style.display = ""; }
+  }else if(role){ /* 旧区分「その他」 */
+    if(txt) txt.textContent = "見学モード中（所属：その他）｜この版のランキング・参加人数にはカウントされません";
+    if(home){
+      if(KB_EDITION === "main"){ home.style.display = "none"; }
+      else{ home.href = "https://kokushibunkai.com/"; home.style.display = ""; }
+    }
+    if(act){ act.textContent = "この職種に変更する"; act.style.display = ""; }
+  }else{
+    if(txt) txt.textContent = "見学モード中（プロフィール未設定）｜ランキング・参加人数にはカウントされません";
+    if(home) home.style.display = "none";
+    if(act){ act.textContent = "プロフィールを設定する"; act.style.display = ""; }
+  }
+  bar.style.display = "flex";
+}
+var kbGuestActEl = $("kb-guest-bar-act");
+if(kbGuestActEl) kbGuestActEl.addEventListener("click", function(){ openProfile(false); });
+kbGuestBarRender();
+
 /* 登録人数カウント: プロフィール登録時に匿名の合図だけを1回送る。
    ニックネーム・職種・アイコン・学習記録は送らない。
    既存プロフィールで更新後に初回起動した場合も、起動時の呼び出しで1回数える。
@@ -4587,6 +4680,7 @@ var kbRankSending = false, kbRankLastSent = -1;
 function kbRankingSendScore(force){
   if(!profile || typeof fetch !== "function") return;
   if(kbSettings.rankingJoin === false) return; /* 参加OFFの間は送信しない */
+  if(kbGuestMode()) return; /* v3.32: 見学中はスコアを送らない */
   var n = kbUniqueSolved();
   if(kbRankSending) return;
   if(!force && n <= kbRankLastSent) return;
@@ -4641,6 +4735,7 @@ function kbRoleLabel(role){
 var kbRegSending = false;
 function kbRegisterRole(){ return "CE"; }
 function kbRegisterSend(){
+  if(kbGuestMode()) return; /* v3.32: 見学中は登録を送らない */
   if(!profile || typeof fetch !== "function") return;
   var role = kbRegisterRole();
   if(kbSettings.regRole === role) return; /* 同じuid・同じ区分では再送しない */
@@ -4966,7 +5061,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev12";
+var KB_APP_VERSION = "cev13";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
@@ -5175,6 +5270,7 @@ function closeProfile(){
   profileSeen = true;
   saveState();
   renderProfileBars();
+  if(typeof kbGuestBarRender === "function") kbGuestBarRender();
 }
 PROFILE_ICONS.forEach(function(ic, i){
   var b = document.createElement("button");
@@ -5226,9 +5322,12 @@ $("profile-name").addEventListener("input", function(){
 $("profile-name").addEventListener("keydown", function(e){
   if(e.key === "Enter" && this.value.trim()) $("profile-save").click();
 });
-$("profile-save").addEventListener("click", function(){
+function kbProfileSaveExec(){
   var name = $("profile-name").value.trim().slice(0,12);
   if(!name) return;
+  /* v3.32: 所属（共通プロフィールの区分）が別のボードの職種に変わる場合は、旧所属ボードのランキング行を先に外しておく */
+  var kbOldRole = kbBelongRole();
+  if(kbOldRole && kbOldRole !== draftRole && kbBoardForRole(kbOldRole) !== kbBoardForRole(draftRole)) kbRankingOptOutBoard(kbBoardForRole(kbOldRole));
   var chosenRole = draftRole;
   profile = {name:name, role:"CE", icon:draftIcon};
   kbProfilePublish(); /* 3版共通キーへも保存する */
@@ -5245,6 +5344,53 @@ $("profile-save").addEventListener("click", function(){
   if(typeof setCat==="function") setCat("all");
   refreshHome();
   renderComments(false); /* 質問欄の投稿フォームを有効にする */
+}
+/* v3.32: 区分変更の確認ダイアログ。
+   設定で「他の版の所属職種」を選んで保存したときだけ、保存前に確認する。
+   確定すると保存処理の中で「旧所属ボードへ optout → 区分を更新 → 所属の版へ移動」が行われる。
+   キャンセルすると区分の選択を元の所属に戻し、他の項目だけ通常どおり保存する。 */
+function kbShowRoleDialog(newRole, oldRole){
+  var ov = document.getElementById("kb-role-dialog");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "kb-role-dialog";
+    ov.setAttribute("style", "position:fixed;inset:0;z-index:10001;background:rgba(20,32,48,.55);display:none;align-items:center;justify-content:center;padding:18px");
+    ov.innerHTML = "<div style=\"background:var(--surface);color:var(--ink);border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.3)\">"
+      + "<h3 style=\"margin:0 0 10px;font-size:1.05rem\">所属プロフィールを変更しますか？</h3>"
+      + "<p id=\"kb-role-dialog-body\" style=\"margin:0 0 16px;font-size:.9rem;line-height:1.6\"></p>"
+      + "<button type=\"button\" id=\"kb-role-dialog-ok\" class=\"btn accent block\" style=\"margin-bottom:10px\"></button>"
+      + "<button type=\"button\" id=\"kb-role-dialog-cancel\" class=\"btn ghost block\">変更しない（見学のまま）</button>"
+      + "</div>";
+    document.body.appendChild(ov);
+    document.getElementById("kb-role-dialog-ok").addEventListener("click", function(){
+      ov.style.display = "none";
+      kbProfileSaveExec();
+    });
+    document.getElementById("kb-role-dialog-cancel").addEventListener("click", function(){
+      ov.style.display = "none";
+      var old = kbBelongRole();
+      if(old === "PT" || old === "OT" || old === "CE" || old === "ST"){
+        draftRole = old; /* 区分の選択を元の所属に戻して、他の項目だけ保存する */
+        renderProfileDraft();
+        kbProfileSaveExec();
+      }
+      /* 元の所属がグリッドに無い区分（その他）の場合は、保存せず設定シートに戻る */
+    });
+  }
+  var body = document.getElementById("kb-role-dialog-body");
+  if(body) body.textContent = kbRoleLabel(newRole) + "に変更すると、変更先の版のランキング・参加人数にカウントされるようになり、元の版（" + kbRoleLabel(oldRole) + "）のランキングからは外れます。見学だけの場合は「変更しない」を選んでください。";
+  var ok = document.getElementById("kb-role-dialog-ok");
+  if(ok) ok.textContent = kbRoleLabel(newRole) + "に変更する";
+  ov.style.display = "flex";
+}
+$("profile-save").addEventListener("click", function(){
+  if(!$("profile-name").value.trim()) return;
+  var oldRole = kbBelongRole();
+  if(oldRole && oldRole !== draftRole && kbEditionForRole(draftRole) !== KB_EDITION){
+    kbShowRoleDialog(draftRole, oldRole);
+    return;
+  }
+  kbProfileSaveExec();
 });
 $("profile-skip").addEventListener("click", closeProfile);
 $("profile-sheet").addEventListener("click", function(e){ if(e.target === this) closeProfile(); });
