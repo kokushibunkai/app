@@ -928,6 +928,23 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 </style>
 </head>
 <body>
+<!-- v3.35: 読み込み中スプラッシュ（body直後。初期化完了で消え、15秒のフェイルセーフつき） -->
+<div id="kb-splash" role="status" aria-label="読み込み中" style="position:fixed;inset:0;z-index:10005;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+  <div style="width:88px;height:88px;border-radius:22px;background:#12325e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(18,44,70,.25)">
+    <span style="font-size:2rem;font-weight:900;line-height:1;letter-spacing:.03em">KB</span>
+    <span style="display:block;width:30px;height:4px;border-radius:2px;background:#ff781d;margin-top:7px"></span>
+  </div>
+  <div style="font-size:1.15rem;font-weight:900">国試分解</div>
+  <div style="display:flex;align-items:center;gap:10px;color:var(--sub);font-size:.92rem">
+    <span aria-hidden="true" style="display:block;width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:#ff781d;animation:kb-spin .8s linear infinite"></span>
+    <span>読み込み中…</span>
+  </div>
+</div>
+<script>
+/* v3.35: スプラッシュを消す関数とフェイルセーフ（初期化が途中で止まっても15秒で通常画面を見せる） */
+window.kbHideSplash = function(){ var e = document.getElementById("kb-splash"); if(e) e.style.display = "none"; };
+setTimeout(window.kbHideSplash, 15000);
+</script>
 <main class="wrap">
   <!-- v3.32: 見学モードの案内バー（見学中だけJSで表示する） -->
   <div id="kb-guest-bar" role="note" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf3e0;border:1px solid #ecd9ac;border-radius:12px;color:#6d5712;padding:8px 12px;margin:0 0 12px;font-size:.82rem;line-height:1.55">
@@ -1146,7 +1163,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
     <p class="source">
       出典：問題は厚生労働省「第61回〜第41回 理学療法士国家試験、作業療法士国家試験の問題および正答について」公表の過去問をもとに、学習用に形式を整えて掲載しています。第61回から第41回まで共通問題・PT専門問題・OT専門問題を各回100問ずつ、全6,300問を収録しています。第44〜41回は旧形式（午前冊子が専門問題100問、午後冊子が共通問題100問）のため、収録コードの a/p は現行形式の午前・午後とは対応していません。採点除外問題（58a-96・57p-68・57p-99・56a-70・56p-59・55a-78・55a-83・54a-56・54a-58・54p-68・54p-73・54p-83・51a-56・51a-74・49a-53・49p-90・48a-78・45a-84・45a-94）は、公式に正解が設定されていないため、どの選択肢を選んでも正解として扱い、○×ドリルには含めていません。61a-60・61a-98・61p-68・60p-98は採点除外問題ですが、演習では2つの選択肢を正解として扱います。複数正答の問題（59a-52・59a-53・59a-72・59a-87・59p-71・59p-79・58a-55・58a-63・58a-86・57a-51・57a-71・57a-85・57a-100・56a-53・56p-67・55a-53・55a-84・54a-73・54a-93・53a-66・53p-59・52a-70・52p-55・50a-77・49a-66・49p-52・49p-58・49p-61・47a-65・47p-53・47p-87・45a-95）は、公式正答表で正解とされた選択肢をすべて正解として扱います。図問題（61a-58・61a-72・60a-51・60p-56・60p-71・59a-60・59p-72・58a-71・58p-59・57a-60・57a-70・57p-59・56a-60・56p-71・56p-90・55a-59・55a-89・54a-73・54a-81・54p-54・54p-59・54p-72・53a-76・53p-72・53p-76・53p-82・52a-77・52p-76・51a-52・51a-56・51a-69・51a-94・51p-52・51p-95・50a-53・50a-54・50a-60・50a-69・50p-59・50p-77・50p-80・49a-58・49a-59・49a-90・48a-81・48a-85・48p-65・48p-73・48p-90・47p-60・47p-73・47p-77・46a-59・46a-77・46p-51・46p-60・46p-69・46p-88・46p-93・45a-56・45a-58・45a-73・45a-74・45p-52・45p-62・44p-8・44p-41・44p-63・44p-64・44p-70・44p-80・43p-4・43p-5・43p-13・43p-20・43p-35・43p-61・43p-69・43p-90・42p-12）の図も、厚生労働省公表の過去問（別冊を含む）から掲載しています。解説（選択肢分解）は国試分解のオリジナルです。項目分けは厚生労働省<a href="https://www.mhlw.go.jp/content/10803000/000920163.pdf" target="_blank" rel="noopener">「理学療法士作業療法士国家試験出題基準（令和6年版）」</a>専門基礎分野の見出しⅠ〜Ⅲ・大項目21・中項目119に基づき、各問題を主項目1つに割り当てています（該当問題がない医学概論・慢性疼痛と臨床医学は「収録なし」と表示）。第62回試験日は2027年2月21日予定として表示しています。
     </p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.34 beta（引っ張って更新・ダークモード修正・オフライン対応）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.35 beta（初回プロフィール改善・読み込み画面・更新の告知）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -2552,7 +2569,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -16270,6 +16287,7 @@ if(kbSetTodayDispEl) kbSetTodayDispEl.addEventListener("change", function(){
    運用ルール：ここに載せるのは機能追加・収録追加クラスの大きな更新だけ。
    細かい表示調整・文言修正は載せない。更新は新しい順に先頭へ足すだけ。 */
 var NEWS_ITEMS = [
+  {date:"2026-12-25", title:"画面を引っ張って更新できるようになりました", body:"どの画面でも、一番上まで戻ってから下に引っ張ると、最新の状態に更新できます。あわせて、一度開いたページはオフラインでも開けるようになりました。"},
   {date:"2026-12-24", title:"プロフィールをPT・OT版／CE版／ST版で統一しました", body:"ニックネームとアイコンが3つの版で共通になりました。あわせて、CE版・ST版でも引き継ぎコードや使い方・説明書が使えるようになり、ホームのCE・STバナーは選んでいる区分に合わせて表示するようになりました。"},
   {date:"2026-12-24", title:"筋肉ノートが83筋に増え、骨分解ノートとイラスト筋肉クイズを追加しました", body:"分解筋肉ノートの収録を50筋から83筋に増やしました。あわせて、骨のランドマークをまとめた「骨分解ノート」（全44件）と、イラストを見て筋肉名を当てるミニゲーム「イラスト筋肉クイズ」を追加しました。どちらもホームの「調べる・覚える」から開けます。"},
   {date:"2026-12-24", title:"使い方・説明書とお知らせを追加しました", body:"各機能の使い方と設定の説明ページを追加しました。アプリの更新情報は、この「お知らせ」でお伝えします。"},
@@ -16698,7 +16716,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.34";
+var KB_APP_VERSION = "v3.35";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
@@ -16707,7 +16725,8 @@ function kbShowUpdatingOverlay(){
   ov.setAttribute("style", "position:fixed;inset:0;z-index:10000;background:rgba(20,32,48,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff");
   ov.innerHTML = "<span class=\"kb-updating-spinner\" aria-hidden=\"true\"></span>"
     + "<span style=\"font-weight:800;font-size:1.05rem\">更新中…</span>"
-    + "<span style=\"font-size:.82rem;opacity:.85\">新しいバージョンを読み込んでいます</span>";
+    + "<span style=\"font-size:.82rem;opacity:.85\">新しいバージョンを読み込んでいます</span>"
+    + "<span style=\"font-size:.75rem;opacity:.7\">画面を下に引っ張っても更新できます</span>";
   document.body.appendChild(ov);
 }
 function kbShowUpdateBanner(){
@@ -16956,6 +16975,45 @@ function kbProfileSaveExec(){
   refreshHome();
   renderComments(false); /* 質問欄の投稿フォームを有効にする */
 }
+/* v3.35: 初回プロフィールの確定確認ダイアログ。
+   プロフィール未設定の人が初めて保存するときだけ、保存前に「〇〇学生で確定しますか？」を確認する。
+   選んだ区分が他の版の所属の場合は、確定するとその版へ移動する旨を本文に添える（移動自体は保存処理の従来動作）。
+   「もどる」を押すとダイアログを閉じて設定シートに戻る（何も保存しない）。
+   v3.32 の所属変更ダイアログ（kbShowRoleDialog）とは別物で、あちらの動作は変えない。 */
+function kbShowFirstProfileDialog(newRole){
+  var ov = document.getElementById("kb-first-dialog");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "kb-first-dialog";
+    ov.setAttribute("style", "position:fixed;inset:0;z-index:10002;background:rgba(20,32,48,.55);display:none;align-items:center;justify-content:center;padding:18px");
+    ov.innerHTML = "<div style=\"background:var(--surface);color:var(--ink);border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.3)\">"
+      + "<h3 id=\"kb-first-dialog-title\" style=\"margin:0 0 10px;font-size:1.05rem\"></h3>"
+      + "<p id=\"kb-first-dialog-body\" style=\"margin:0 0 16px;font-size:.9rem;line-height:1.6\"></p>"
+      + "<button type=\"button\" id=\"kb-first-dialog-ok\" class=\"btn accent block\" style=\"margin-bottom:10px\">確定する</button>"
+      + "<button type=\"button\" id=\"kb-first-dialog-cancel\" class=\"btn ghost block\">もどる</button>"
+      + "</div>";
+    document.body.appendChild(ov);
+    document.getElementById("kb-first-dialog-ok").addEventListener("click", function(){
+      ov.style.display = "none";
+      kbProfileSaveExec();
+    });
+    document.getElementById("kb-first-dialog-cancel").addEventListener("click", function(){
+      ov.style.display = "none"; /* 設定シートに戻る（何も保存しない） */
+    });
+  }
+  var title = document.getElementById("kb-first-dialog-title");
+  if(title) title.textContent = kbRoleLabel(newRole) + "で確定しますか？";
+  var body = document.getElementById("kb-first-dialog-body");
+  if(body){
+    var msg = "この内容でプロフィールを確定します。区分はあとから設定で変更できます。";
+    if(kbEditionForRole(newRole) !== KB_EDITION){
+      var edName = kbEditionForRole(newRole) === "ce" ? "CE版" : (kbEditionForRole(newRole) === "st" ? "ST版" : "PT・OT版");
+      msg += "選んだ区分は" + edName + "の所属のため、確定すると" + edName + "へ移動します。";
+    }
+    body.textContent = msg;
+  }
+  ov.style.display = "flex";
+}
 /* v3.32: 区分変更の確認ダイアログ。
    設定で「他の版の所属職種」を選んで保存したときだけ、保存前に確認する。
    確定すると保存処理の中で「旧所属ボードへ optout → 区分を更新 → 所属の版へ移動」が行われる。
@@ -16999,6 +17057,10 @@ $("profile-save").addEventListener("click", function(){
   var oldRole = kbBelongRole();
   if(oldRole && oldRole !== draftRole && kbEditionForRole(draftRole) !== KB_EDITION){
     kbShowRoleDialog(draftRole, oldRole);
+    return;
+  }
+  if(!profile){ /* v3.35: 初回の保存は、確定確認ダイアログ（kbShowFirstProfileDialog）を出す */
+    kbShowFirstProfileDialog(draftRole);
     return;
   }
   kbProfileSaveExec();
@@ -20036,7 +20098,8 @@ kbApplyShowOne();
 if(kbHasResume()) kbShowResumeBanner();
 else if(kbSettings.showOne) startOne();
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
-if(!profileSeen) openProfile(true);
+if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
+if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み中スプラッシュを消す */
 </script>
 
 <script>

@@ -1,11 +1,11 @@
-/* 国試分解 Service Worker（本体 v3.34 / オフライン対応）
+/* 国試分解 Service Worker（本体 v3.35 / オフライン対応）
    役割は1つだけ：この版のページ（HTML）を「ネットワーク優先・失敗したらキャッシュ」で返し、
    一度開いた端末では、次からオフラインでも開けるようにする。
    - 扱うのは自分のフォルダ配下へのナビゲーション（画面を開く通信）だけ。それ以外はすべて素通り。
    - version.json は扱わない（版数チェックは従来どおりネットワークで判定され、更新バナーと競合しない）。
    - 受け口（script.google.com）など他ドメインの通信には一切干渉しない。
    - 他版のフォルダ（/ce/・/st/ など）には干渉しない。 */
-var CACHE_NAME = "kb-main-v3.34";
+var CACHE_NAME = "kb-main-v3.35";
 var CACHE_PREFIX = "kb-main-";
 var INDEX_KEY = self.registration.scope;
 var SCOPE_PATH = new URL(self.registration.scope).pathname;

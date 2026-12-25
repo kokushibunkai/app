@@ -559,6 +559,23 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 </style>
 </head>
 <body>
+<!-- v3.35: 読み込み中スプラッシュ（body直後。初期化完了で消え、15秒のフェイルセーフつき） -->
+<div id="kb-splash" role="status" aria-label="読み込み中" style="position:fixed;inset:0;z-index:10005;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+  <div style="width:88px;height:88px;border-radius:22px;background:#12325e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(18,44,70,.25)">
+    <span style="font-size:2rem;font-weight:900;line-height:1;letter-spacing:.03em">KB</span>
+    <span style="display:block;width:30px;height:4px;border-radius:2px;background:#ff781d;margin-top:7px"></span>
+  </div>
+  <div style="font-size:1.15rem;font-weight:900">国試分解</div>
+  <div style="display:flex;align-items:center;gap:10px;color:var(--sub);font-size:.92rem">
+    <span aria-hidden="true" style="display:block;width:20px;height:20px;border-radius:50%;border:3px solid var(--line);border-top-color:#ff781d;animation:kb-spin .8s linear infinite"></span>
+    <span>読み込み中…</span>
+  </div>
+</div>
+<script>
+/* v3.35: スプラッシュを消す関数とフェイルセーフ（初期化が途中で止まっても15秒で通常画面を見せる） */
+window.kbHideSplash = function(){ var e = document.getElementById("kb-splash"); if(e) e.style.display = "none"; };
+setTimeout(window.kbHideSplash, 15000);
+</script>
 <main class="wrap">
   <!-- v3.32: 見学モードの案内バー（見学中だけJSで表示する） -->
   <div id="kb-guest-bar" role="note" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;background:#fdf3e0;border:1px solid #ecd9ac;border-radius:12px;color:#6d5712;padding:8px 12px;margin:0 0 12px;font-size:.82rem;line-height:1.55">
@@ -721,7 +738,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v15 beta（引っ張って更新・ダークモード修正・オフライン対応・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v16 beta（初回プロフィール改善・読み込み画面・更新の告知・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1105,7 +1122,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -4431,6 +4448,7 @@ if(kbSetTodayDispEl) kbSetTodayDispEl.addEventListener("change", function(){
 /* ===== お知らせ（更新情報）: 本体 v3.22 と同じ仕組み。
    運用ルール：ここに載せるのは機能追加・収録追加クラスの大きな更新だけ。 */
 var NEWS_ITEMS = [
+  {date:"2026-12-25", title:"画面を引っ張って更新できるようになりました", body:"どの画面でも、一番上まで戻ってから下に引っ張ると、最新の状態に更新できます。あわせて、一度開いたページはオフラインでも開けるようになりました。"},
   {date:"2026-12-24", title:"プロフィールを3版で統一し、引き継ぎコードに対応しました", body:"ニックネームとアイコンが、PT・OT版／CE版／ST版で共通になりました。CE版でも設定から引き継ぎコードを発行・入力できるようになり、使い方・説明書とお知らせも追加しました。"},
   {date:"2026-12-23", title:"数式と図の表記を直しました", body:"問題文の数式の表記（累乗・分数など）と、一部の図を公式資料に合わせて修正しました。"},
   {date:"2026-12-23", title:"全8,040問になりました", body:"PT・OTの過去問21年分6,300問に、臨床工学技士（CE）1,440問と言語聴覚士（ST）300問を合わせて、全8,040問を収録しました。"}
@@ -5065,7 +5083,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev15";
+var KB_APP_VERSION = "cev16";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
@@ -5074,7 +5092,8 @@ function kbShowUpdatingOverlay(){
   ov.setAttribute("style", "position:fixed;inset:0;z-index:10000;background:rgba(20,32,48,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff");
   ov.innerHTML = "<span class=\"kb-updating-spinner\" aria-hidden=\"true\"></span>"
     + "<span style=\"font-weight:800;font-size:1.05rem\">更新中…</span>"
-    + "<span style=\"font-size:.82rem;opacity:.85\">新しいバージョンを読み込んでいます</span>";
+    + "<span style=\"font-size:.82rem;opacity:.85\">新しいバージョンを読み込んでいます</span>"
+    + "<span style=\"font-size:.75rem;opacity:.7\">画面を下に引っ張っても更新できます</span>";
   document.body.appendChild(ov);
 }
 function kbShowUpdateBanner(){
@@ -5349,6 +5368,45 @@ function kbProfileSaveExec(){
   refreshHome();
   renderComments(false); /* 質問欄の投稿フォームを有効にする */
 }
+/* v3.35: 初回プロフィールの確定確認ダイアログ。
+   プロフィール未設定の人が初めて保存するときだけ、保存前に「〇〇学生で確定しますか？」を確認する。
+   選んだ区分が他の版の所属の場合は、確定するとその版へ移動する旨を本文に添える（移動自体は保存処理の従来動作）。
+   「もどる」を押すとダイアログを閉じて設定シートに戻る（何も保存しない）。
+   v3.32 の所属変更ダイアログ（kbShowRoleDialog）とは別物で、あちらの動作は変えない。 */
+function kbShowFirstProfileDialog(newRole){
+  var ov = document.getElementById("kb-first-dialog");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "kb-first-dialog";
+    ov.setAttribute("style", "position:fixed;inset:0;z-index:10002;background:rgba(20,32,48,.55);display:none;align-items:center;justify-content:center;padding:18px");
+    ov.innerHTML = "<div style=\"background:var(--surface);color:var(--ink);border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.3)\">"
+      + "<h3 id=\"kb-first-dialog-title\" style=\"margin:0 0 10px;font-size:1.05rem\"></h3>"
+      + "<p id=\"kb-first-dialog-body\" style=\"margin:0 0 16px;font-size:.9rem;line-height:1.6\"></p>"
+      + "<button type=\"button\" id=\"kb-first-dialog-ok\" class=\"btn accent block\" style=\"margin-bottom:10px\">確定する</button>"
+      + "<button type=\"button\" id=\"kb-first-dialog-cancel\" class=\"btn ghost block\">もどる</button>"
+      + "</div>";
+    document.body.appendChild(ov);
+    document.getElementById("kb-first-dialog-ok").addEventListener("click", function(){
+      ov.style.display = "none";
+      kbProfileSaveExec();
+    });
+    document.getElementById("kb-first-dialog-cancel").addEventListener("click", function(){
+      ov.style.display = "none"; /* 設定シートに戻る（何も保存しない） */
+    });
+  }
+  var title = document.getElementById("kb-first-dialog-title");
+  if(title) title.textContent = kbRoleLabel(newRole) + "で確定しますか？";
+  var body = document.getElementById("kb-first-dialog-body");
+  if(body){
+    var msg = "この内容でプロフィールを確定します。区分はあとから設定で変更できます。";
+    if(kbEditionForRole(newRole) !== KB_EDITION){
+      var edName = kbEditionForRole(newRole) === "ce" ? "CE版" : (kbEditionForRole(newRole) === "st" ? "ST版" : "PT・OT版");
+      msg += "選んだ区分は" + edName + "の所属のため、確定すると" + edName + "へ移動します。";
+    }
+    body.textContent = msg;
+  }
+  ov.style.display = "flex";
+}
 /* v3.32: 区分変更の確認ダイアログ。
    設定で「他の版の所属職種」を選んで保存したときだけ、保存前に確認する。
    確定すると保存処理の中で「旧所属ボードへ optout → 区分を更新 → 所属の版へ移動」が行われる。
@@ -5392,6 +5450,10 @@ $("profile-save").addEventListener("click", function(){
   var oldRole = kbBelongRole();
   if(oldRole && oldRole !== draftRole && kbEditionForRole(draftRole) !== KB_EDITION){
     kbShowRoleDialog(draftRole, oldRole);
+    return;
+  }
+  if(!profile){ /* v3.35: 初回の保存は、確定確認ダイアログ（kbShowFirstProfileDialog）を出す */
+    kbShowFirstProfileDialog(draftRole);
     return;
   }
   kbProfileSaveExec();
@@ -7197,7 +7259,8 @@ kbApplyShowOne();
 if(kbHasResume()) kbShowResumeBanner();
 else if(kbSettings.showOne) startOne();
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
-if(!profileSeen) openProfile(true);
+if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
+if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み中スプラッシュを消す */
 
 </script>
 <script>
