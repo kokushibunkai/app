@@ -278,16 +278,18 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .chip-label{font-size:.78rem; font-weight:900; color:var(--sub); margin:16px 0 0}
 .chip:disabled{opacity:.38; cursor:not-allowed}
 .chip .cnt{font-size:.72rem; opacity:.75; margin-left:4px}
+/* v3.36: ドリル案内は大きな紫バナーから、他のホームカードに馴染む細いカードへ縮小（紫は左端の細いアクセントと○×だけに残す） */
 .drill-card{
-  display:flex; gap:16px; align-items:center; width:100%; text-align:left; color:#fff; border:0;
-  border-radius:24px; padding:20px; box-shadow:var(--shadow);
-  background:linear-gradient(135deg,#3a2a5e 0%,#5b3a8a 60%,#8a4b9e 130%);
+  display:flex; gap:12px; align-items:center; width:100%; text-align:left; color:var(--ink);
+  background:var(--surface); border:1px solid var(--line); border-left:4px solid #5b3a8a;
+  border-radius:16px; padding:12px 14px; box-shadow:var(--shadow);
 }
-.drill-card h3{font-size:1.12rem; font-weight:900; margin-top:8px}
-.drill-card p{margin:5px 0 0; font-size:.86rem; opacity:.92; line-height:1.65}
-.drill-card .ox{flex:0 0 auto; font-size:2rem; font-weight:900; letter-spacing:.06em; opacity:.95}
-.drill-card .tag{background:rgba(255,255,255,.2); color:#fff}
-.drill-card .tag.free{background:var(--accent)}
+.drill-card .ox{flex:0 0 auto; font-size:1.3rem; font-weight:900; letter-spacing:.04em; color:#5b3a8a}
+.drill-card-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.drill-card h3{font-size:.98rem; font-weight:800; margin:0}
+.drill-card p{margin:3px 0 0; font-size:.8rem; color:var(--sub); line-height:1.55}
+.drill-card .tag.free{background:var(--accent); color:#fff}
+.drill-card .go{flex:0 0 auto; color:var(--sub); font-size:1.15rem; font-weight:700}
 .drill-q{font-size:1.18rem; font-weight:800; color:var(--ink); line-height:1.75; margin:0 0 18px}
 .ox-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .ox-btn{border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:16px; padding:16px 8px; font-size:1.15rem; font-weight:900; min-height:64px}
@@ -653,13 +655,12 @@ setTimeout(window.kbHideSplash, 15000);
 
     <div class="sec" id="home-sec-drill">
       <button class="drill-card" type="button" id="btn-drill-home">
+        <span class="ox" aria-hidden="true">○×</span>
         <span style="flex:1; min-width:0">
-          <span class="tag free" id="drill-home-badge">無料お試し10問</span>
-          <h3>分解ドリル ― ○×クイズで高速二択</h3>
-          <p>過去問の選択肢を1つずつ○×問題に分解。「〜である。○か×か」で判定して、弱点だけを高速で回せます。</p>
+          <span class="drill-card-head"><h3>分解ドリル ― ○×クイズで高速二択</h3><span class="tag free" id="drill-home-badge">無料お試し10問</span></span>
           <p id="drill-home-note">過去問原題と分解解説は無料のまま。ドリルは最初の10問が無料お試しです。</p>
         </span>
-        <span class="ox" aria-hidden="true">○×</span>
+        <span class="go" aria-hidden="true">›</span>
       </button>
     </div>
 
@@ -738,7 +739,7 @@ setTimeout(window.kbHideSplash, 15000);
 
     <p class="source">出典：収録問題は第28回（全200問）と第25回・午前（100問）の言語聴覚士国家試験、合計300問です。言語聴覚士国家試験の問題文は公式には公開されていないため、問題文は転記資料等をもとに収録し、正答は厚生労働省が公表した正解肢一覧で全問照合しています。解説（選択肢分解）は国試分解の自作です。項目分けは言語聴覚士国家試験の12科目に基づき、各問題を主項目1つに割り当てています（中分類は暫定分類です）。図問題（3問）は図を収録していないため、公式問題をご参照ください。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第29回試験日は2027年2月20日（土）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v10 beta（初回プロフィール改善・読み込み画面・更新の告知・全300問）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v11 beta（お知らせのVer.表記・ドリル案内を細いカードに・全300問）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1378,12 +1379,17 @@ function kbNewsDateLabel(ds){
   if(p.length !== 3) return ds;
   return p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日";
 }
+/* v3.36: お知らせは日付の代わりに「Ver.番号」で表示する。番号は配列の末尾（最古）を Ver.1 として数えるため、
+   先頭に新しいお知らせが増えても、既存のお知らせの番号は変わらない */
+function kbNewsVerLabel(i){
+  return "Ver." + (NEWS_ITEMS.length - i);
+}
 function kbRenderNews(){
   var wrap = $("news-list"); if(!wrap) return;
   var html = "";
   NEWS_ITEMS.forEach(function(n, i){
     html += '<div class="card"' + (i ? ' style="margin-top:12px"' : '') + '>'
-      + '<p class="small" style="margin:0 0 4px">' + kbNewsDateLabel(n.date) + '</p>'
+      + '<p class="small" style="margin:0 0 4px">' + kbNewsVerLabel(i) + '</p>'
       + "<h3>" + n.title + "</h3>"
       + "<p>" + n.body + "</p></div>";
   });
@@ -1993,7 +1999,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv10";
+var KB_APP_VERSION = "stv11";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
