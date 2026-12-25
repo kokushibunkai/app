@@ -320,22 +320,6 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
 
-/* ホーム: 目次タブ（ジャンプナビ）。上部に張り付く横スクロールのチップ列 */
-.home-toc{
-  position:sticky; top:6px; z-index:30;
-  display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto;
-  padding:7px 8px; margin:0 0 14px;
-  background:var(--surface); border:1px solid var(--line); border-radius:999px;
-  box-shadow:var(--shadow);
-  scrollbar-width:none; -webkit-overflow-scrolling:touch;
-}
-.home-toc::-webkit-scrollbar{display:none}
-.home-toc button{
-  flex:0 0 auto; border:1px solid var(--line); background:var(--surface2);
-  color:var(--sub); font-weight:700; font-size:.78rem; line-height:1.2;
-  padding:7px 12px; border-radius:999px; white-space:nowrap; cursor:pointer;
-}
-.home-toc button.on{background:var(--navy); border-color:var(--navy); color:#fff}
 #view-home .sec[id], #view-home .card[id]{scroll-margin-top:72px}
 :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 
@@ -388,6 +372,10 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .profile-bar .p-sub{font-size:.78rem; color:var(--sub); margin-top:1px}
 .profile-bar .p-btn{flex:0 0 auto; white-space:nowrap; border:1px solid var(--line); background:var(--surface2);
   color:var(--ink); border-radius:999px; padding:8px 15px; font-weight:900; font-size:.84rem}
+/* v3.37: ホーム整理（プロフィールバーの使い方ボタン／リンク集のボタン／フッターの使い方リンク） */
+@media(max-width:380px){ .profile-bar{gap:9px; padding:12px} .profile-bar .p-btn{padding:7px 10px; font-size:.8rem} .profile-bar .avatar{width:42px; height:42px} }
+button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cursor:pointer}
+.footer-guide-link{background:none; border:0; padding:0; color:var(--sub); font-size:.8rem; text-decoration:underline; cursor:pointer}
 .sheet{position:fixed; inset:0; z-index:90; display:none; place-items:end center;
   background:rgba(10,26,40,.55)}
 .sheet.on{display:grid}
@@ -592,17 +580,11 @@ setTimeout(window.kbHideSplash, 15000);
       <span class="avatar unset" id="home-avatar" aria-hidden="true">KB</span>
       <span class="p-main">
         <span class="p-name" id="home-profile-name">プロフィール未設定</span>
-        <span class="p-sub" id="home-profile-sub" style="display:block">ニックネームとアイコンを設定できます。ST版の全300問が対象です</span>
+        <span class="p-sub" id="home-profile-sub" style="display:block">ニックネームとアイコンを設定できます。ST版の全300問が対象です。</span>
       </span>
+      <button class="p-btn" type="button" id="btn-guide-home-top">使い方</button>
       <button class="p-btn" type="button" id="btn-profile-home"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>設定</button>
     </div>
-    <nav class="home-toc" id="home-toc" aria-label="ホームの目次">
-      <button type="button" data-toc="home-sec-start">とりあえず1問</button>
-      <button type="button" data-toc="home-sec-today">今日の5問</button>
-      <button type="button" data-toc="home-sec-drill">分解ドリル</button>
-      <button type="button" data-toc="home-sec-consult">質問・相談</button>
-      <button type="button" data-toc="home-sec-feedback">要望・報告</button>
-    </nav>
     <div class="card" id="resume-card" style="display:none;margin-bottom:14px">
       <span class="tag">前回の続き</span>
       <h3 style="margin-top:7px">前回の続きがあります</h3>
@@ -631,6 +613,9 @@ setTimeout(window.kbHideSplash, 15000);
       </div>
     </div>
 
+    <div class="sec" id="home-quick-sec" style="display:none">
+      <button class="btn accent block" type="button" id="btn-quick-start">過去問演習をはじめる</button>
+    </div>
     <div class="sec" id="home-sec-start">
       <div class="card today-card" id="home-one-card">
         <div class="today-num one"><div><b>1</b><br><span>問</span></div></div>
@@ -664,82 +649,30 @@ setTimeout(window.kbHideSplash, 15000);
       </button>
     </div>
 
-    <div class="sec" id="install-sec">
-      <div class="sec-head"><h2>ホーム画面に追加</h2><span class="small">アプリのように開けます</span></div>
-      <div class="card">
-        <div class="install-card">
-          <img class="install-ic" src="data:image/png;base64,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" alt="国試分解のアイコン" width="64" height="64">
-          <div style="flex:1; min-width:0">
-            <h3>「KB」のアイコンをホーム画面へ</h3>
-            <p>追加しておくと、ブラウザを開かずにアイコンからすぐ「とりあえず1問」に入れます。学習記録はこの端末に残ります。</p>
-          </div>
-        </div>
-        <div class="install-steps">
-          <div class="install-step">
-            <b>iPhone（Safari）</b>
-            <ol>
-              <li>画面下の<b>共有ボタン</b>（□に↑）をタップ</li>
-              <li><b>「ホーム画面に追加」</b>を選ぶ</li>
-              <li>右上の<b>「追加」</b>をタップ</li>
-            </ol>
-          </div>
-          <div class="install-step">
-            <b>Android（Chrome）</b>
-            <ol>
-              <li>右上の<b>メニュー（⋮）</b>をタップ</li>
-              <li><b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を選ぶ</li>
-              <li><b>「追加／インストール」</b>をタップ</li>
-            </ol>
-          </div>
-        </div>
-        <p class="small" style="margin:12px 0 0" id="install-note">メニューに項目が出ないときは、このページをSafariまたはChromeで開き直してから試してください。</p>
-      </div>
-    </div>
-
-    <div class="sec" id="home-sec-consult">
-      <div class="sec-head"><h2>質問・相談はこちら</h2></div>
+    
+    
+    
+        <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
+    <div class="sec" id="home-sec-links">
+      <div class="sec-head"><h2>リンク集</h2></div>
       <div class="link-row">
         <a class="ext-link" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener">
-          <b><span class="dot" style="background:#06c755"></span>LINE公式</b>
-          <span>勉強の質問を受け付けています</span>
+          <b><span class="dot" style="background:#06c755"></span>質問・相談（LINE公式）</b>
+          <span>勉強の質問を受け付けています。</span>
         </a>
-        <a class="ext-link" href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">
-          <b><span class="dot" style="background:#41c9b4"></span>note「国試分解」</b>
-          <span>無料演習と分解解説の記事</span>
-        </a>
-        <p style="margin:0">個別相談・ミーティングはPT/OT版のみのサービスです。言語聴覚士（ST）の個別相談・ミーティングは現在対応していません。</p>
-      </div>
-      <p class="small" style="margin:10px 2px 0">※言語聴覚士（ST）の個別相談・ミーティングは現在対応していません。</p>
-    </div>
-
-    <div class="sec" id="home-sec-feedback">
-      <div class="sec-head"><h2>開発者への要望・不具合報告</h2></div>
-      <div class="card">
-        <p style="margin:0 0 10px">使ってみた感想、ほしい機能、問題や解説の誤りの報告を送れます。個人情報（名前・学校名・連絡先など）は書かずに送ってください。問題に関する報告は、問題のコード（例：st-28a-1）があると確認が早くなります。各問題の画面からも「この問題を報告」でコード入りのフォームを開けます。</p>
-        <div class="link-row">
-          <a class="ext-link" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener">
-            <b><span class="dot" style="background:#06c755"></span>LINE公式で送る</b>
-            <span>要望・不具合報告はこちらから</span>
-          </a>
-          <a class="ext-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener">
-            <b><span class="dot" style="background:#e86a33"></span>報告フォームを開く</b>
-            <span>要望・不具合はフォームから送れます（メールアプリは不要です）</span>
-          </a>
-        </div>
-      </div>
-      <div class="card">
-        <h3 style="margin:0 0 8px">運営へのメッセージ</h3>
-        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。連絡先やSNS IDなどの個人情報は書かないでください。個別の返信はできません。全体へのお知らせで返すことがあります。</p>
-        <textarea class="op-msg-text" id="op-msg-text" rows="4" maxlength="500" placeholder="例：今日の5問がちょうどいいです。第27回以前の問題も入れてください"></textarea>
-        <p class="small" style="margin:6px 0 10px"><span id="op-msg-count">0／500文字</span></p>
-        <button class="btn block" type="button" id="op-msg-send">メッセージを送る</button>
-        <p class="small" id="op-msg-status" style="margin:10px 0 0" aria-live="polite"></p>
+        <button class="ext-link" type="button" id="btn-contact-home">
+          <b><span class="dot" style="background:#e86a33"></span>要望・報告・メッセージ</b>
+          <span>要望・不具合報告と、運営へのメッセージはこちらです。</span>
+        </button>
+        <button class="ext-link" type="button" id="btn-install-link">
+          <b><span class="dot" style="background:#5b3a8a"></span>ホーム画面に追加の手順</b>
+          <span>使い方・説明書の中で説明しています。</span>
+        </button>
       </div>
     </div>
 
-    <p class="source">出典：収録問題は第28回（全200問）と第25回・午前（100問）の言語聴覚士国家試験、合計300問です。言語聴覚士国家試験の問題文は公式には公開されていないため、問題文は転記資料等をもとに収録し、正答は厚生労働省が公表した正解肢一覧で全問照合しています。解説（選択肢分解）は国試分解の自作です。項目分けは言語聴覚士国家試験の12科目に基づき、各問題を主項目1つに割り当てています（中分類は暫定分類です）。図問題（3問）は図を収録していないため、公式問題をご参照ください。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第29回試験日は2027年2月20日（土）として表示しています。</p>
-    <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v11 beta（お知らせのVer.表記・ドリル案内を細いカードに・全300問）</p>
+    <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v12 beta（ホーム整理・全300問）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -964,7 +897,7 @@ setTimeout(window.kbHideSplash, 15000);
       <span class="avatar unset" id="rep-avatar" aria-hidden="true">KB</span>
       <span class="p-main">
         <span class="p-name" id="rep-profile-name">プロフィール未設定</span>
-        <span class="p-sub" id="rep-profile-sub" style="display:block">ニックネームとアイコンを設定できます。ST版の全300問が対象です</span>
+        <span class="p-sub" id="rep-profile-sub" style="display:block">ニックネームとアイコンを設定できます。ST版の全300問が対象です。</span>
       </span>
       <button class="p-btn" type="button" id="btn-profile-report"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>設定</button>
     </div>
@@ -1041,6 +974,32 @@ setTimeout(window.kbHideSplash, 15000);
       <p class="source">無料演習の続きは <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
     </div>
   </section>
+  <section class="view" id="view-contact" aria-label="要望・報告・メッセージ">
+    <div class="sec-head"><h2>要望・報告・メッセージ</h2><button class="btn ghost" type="button" id="btn-contact-back">← ホーム</button></div>
+    <p class="small" style="margin:0 2px 12px">要望・不具合の報告と、運営へのメッセージの窓口です。</p>
+<div class="card">
+        <p style="margin:0 0 10px">使ってみた感想、ほしい機能、問題や解説の誤りの報告を送れます。個人情報（名前・学校名・連絡先など）は書かずに送ってください。問題に関する報告は、問題のコード（例：st-28a-1）があると確認が早くなります。各問題の画面からも「この問題を報告」でコード入りのフォームを開けます。</p>
+        <div class="link-row">
+          <a class="ext-link" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener">
+            <b><span class="dot" style="background:#06c755"></span>LINE公式で送る</b>
+            <span>要望・不具合報告はこちらから</span>
+          </a>
+          <a class="ext-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener">
+            <b><span class="dot" style="background:#e86a33"></span>報告フォームを開く</b>
+            <span>要望・不具合はフォームから送れます（メールアプリは不要です）</span>
+          </a>
+        </div>
+      </div>
+<div class="card" style="margin-top:12px">
+        <h3 style="margin:0 0 8px">運営へのメッセージ</h3>
+        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。連絡先やSNS IDなどの個人情報は書かないでください。個別の返信はできません。全体へのお知らせで返すことがあります。</p>
+        <textarea class="op-msg-text" id="op-msg-text" rows="4" maxlength="500" placeholder="例：今日の5問がちょうどいいです。第27回以前の問題も入れてください"></textarea>
+        <p class="small" style="margin:6px 0 10px"><span id="op-msg-count">0／500文字</span></p>
+        <button class="btn block" type="button" id="op-msg-send">メッセージを送る</button>
+        <p class="small" id="op-msg-status" style="margin:10px 0 0" aria-live="polite"></p>
+      </div>
+  </section>
+
   <section class="view" id="view-guide" aria-label="使い方・説明書">
     <div class="sec-head"><h2>使い方・説明書</h2><button class="btn ghost" type="button" id="btn-guide-back">← ホーム</button></div>
     <p class="small" style="margin:0 2px 12px">国試分解 ST版の各機能の使い方と、設定でできることの説明です。</p>
@@ -1085,6 +1044,39 @@ setTimeout(window.kbHideSplash, 15000);
         <h3>困ったとき</h3>
         <p>問題の誤りの報告や、使い方の質問、要望は、報告フォームから送ってください。</p>
         <p style="margin-top:8px"><a href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener" style="font-weight:700;">報告フォームを開く →</a></p>
+      </div>
+      <div class="card" style="margin-top:12px" id="guide-install">
+        <h3>ホーム画面に追加する</h3>
+        <div class="install-card">
+          <img class="install-ic" src="data:image/png;base64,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" alt="国試分解のアイコン" width="64" height="64">
+          <div style="flex:1; min-width:0">
+            <h3>「KB」のアイコンをホーム画面へ</h3>
+            <p>追加しておくと、ブラウザを開かずにアイコンからすぐ「とりあえず1問」に入れます。学習記録はこの端末に残ります。</p>
+          </div>
+        </div>
+        <div class="install-steps">
+          <div class="install-step">
+            <b>iPhone（Safari）</b>
+            <ol>
+              <li>画面下の<b>共有ボタン</b>（□に↑）をタップ</li>
+              <li><b>「ホーム画面に追加」</b>を選ぶ</li>
+              <li>右上の<b>「追加」</b>をタップ</li>
+            </ol>
+          </div>
+          <div class="install-step">
+            <b>Android（Chrome）</b>
+            <ol>
+              <li>右上の<b>メニュー（⋮）</b>をタップ</li>
+              <li><b>「ホーム画面に追加」</b>または<b>「アプリをインストール」</b>を選ぶ</li>
+              <li><b>「追加／インストール」</b>をタップ</li>
+            </ol>
+          </div>
+        </div>
+        <p class="small" style="margin:12px 0 0" id="install-note">メニューに項目が出ないときは、このページをSafariまたはChromeで開き直してから試してください。</p>
+      </div>
+      <div class="card" style="margin-top:12px" id="guide-source">
+        <h3>出典・収録について</h3>
+        <p class="source">出典：収録問題は第28回（全200問）と第25回・午前（100問）の言語聴覚士国家試験、合計300問です。言語聴覚士国家試験の問題文は公式には公開されていないため、問題文は転記資料等をもとに収録し、正答は厚生労働省が公表した正解肢一覧で全問照合しています。解説（選択肢分解）は国試分解の自作です。項目分けは言語聴覚士国家試験の12科目に基づき、各問題を主項目1つに割り当てています（中分類は暫定分類です）。図問題（3問）は図を収録していないため、公式問題をご参照ください。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第29回試験日は2027年2月20日（土）として表示しています。</p>
       </div>
     </div>
   </section>
@@ -1307,8 +1299,6 @@ function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.strin
 function kbApplyShowOne(){
   var card = $("home-one-card"); if(card) card.style.display = kbSettings.showOne ? "" : "none";
   var note = $("home-one-setting-note"); if(note) note.style.display = kbSettings.showOne ? "" : "none";
-  var chip = document.querySelector('#home-toc button[data-toc="home-sec-start"]');
-  if(chip) chip.style.display = kbSettings.showOne ? "" : "none";
   var cb = $("set-show-one"); if(cb) cb.checked = kbSettings.showOne;
 }
 kbLoadSettings();
@@ -1999,7 +1989,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv11";
+var KB_APP_VERSION = "stv12";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
@@ -2400,46 +2390,8 @@ function refreshHome(){
 }
 
 /* ビュー切替 */
-var VIEWS = ["home","menu","quiz","result","drill","report","guide","news"];
+var VIEWS = ["home","menu","quiz","result","drill","report","guide","news","contact"];
 var currentView = "home";
-/* ホーム目次タブ: タップで該当セクションへスムーズスクロール＋現在位置ハイライト */
-(function(){
-  var toc = $("home-toc");
-  if(!toc) return;
-  var chips = Array.prototype.slice.call(toc.querySelectorAll("button[data-toc]"));
-  function setOn(id){
-    chips.forEach(function(c){
-      var on = c.getAttribute("data-toc") === id;
-      c.classList.toggle("on", on);
-      if(on){
-        var target = c.offsetLeft - (toc.clientWidth - c.offsetWidth) / 2;
-        target = Math.max(0, target);
-        if(toc.scrollTo) toc.scrollTo({left: target, behavior: "smooth"});
-        else toc.scrollLeft = target;
-      }
-    });
-  }
-  chips.forEach(function(c){
-    c.addEventListener("click", function(){
-      var el = $(c.getAttribute("data-toc"));
-      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
-      setOn(c.getAttribute("data-toc"));
-    });
-  });
-  if("IntersectionObserver" in window){
-    var seen = {};
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ seen[e.target.id] = e.isIntersecting; });
-      for(var i = 0; i < chips.length; i++){
-        if(seen[chips[i].getAttribute("data-toc")]){ setOn(chips[i].getAttribute("data-toc")); break; }
-      }
-    }, {rootMargin: "-30% 0px -60% 0px", threshold: 0});
-    chips.forEach(function(c){
-      var el = $(c.getAttribute("data-toc"));
-      if(el) io.observe(el);
-    });
-  }
-})();
 /* ===== v12: ブラウザの戻る/進む対応（History API連動） ===== */
 var kbHistView = "home", kbPopNav = false, kbHistReplace = false;
 try{ history.replaceState({kbView:"home"}, ""); }catch(e){}
@@ -3042,8 +2994,9 @@ function kbShowResumeBanner(){
   var card = $("resume-card"); if(!card) return;
   $("resume-note").textContent = "「" + (d.label || "演習") + "」が " + d.codes.length + "問中 " + d.results.length + "問まで進んでいます。";
   card.style.display = "";
+  if(window.kbApplyQuickStart) kbApplyQuickStart();
 }
-function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; }
+function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; if(window.kbApplyQuickStart) kbApplyQuickStart(); }
 function kbResumeStart(){
   var d = kbResumeLoad(); if(!d) return;
   var map = kbQmap();
@@ -4268,6 +4221,42 @@ if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み
     startY = null;
     dyNow = 0;
     if(!refreshing) hidePull();
+  });
+})();
+</script>
+
+<script>
+/* ===== v3.37: ホーム整理の配線（使い方ボタン／窓口ビュー／演習クイックボタン） ===== */
+(function(){
+  var gt = document.getElementById("btn-guide-home-top");
+  if(gt) gt.addEventListener("click", function(){ show("guide"); });
+  var gf = document.getElementById("btn-guide-footer");
+  if(gf) gf.addEventListener("click", function(){ show("guide"); });
+  var ch = document.getElementById("btn-contact-home");
+  if(ch) ch.addEventListener("click", function(){ show("contact"); });
+  var cb = document.getElementById("btn-contact-back");
+  if(cb) cb.addEventListener("click", function(){ show("home"); });
+  var pl = document.getElementById("btn-pro-link");
+  if(pl) pl.addEventListener("click", function(){ show("pro"); });
+  var il = document.getElementById("btn-install-link");
+  if(il) il.addEventListener("click", function(){
+    show("guide");
+    setTimeout(function(){ var el = document.getElementById("guide-install"); if(el) el.scrollIntoView({block:"start"}); }, 80);
+  });
+  var qs = document.getElementById("btn-quick-start");
+  if(qs) qs.addEventListener("click", function(){ show("menu"); });
+  /* 演習クイックボタン: 1問・5問が両方OFFで、前回の続きが無いときだけ出す */
+  window.kbApplyQuickStart = function(){
+    var sec = document.getElementById("home-quick-sec");
+    if(!sec) return;
+    var bothOff = !kbSettings.showOne && !kbSettings.showToday;
+    var hasResume = (typeof kbHasResume === "function") ? kbHasResume() : false;
+    sec.style.display = (bothOff && !hasResume) ? "" : "none";
+  };
+  kbApplyQuickStart();
+  ["set-show-one", "set-show-today"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener("change", function(){ setTimeout(kbApplyQuickStart, 0); });
   });
 })();
 </script>
