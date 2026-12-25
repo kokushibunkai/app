@@ -1,11 +1,13 @@
-/* 国試分解 Service Worker（ST版 stv12 / オフライン対応）
-   役割は1つだけ：この版のページ（HTML）を「ネットワーク優先・失敗したらキャッシュ」で返し、
-   一度開いた端末では、次からオフラインでも開けるようにする。
+/* 国試分解 Service Worker（ST版 stv13 / オフライン対応・読み込み高速化）
+   役割は1つだけ：この版のページ（HTML）を「キャッシュ優先＋裏で更新」で返し、
+   一度開いた端末では、次から電波が悪くても・オフラインでもすぐ開けるようにする。
+   裏で取得した新しい版はキャッシュに入れ替わり、版数チェック（version.json照合）と
+   更新バナーが従来どおり「新しいバージョン」を知らせる。
    - 扱うのは自分のフォルダ配下へのナビゲーション（画面を開く通信）だけ。それ以外はすべて素通り。
    - version.json は扱わない（版数チェックは従来どおりネットワークで判定され、更新バナーと競合しない）。
    - 受け口（script.google.com）など他ドメインの通信には一切干渉しない。
    - 他版のフォルダ（/ce/・/st/ など）には干渉しない。 */
-var CACHE_NAME = "kb-st-stv12";
+var CACHE_NAME = "kb-st-stv13";
 var CACHE_PREFIX = "kb-st-";
 var INDEX_KEY = self.registration.scope;
 var SCOPE_PATH = new URL(self.registration.scope).pathname;
@@ -49,17 +51,24 @@ self.addEventListener("fetch", function (e) {
   }
   if (req.mode !== "navigate") return;                          /* version.json 等は素通り（キャッシュしない） */
   e.respondWith(
-    fetch(req).then(function (res) {
-      if (res && res.status === 200) {
-        var copy = res.clone();
-        caches.open(CACHE_NAME).then(function (c) { c.put(INDEX_KEY, copy); });
-      }
-      return res;
-    }).catch(function () {
-      return caches.open(CACHE_NAME).then(function (c) {
-        return c.match(INDEX_KEY, { ignoreSearch: true }).then(function (hit) {
+    caches.open(CACHE_NAME).then(function (c) {
+      return c.match(INDEX_KEY, { ignoreSearch: true }).then(function (hit) {
+        /* 裏でネットワークから新しい版を取りに行き、キャッシュを入れ替える */
+        var network = fetch(req).then(function (res) {
+          if (res && res.status === 200) {
+            var copy = res.clone();
+            return c.put(INDEX_KEY, copy).then(function () { return res; });
+          }
+          return res;
+        }).catch(function () {
           return hit || Response.error();
         });
+        if (hit) {
+          /* キャッシュがあれば即それを返し、更新は裏で続ける（SWが途中で止められないようにする） */
+          e.waitUntil(network.catch(function () {}));
+          return hit;
+        }
+        return network;
       });
     })
   );

@@ -435,12 +435,12 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .sheet-card .lead .lead-note{display:block; margin-top:6px; font-size:.78rem}
 .name-limit-note{color:var(--accent); font-weight:700}
 .news-badge { background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; flex: 0 0 auto; }
-.menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
-.menu-grid .set-row{margin-top:0; flex-direction:column; align-items:flex-start; gap:8px; padding:14px; position:relative; height:100%}
+.menu-grid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px}
+.menu-grid .set-row{margin-top:0; flex-direction:row; align-items:center; gap:12px; padding:14px 16px; position:relative; height:auto}
 .menu-grid .set-row .n{width:46px; height:46px; border-radius:13px; font-size:1rem}
-.menu-grid .set-row h3{font-size:.95rem; line-height:1.35}
-.menu-grid .set-row p{font-size:.76rem; line-height:1.5}
-.menu-grid .set-row .arr{position:absolute; top:16px; right:14px; margin-left:0}
+.menu-grid .set-row h3{font-size:1rem; line-height:1.35}
+.menu-grid .set-row p{font-size:.82rem; line-height:1.5}
+.menu-grid .set-row .arr{position:static; margin-left:auto}
 .menu-grid .set-row:last-child{grid-column:1/-1}
 .ext-link.wide{grid-column:1/-1}
 .trend-note{margin:12px 0 0}
@@ -672,7 +672,7 @@ setTimeout(window.kbHideSplash, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v12 beta（ホーム整理・全300問）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v13 beta（演習メニュー横並び・初回改善・読み込み高速化・全300問）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1989,7 +1989,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv12";
+var KB_APP_VERSION = "stv13";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
@@ -2181,8 +2181,8 @@ function openProfile(firstRun){
   draftIcon = profile ? profile.icon : 0;
   $("profile-name").value = profile ? profile.name : "";
   $("profile-title").textContent = firstRun ? "プロフィール設定" : "設定";
-  $("profile-save").textContent = firstRun ? "保存して1問目へ" : "保存する";
-  $("profile-skip").textContent = firstRun ? "あとで設定する（1問目へ）" : "キャンセル";
+  $("profile-save").textContent = firstRun ? "保存して始める" : "保存する";
+  $("profile-skip").textContent = firstRun ? "あとで設定する" : "キャンセル";
   renderProfileDraft();
   kbSetIconPicker(!profile); /* プロフィール未設定（初回）は候補を最初から開き、設定済みは現在アイコンだけ表示する */
   var nameNote = $("profile-name-note"); if(nameNote) nameNote.style.display = "none";
@@ -4123,7 +4123,7 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
 refreshHome();
 kbApplyShowOne();
 if(kbHasResume()) kbShowResumeBanner();
-else if(kbSettings.showOne) startOne();
+else if(kbSettings.showOne && profile) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
 if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み中スプラッシュを消す */
