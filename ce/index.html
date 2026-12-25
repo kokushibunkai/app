@@ -427,6 +427,17 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .icon-current-btn .avatar{width:44px; height:44px; font-size:1.15rem}
 #profile-icon-toggle{min-height:44px; padding:8px 12px; font-size:.85rem}
 #profile-icons{margin-top:12px}
+
+/* 更新中オーバーレイのスピナー（3版共通） */
+.kb-updating-spinner{width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:kb-spin .8s linear infinite}
+@keyframes kb-spin{to{transform:rotate(360deg)}}
+/* 設定シート: スマホ幅ではニックネーム欄を全幅にし、アイコン行をその下に横並びで置く（3版共通） */
+@media(max-width:600px){
+  .name-icon-row{flex-direction:column;gap:10px}
+  .name-icon-row .name-field,.name-icon-row .icon-field{flex:none;width:100%}
+  .icon-current-row{flex-wrap:nowrap}
+}
+
 .sheet-card .lead .lead-note{display:block; margin-top:6px; font-size:.78rem}
 .name-limit-note{color:var(--accent); font-weight:700}
 .news-badge { background: var(--accent); color: #fff; font-size: 0.68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; flex: 0 0 auto; }
@@ -559,9 +570,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
     <nav class="home-toc" id="home-toc" aria-label="ホームの目次">
       <button type="button" data-toc="home-sec-start">とりあえず1問</button>
       <button type="button" data-toc="home-sec-today">今日の5問</button>
-      <button type="button" data-toc="home-sec-unit">項目別に解く</button>
       <button type="button" data-toc="home-sec-drill">分解ドリル</button>
-      <button type="button" data-toc="home-sec-year">年度別に解く</button>
       <button type="button" data-toc="home-sec-consult">質問・相談</button>
       <button type="button" data-toc="home-sec-feedback">要望・報告</button>
     </nav>
@@ -615,12 +624,6 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
       </div>
     </div>
 
-    <div class="sec" id="home-sec-unit">
-      <div class="sec-head unit-head"><h2>出題基準の項目別に解く</h2><span class="small">令和8年版／大分類9・中分類33</span></div>
-      <p class="small" style="margin:0 0 4px">臨床工学技士国家試験出題基準（令和8年版）の科目・節で分けています。大分類（科目）を選ぶと、中分類（節）まで絞って解けます。</p>
-      <div id="unit-grid"></div>
-    </div>
-
     <div class="sec" id="home-sec-drill">
       <button class="drill-card" type="button" id="btn-drill-home">
         <span style="flex:1; min-width:0">
@@ -631,44 +634,6 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
         </span>
         <span class="ox" aria-hidden="true">○×</span>
       </button>
-    </div>
-
-    <div class="sec" id="home-sec-year">
-      <div class="sec-head"><h2>年度別に解く</h2><span class="small">第39回〜第32回</span></div>
-      <div class="grid2">
-        <button class="year-card" type="button" data-year="39">
-          <div class="big">第39回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="38">
-          <div class="big">第38回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="37">
-          <div class="big">第37回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="36">
-          <div class="big">第36回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="35">
-          <div class="big">第35回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="34">
-          <div class="big">第34回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="33">
-          <div class="big">第33回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-        <button class="year-card" type="button" data-year="32">
-          <div class="big">第32回</div>
-          <p>午前90問＋午後90問 の全180問</p>
-        </button>
-      </div>
     </div>
 
     <div class="sec" id="install-sec">
@@ -746,7 +711,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 
     <p class="source">出典：問題・正答は、厚生労働省および公益財団法人医療機器センター（臨床工学技士国家試験の指定試験機関）が公表した公式資料に基づいています。収録問題は第39回〜第32回臨床工学技士国家試験の全1,440問です。解説（選択肢分解）は国試分解の自作です。項目分けは臨床工学技士国家試験出題基準（令和8年版）の9科目・33節に基づき、各問題を主項目1つに割り当てています。図問題には公式問題PDFから切り抜いた図を収録しています。複数正答の問題は、公式正答表で正解とされた選択肢をすべて正解として扱います。第40回試験日は2027年3月7日（日）として表示しています。</p>
     <p class="small" style="text-align:center;margin:16px 0 2px"><a href="https://kokushibunkai.com/?stay=1">PT・OT版へ戻る</a></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v11 beta（設定のアイコン並びを本体と統一・全1,440問・図190問収録）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v12 beta（更新中の表示を追加・ホームを本体の構成に統一・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -5001,8 +4966,18 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev11";
+var KB_APP_VERSION = "cev12";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
+function kbShowUpdatingOverlay(){
+  if(document.getElementById("kb-updating-overlay")) return;
+  var ov = document.createElement("div");
+  ov.id = "kb-updating-overlay";
+  ov.setAttribute("style", "position:fixed;inset:0;z-index:10000;background:rgba(20,32,48,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff");
+  ov.innerHTML = "<span class=\"kb-updating-spinner\" aria-hidden=\"true\"></span>"
+    + "<span style=\"font-weight:800;font-size:1.05rem\">更新中…</span>"
+    + "<span style=\"font-size:.82rem;opacity:.85\">新しいバージョンを読み込んでいます</span>";
+  document.body.appendChild(ov);
+}
 function kbShowUpdateBanner(){
   if(document.getElementById("kb-update-banner")) return;
   var bar = document.createElement("div");
@@ -5012,7 +4987,12 @@ function kbShowUpdateBanner(){
     + "<button type=\"button\" id=\"kb-update-btn\" style=\"background:#fff;color:#c24e22;border:0;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer\">更新する</button>"
     + "<button type=\"button\" id=\"kb-update-close\" aria-label=\"閉じる\" style=\"background:transparent;color:#fff;border:0;font-size:1.1rem;cursor:pointer;padding:4px 6px\">×</button>";
   document.body.appendChild(bar);
-  document.getElementById("kb-update-btn").addEventListener("click", function(){ location.reload(); });
+  document.getElementById("kb-update-btn").addEventListener("click", function(){
+    if(this.disabled) return;
+    this.disabled = true;
+    kbShowUpdatingOverlay();
+    setTimeout(function(){ location.reload(); }, 350);
+  });
   document.getElementById("kb-update-close").addEventListener("click", function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); });
 }
 function kbCheckVersion(){
@@ -5379,6 +5359,7 @@ document.querySelectorAll(".bottom-nav button").forEach(function(b){
 var unitGrid = $("unit-grid");
 var unitProgEls = [];
 var lastHeading = null, taxList = null;
+if(unitGrid){
 TAXONOMY.forEach(function(u){
   if(u.heading !== lastHeading){
     lastHeading = u.heading;
@@ -5417,6 +5398,7 @@ TAXONOMY.forEach(function(u){
   }
 });
 
+}
 /* 項目別: 進行度表示＋セクション内完結フロー（v11） */
 var KB_UNIT_QMAP = {};
 QUESTIONS.forEach(function(q){ KB_UNIT_QMAP[q[0]] = q; });
