@@ -194,16 +194,18 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .set-row h3{font-size:1rem; font-weight:900}
 .set-row p{margin:2px 0 0; font-size:.82rem; color:var(--sub)}
 .set-row .arr{margin-left:auto; color:var(--sub); font-weight:900}
-/* v3.45: 演習メニューのカードを整理。カード内はバッジ→タイトル→説明の縦積みにし、タイトルは
-   カード幅いっぱいで1行に収める（語の途中で折り返さない）。説明は短い1行にそろえ、
-   同じ行のカード同士で高さがそろうようにする。ドリルカードは廃止（下部タブから開く） */
+/* v3.46: 演習メニューカードを横並びに戻す（バッジ左・右にタイトル＋説明）。v3.45 の縦積みは
+   バッジ右に大きな空白ができカードが高くなったため。タイトルは語の途中で割れないよう、
+   自然な区切りにゼロ幅スペースを入れ、word-break:keep-all でその位置でのみ折り返す。
+   説明は v3.45 の短い1行の文言のまま。ドリルカードは廃止（下部タブから開く） */
 .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; align-items:stretch}
-.menu-grid .set-row{margin-top:0; display:grid; grid-template-columns:1fr; grid-template-areas:"icon" "title" "desc"; row-gap:6px; align-content:start; padding:14px; position:relative; height:100%}
-.menu-grid .set-row .n{grid-area:icon; width:44px; height:44px; border-radius:12px; font-size:.95rem}
-.menu-grid .set-row h3{grid-area:title; font-size:.9rem; line-height:1.3; letter-spacing:-.02em; white-space:nowrap}
-.menu-grid .set-row p{grid-area:desc; font-size:.76rem; line-height:1.5}
-.menu-grid .set-row .arr{position:absolute; top:14px; right:14px; margin-left:0}
+.menu-grid .set-row{margin-top:0; display:grid; grid-template-columns:38px minmax(0,1fr); grid-template-areas:"icon title" "icon desc"; column-gap:8px; row-gap:2px; align-items:center; align-content:center; padding:12px; position:relative; height:100%}
+.menu-grid .set-row .n{grid-area:icon; width:38px; height:38px; border-radius:11px; font-size:.88rem}
+.menu-grid .set-row h3{grid-area:title; font-size:.82rem; line-height:1.3; letter-spacing:-.02em; padding-right:12px; word-break:keep-all; overflow-wrap:anywhere; min-width:0}
+.menu-grid .set-row p{grid-area:desc; font-size:.76rem; line-height:1.45; min-width:0}
+.menu-grid .set-row .arr{position:absolute; top:12px; right:12px; margin-left:0}
 .menu-grid .set-row>span:not(.n):not(.arr){display:contents}
+@media(max-width:385px){ .menu-grid .set-row{grid-template-columns:36px minmax(0,1fr); column-gap:7px; padding:11px} .menu-grid .set-row .n{width:36px; height:36px} .menu-grid .set-row h3{font-size:.74rem; letter-spacing:-.03em} }
 
 /* quiz */
 .q-top{display:flex; align-items:center; gap:12px; margin-bottom:12px}
@@ -1091,7 +1093,7 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.45 beta（演習メニュー整理・ドリルカード削除）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.46 beta（演習カードを横並びに戻す）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1101,7 +1103,7 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="menu-grid">
     <button class="set-row" type="button" id="set-one">
       <span class="n" style="background:var(--teal)">1</span>
-      <span><h3>とりあえず1問</h3><p id="set-one-note">全6300問から1問だけ</p></span>
+      <span><h3>とりあえず&#8203;1問</h3><p id="set-one-note">全6300問から1問だけ</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-today">
@@ -1116,18 +1118,18 @@ setTimeout(window.kbSplashStuck, 15000);
     </button>
     <button class="set-row" type="button" id="set-timeattack">
       <span class="n" style="background:var(--accent)">⏱</span>
-      <span><h3>タイムアタック10問</h3><p id="menu-timeattack-note">自己ベストに挑戦</p></span>
+      <span><h3>タイムアタック&#8203;10問</h3><p id="menu-timeattack-note">自己ベストに挑戦</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-all">
       <span class="n" id="set-all-count" style="background:var(--navy)">6300</span>
-      <span><h3>全問チャレンジ</h3><p id="set-all-note">収録6300問を解く</p></span>
+      <span><h3>全問&#8203;チャレンジ</h3><p id="set-all-note">収録6300問を解く</p></span>
       <span class="arr">›</span>
     </button>
 
     <button class="set-row" type="button" id="set-bookmark">
       <span class="n" id="set-bookmark-count" style="background:#b03a5b">0</span>
-      <span><h3>後で見返すリスト</h3><p id="set-bookmark-note">登録した問題を解き直す</p></span>
+      <span><h3>後で見返す&#8203;リスト</h3><p id="set-bookmark-note">登録した問題を解き直す</p></span>
       <span class="arr">›</span>
     </button>
 
@@ -16706,7 +16708,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.45";
+var KB_APP_VERSION = "v3.46";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
