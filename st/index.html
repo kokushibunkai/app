@@ -564,8 +564,21 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 </div>
 <script>
 /* v3.35: スプラッシュを消す関数とフェイルセーフ（初期化が途中で止まっても15秒で通常画面を見せる） */
-window.kbHideSplash = function(){ var e = document.getElementById("kb-splash"); if(e) e.style.display = "none"; };
-setTimeout(window.kbHideSplash, 15000);
+window.kbInitDone = false;
+window.kbHideSplash = function(){ window.kbInitDone = true; var e = document.getElementById("kb-splash"); if(e) e.style.display = "none"; };
+/* v3.40: フェイルセーフの変更。初期化が終わっていないのにスプラッシュを消して
+   素のホーム（未設定表示など）を見せないよう、15秒時点で未完了なら
+   「時間がかかっています」＋再読み込みボタンをスプラッシュ上に出す。 */
+window.kbSplashStuck = function(){
+  if(window.kbInitDone) return;
+  var e = document.getElementById("kb-splash"); if(!e || e.style.display === "none") return;
+  e.innerHTML = "<div style=\"font-size:1.05rem;font-weight:900\">読み込みに時間がかかっています</div>"
+    + "<p style=\"margin:0;font-size:.88rem;color:var(--sub);line-height:1.6\">電波の状態によっては、少し時間がかかることがあります。</p>"
+    + "<button type=\"button\" id=\"kb-splash-retry\" style=\"background:#12325e;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-weight:800;font-size:.95rem;cursor:pointer\">再読み込み</button>";
+  var b = document.getElementById("kb-splash-retry");
+  if(b) b.addEventListener("click", function(){ if(window.kbPurgeCachesAndReload) kbPurgeCachesAndReload(); else location.reload(); });
+};
+setTimeout(window.kbSplashStuck, 15000);
 </script>
 <main class="wrap">
   <!-- v3.32: 見学モードの案内バー（見学中だけJSで表示する） -->
@@ -673,7 +686,7 @@ setTimeout(window.kbHideSplash, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v14 beta（演習メニューの並びを調整・アイコンを新デザインに・全300問）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 ST版データ v16 beta（図の読み込みの仕組みを本体と統一・全300問）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1990,8 +2003,21 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv14";
+var KB_APP_VERSION = "stv16";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
+/* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
+   キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
+   更新が1回で完結しないため。消去が終わらない場合でも2.5秒で必ず再読み込みする。 */
+function kbPurgeCachesAndReload(){
+  var done = false;
+  function go(){ if(done) return; done = true; location.reload(); }
+  try{
+    if(window.caches && caches.keys){
+      var guard = new Promise(function(res){ setTimeout(res, 2500); });
+      Promise.race([caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }), guard]).then(go, go);
+    }else{ go(); }
+  }catch(e){ go(); }
+}
 function kbShowUpdatingOverlay(){
   if(document.getElementById("kb-updating-overlay")) return;
   var ov = document.createElement("div");
@@ -2016,7 +2042,7 @@ function kbShowUpdateBanner(){
     if(this.disabled) return;
     this.disabled = true;
     kbShowUpdatingOverlay();
-    setTimeout(function(){ location.reload(); }, 350);
+    setTimeout(function(){ kbPurgeCachesAndReload(); }, 350);
   });
   document.getElementById("kb-update-close").addEventListener("click", function(){ if(bar.parentNode) bar.parentNode.removeChild(bar); });
 }
@@ -2034,7 +2060,7 @@ document.addEventListener("visibilitychange", function(){
   if(document.visibilityState === "visible") kbCheckVersion();
 });
 var kbReloadBtn = $("kb-reload-btn");
-if(kbReloadBtn) kbReloadBtn.addEventListener("click", function(){ location.reload(); });
+if(kbReloadBtn) kbReloadBtn.addEventListener("click", function(){ kbPurgeCachesAndReload(); });
 var kbGuideSetEl = $("btn-guide-set");
 if(kbGuideSetEl) kbGuideSetEl.addEventListener("click", function(){ closeProfile(); show("guide"); });
 var kbGuideBackEl = $("btn-guide-back");
