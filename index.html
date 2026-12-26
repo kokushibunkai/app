@@ -934,6 +934,7 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 <script>
 /* v3.35: スプラッシュを消す関数とフェイルセーフ（初期化が途中で止まっても15秒で通常画面を見せる） */
 window.kbInitDone = false;
+window.kbInitError = null; window.addEventListener("error", function(e){ if(!window.kbInitError){ try{ window.kbInitError = String((e && (e.message || e.error)) || "error"); }catch(_){ window.kbInitError = "error"; } } });
 window.kbHideSplash = function(){ window.kbInitDone = true; var e = document.getElementById("kb-splash"); if(e) e.style.display = "none"; };
 /* v3.40: フェイルセーフの変更。初期化が終わっていないのにスプラッシュを消して
    素のホーム（未設定表示など）を見せないよう、15秒時点で未完了なら
@@ -946,6 +947,13 @@ window.kbSplashStuck = function(){
     + "<button type=\"button\" id=\"kb-splash-retry\" style=\"background:#12325e;color:#fff;border:0;border-radius:999px;padding:11px 26px;font-weight:800;font-size:.95rem;cursor:pointer\">再読み込み</button>";
   var b = document.getElementById("kb-splash-retry");
   if(b) b.addEventListener("click", function(){ if(window.kbPurgeCachesAndReload) kbPurgeCachesAndReload(); else location.reload(); });
+  /* v3.42: 初期化エラーが記録されていれば、原因が分かるよう小さく表示する */
+  if(window.kbInitError){
+    var ep = document.createElement("p");
+    ep.setAttribute("style", "margin:0;font-size:.72rem;color:#999;line-height:1.5;max-width:88vw;word-break:break-all");
+    ep.textContent = window.kbInitError;
+    e.appendChild(ep);
+  }
 };
 setTimeout(window.kbSplashStuck, 15000);
 </script>
@@ -1098,7 +1106,7 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.41 beta（図データを分けて軽量化）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.42 beta（読み込みで止まる問題の緊急修正）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -16718,7 +16726,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.41";
+var KB_APP_VERSION = "v3.42";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -20071,14 +20079,21 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
   b.addEventListener("click", function(){ show("home"); });
 });
 
+/* v3.42: 初期化の末尾を try/catch で包み、途中で例外が出ても必ずスプラッシュを消す（読み込み画面で止めない） */
+try{
 refreshHome();
 kbApplyShowOne();
 if(kbHasResume()) kbShowResumeBanner();
 else if(kbSettings.showOne && profile) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
-if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み中スプラッシュを消す */
+}catch(kbInitErr){
+window.kbInitError = String((kbInitErr && kbInitErr.message) || kbInitErr);
+try{ localStorage.setItem("kb-init-error", window.kbInitError); }catch(kbLsErr){ }
+}
+if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み中スプラッシュを消す（v3.42: 例外が出た場合も必ず実行する） */
 </script>
+<script>/* v3.42: 初期化の途中で例外が出ても、読み込み画面で止めないための保険 */ if(!window.kbInitDone && window.kbHideSplash) kbHideSplash();</script>
 
 <script>
 /* ===== v3.13: 社会人向けページ（beta） ===== */
