@@ -70,14 +70,14 @@ p{line-height:1.7}
 .hero{
   position:relative; overflow:hidden; border-radius:24px; color:#fff;
   background:linear-gradient(135deg,#0d2c46 0%,#164e7a 62%,#0e7c7b 130%);
-  padding:17px 20px 15px; box-shadow:var(--shadow);
+  padding:13px 18px 12px; box-shadow:var(--shadow);
 }
 .hero::before,.hero::after{content:""; position:absolute; border:2px solid rgba(255,255,255,.16); border-radius:14px}
 .hero::before{width:150px;height:150px;right:-52px;top:-64px;transform:rotate(18deg)}
 .hero::after{width:92px;height:92px;right:44px;bottom:-58px;transform:rotate(-12deg)}
 .hero .kicker{font-size:.82rem; font-weight:700; letter-spacing:.08em; opacity:.92}
-.hero .days{display:flex; align-items:baseline; gap:8px; margin:4px 0 0}
-.hero .days b{font-size:4.4rem; line-height:1; font-weight:900; font-variant-numeric:tabular-nums}
+.hero .days{display:flex; align-items:baseline; gap:8px; margin:2px 0 0}
+.hero .days b{font-size:3.6rem; line-height:1; font-weight:900; font-variant-numeric:tabular-nums}
 .hero .days span{font-size:1.3rem; font-weight:900}
 .hero .date{opacity:.92; font-size:.92rem}
 /* v3.25: 継続日数はカウントダウン横のチップに集約（下部の2箱は廃止） */
@@ -134,21 +134,23 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .today-card .btn{margin-top:12px}
 .today-num.one{background:var(--teal)}
 .today-card + .today-card{margin-top:12px}
-/* v3.43: ホーム冒頭の「とりあえず1問」「今日の5問」は小型カードにして、スマホでも2列に並べる。
-   注記は各カードと同じセル（.start-cell）に入れ、表示ON/OFFはセルごと切り替える。
-   片方だけ表示のときは .single で残ったカードを全幅にする */
+/* v3.44: ホーム冒頭は「過去問演習をはじめる」大ボタンを主役にし、「とりあえず1問」「今日の5問」は
+   バッジ（数字）＋名前だけの小さいボタン（.start-mini）にして2列に並べる。
+   表示ON/OFFはセル（.start-cell）ごと切り替える。片方だけのときも幅は半分のままにする
+   （.single でも2列を維持し、全幅の大きいカードにはしない） */
 .start-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:stretch}
-.start-grid.single{grid-template-columns:1fr}
-.start-cell{display:flex; flex-direction:column; min-width:0}
-.start-cell .today-card{flex:1}
-.start-grid .today-card{flex-direction:column; align-items:flex-start; gap:0; padding:14px}
-.start-grid .today-num{width:44px; height:44px; border-radius:13px}
-.start-grid .today-num b{font-size:1.2rem}
-.start-grid .today-num span{font-size:.6rem}
-.start-grid .today-card h3{font-size:.98rem; margin-top:7px}
-.start-grid .today-card p{font-size:.78rem; line-height:1.55; margin-bottom:10px}
-.start-grid .today-card .btn{margin-top:auto; width:100%; min-height:44px; padding:10px 6px; font-size:.88rem}
-.start-cell .small{font-size:.72rem; line-height:1.5}
+.start-grid.single{grid-template-columns:1fr 1fr}
+.start-cell{min-width:0}
+.start-mini{display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:8px 12px;
+  border:1px solid var(--line); border-radius:16px; background:var(--surface); color:var(--ink);
+  box-shadow:var(--shadow); cursor:pointer; text-align:left; font:inherit}
+.start-badge{flex:0 0 auto; width:38px; height:38px; border-radius:11px; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; color:#fff; line-height:1}
+.start-badge b{font-size:1.05rem; font-weight:900}
+.start-badge span{font-size:.56rem; font-weight:700; margin-top:1px}
+.start-badge.one{background:var(--teal)}
+.start-badge.five{background:var(--accent)}
+.start-name{font-weight:900; font-size:.92rem}
 .q-figure{margin:0 0 14px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px}
 .q-figure img{max-width:min(100%,340px); max-height:420px; width:auto; height:auto}
 .q-note{font-size:.84rem; color:var(--sub); background:var(--surface2); border-radius:12px; padding:10px 13px; margin:0 0 14px; line-height:1.65}
@@ -444,7 +446,11 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
   border-radius:999px; cursor:pointer;
 }
 .bottom-nav button svg{width:23px;height:23px}
-.bottom-nav button.on{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+.bottom-nav button.on{background:var(--sel-bg); border-color:var(--accent); color:var(--accent); font-weight:900}
+/* v3.44: 大ボタン（過去問演習をはじめる）の中の小さい1行と、継続0日目の「今日からスタート」 */
+#btn-quick-start{flex-direction:column; gap:2px}
+.btn .quick-sub{display:block; font-size:.74rem; font-weight:700; opacity:.88}
+.hero-stat .val .streak-start{font-size:.95rem; font-weight:900}
 
 #view-home .sec[id], #view-home .card[id]{scroll-margin-top:72px}
 :focus-visible{outline:3px solid var(--accent); outline-offset:2px}
@@ -1016,34 +1022,20 @@ setTimeout(window.kbSplashStuck, 15000);
 
     <div class="hero">
       <div class="kicker">第62回 PT・OT国家試験まで</div>
-      <div class="days"><span>あと</span><b id="count-days">–</b><span>日</span><span class="streak-chip">継続<b id="streak-val">0</b>日目</span></div>
+      <div class="days"><span>あと</span><b id="count-days">–</b><span>日</span><span class="streak-chip" id="streak-chip">継続<b id="streak-val">0</b>日目</span></div>
       <div class="date">2027年2月21日（予定）</div>
     </div>
 
     <div class="sec" id="home-quick-sec" style="display:none">
-      <button class="btn accent block" type="button" id="btn-quick-start">過去問演習をはじめる</button>
+      <button class="btn accent block" type="button" id="btn-quick-start">過去問演習をはじめる<span class="quick-sub">項目別・年度別で解く</span></button>
     </div>
-        <div class="sec" id="home-sec-start">
+            <div class="sec" id="home-sec-start">
       <div class="start-grid" id="start-grid">
         <div class="start-cell" id="home-one-cell">
-          <div class="card today-card" id="home-one-card">
-            <div class="today-num one"><div><b>1</b><br><span>問</span></div></div>
-            <span class="tag">とりあえず1問</span>
-            <h3>開いたら、まず1問だけ</h3>
-            <p id="home-one-note">全6,300問から1問出題。分解解説が見られます。</p>
-            <button class="btn" id="btn-one" type="button">1問を解く</button>
-          </div>
-          <p class="small" id="home-one-setting-note" style="margin:8px 2px 0">スキップしたい場合は、設定でオフにできます。</p>
+          <button class="start-mini" id="btn-one" type="button"><span class="start-badge one"><b>1</b><span>問</span></span><span class="start-name">とりあえず1問</span></button>
         </div>
         <div class="start-cell" id="home-today-cell">
-          <div class="card today-card" id="home-sec-today">
-            <div class="today-num"><div><b>5</b><br><span>問</span></div></div>
-            <span class="tag accent">今日の5問</span>
-            <h3>分解して解く、今日の5問</h3>
-            <p>日付で決まる5問セット。なぜ違うかまで確認できます。</p>
-            <button class="btn accent" id="btn-today" type="button">5問をはじめる</button>
-          </div>
-          <p class="small" id="home-today-setting-note" style="margin:8px 2px 0">スキップしたい場合は、設定でオフにできます。</p>
+          <button class="start-mini" id="btn-today" type="button"><span class="start-badge five"><b>5</b><span>問</span></span><span class="start-name">今日の5問</span></button>
         </div>
       </div>
     </div>
@@ -1098,7 +1090,7 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.43 beta（ホーム整理・初回表示の修正・アイコン差し替え）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.44 beta（ホーム主役化・タブ調整・文言の食い違い修正）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1343,7 +1335,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <button class="btn block" type="button" id="unlock-btn-lock" style="margin-top:8px">コードで解放する</button>
           <p class="small" id="unlock-msg-lock" style="margin:8px 0 0"></p>
         </div>
-        <p>分解ドリル本編（○×クイズ全<span id="drill-total-count">1000</span>問）は準備中です。公開したらnoteとLINE公式でお知らせします。</p>
+        <p>分解ドリル本編（○×クイズ全<span id="drill-total-count">1000</span>問）は、解放コードを入力すると全問解けます。解放コードの販売は準備中です。販売を開始したら、noteとLINE公式でお知らせします。</p>
         <a class="btn accent block" href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」を開く</a>
         <a class="btn ghost block" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener" style="margin-top:10px">LINE公式でお知らせを受け取る</a>
         <p class="small" style="margin-top:16px">過去問原題と選択肢分解の解説は無料のままです。「演習」タブからいつでも解けます。</p>
@@ -1588,7 +1580,7 @@ setTimeout(window.kbSplashStuck, 15000);
             <li>介護支援専門員：受験資格・試験の仕組みは厚生労働省の案内、合格率は厚生労働省「介護支援専門員実務研修受講試験の実施状況について」（第28回・2025年度）をもとにしています。</li>
             <li>福祉用具専門相談員：介護保険法施行令第4条（国家資格保有者は講習なしで業務可能）および東京都福祉人材センター「福祉用語集」（<a href="http://www.fukushijinzai.metro.tokyo.lg.jp/keyword/syllabary06/shokushu41.html" target="_blank" rel="noopener">東京都福祉人材センターホームページ</a>）をもとにしています。</li>
             <li>BLSの手順・数値：日本蘇生協議会（JRC）「JRC蘇生ガイドライン2025」をもとにしています。実際の対応では最新のガイドラインと各施設のプロトコルを優先してください。</li>
-            <li>研修・講習と新着文献の一覧は、実在の情報ではなくサンプルデータです。</li>
+            <li>研修・講習の一覧は、主催者の公式案内をもとにした実在の情報です。新着文献の一覧は、実在の論文ではなくサンプルデータです。</li>
           </ul>
         </div>
       </footer>
@@ -2460,7 +2452,7 @@ setTimeout(window.kbSplashStuck, 15000);
       </div>
       <div class="card" style="margin-top:12px">
         <h3>プロフィール設定</h3>
-        <p>ホームの「設定」から、ニックネーム・区分・アイコンを設定できます。区分（PT学生／OT学生／その他）によって、出題される問題の範囲が変わります。CE学生・ST学生を選ぶと、それぞれの専用ページに移動します。</p>
+        <p>ホームの「設定」から、ニックネーム・区分・アイコンを設定できます。区分（PT学生／OT学生／CE学生／ST学生）によって、出題される問題の範囲が変わります。CE学生・ST学生を選ぶと、それぞれの専用ページに移動します。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>とりあえず1問</h3>
@@ -16718,7 +16710,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.43";
+var KB_APP_VERSION = "v3.44";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17113,7 +17105,12 @@ function refreshHome(){
   var days = Math.ceil((new Date(target.getFullYear(),target.getMonth(),target.getDate()) -
                         new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
   $("count-days").textContent = days > 0 ? days : 0;
-  $("streak-val").textContent = streakDays();
+  var kbStreak = streakDays();
+  var kbChip = document.getElementById("streak-chip");
+  if(kbChip){
+    if(kbStreak > 0) kbChip.innerHTML = "継続<b id=\"streak-val\">" + kbStreak + "</b>日目";
+    else kbChip.textContent = "今日からスタート";
+  }
   updateDrillBadges();
   renderProfileBars();
   syncUnitSection();
@@ -20393,13 +20390,11 @@ if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み
   });
   var qs = document.getElementById("btn-quick-start");
   if(qs) qs.addEventListener("click", function(){ show("menu"); });
-  /* 演習クイックボタン: 1問・5問が両方OFFで、前回の続きが無いときだけ出す */
+  /* 演習クイックボタン: v3.44 からは常時表示（ホームの主役）。1問・5問の小さいボタンはその下に並ぶ */
   window.kbApplyQuickStart = function(){
     var sec = document.getElementById("home-quick-sec");
     if(!sec) return;
-    var bothOff = !kbSettings.showOne && !kbSettings.showToday;
-    var hasResume = (typeof kbHasResume === "function") ? kbHasResume() : false;
-    sec.style.display = (bothOff && !hasResume) ? "" : "none";
+    sec.style.display = "";
   };
   kbApplyQuickStart();
   ["set-show-one", "set-show-today"].forEach(function(id){
