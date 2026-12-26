@@ -170,6 +170,8 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .progress{height:9px; background:var(--chip); border-radius:999px; overflow:hidden; margin-bottom:16px}
 .progress i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .35s ease}
 .q-meta{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:10px}
+.q-mystats{text-align:right; font-size:.74rem; color:var(--sub); margin:-4px 0 8px; font-variant-numeric:tabular-nums}
+.q-mystats.weak{color:var(--accent); font-weight:700}
 .q-text{font-size:1.16rem; font-weight:900; line-height:1.65; margin:0 0 6px}
 .q-hint{font-size:.84rem; color:var(--sub); margin:0 0 14px}
 .choices{display:grid; gap:10px}
@@ -792,6 +794,16 @@ setTimeout(window.kbSplashStuck, 15000);
       <span><h3>後で見返す&#8203;リスト</h3><p id="set-bookmark-note">登録分を解き直す</p></span>
       <span class="arr">›</span>
     </button>
+    <button class="set-row" type="button" id="set-weak">
+      <span class="n" id="set-weak-count" style="background:#5b3a8a">0</span>
+      <span><h3>正答率の低い&#8203;問題</h3><p id="set-weak-note">まだ記録がありません</p></span>
+      <span class="arr">›</span>
+    </button>
+    <button class="set-row" type="button" id="set-wrong">
+      <span class="n" id="set-wrong-count" style="background:#c0392b">0</span>
+      <span><h3>間違えた&#8203;問題</h3><p id="set-wrong-note">間違えた問題はありません</p></span>
+      <span class="arr">›</span>
+    </button>
 
 
     </div>
@@ -847,6 +859,7 @@ setTimeout(window.kbSplashStuck, 15000);
     <button class="btn ghost block" type="button" id="q-ta-finish" style="display:none;margin:8px 0 2px">ここで終了する（結果を見る）</button>
     <div class="card">
       <div class="q-meta" id="q-meta"></div>
+      <div class="q-mystats" id="q-mystats" style="display:none"></div>
       <p class="q-text" id="q-text"></p>
       <figure class="q-figure" id="q-figure" style="display:none"><img id="q-figure-img" alt=""></figure>
       <p class="q-note" id="q-note" style="display:none"></p>
@@ -4428,6 +4441,7 @@ var bookmarks = [];      /* 「後で見返す」に登録した問題コード�
 var memos = {};          /* 問題ごとの自分用メモ {code: メモ文字列}。通常は端末にのみ保存し、引き継ぎコードを発行したときに限って引き継ぎ用に受け口へ送る（v3.12） */
 var memoUpdated = {};    /* メモの最終更新時刻 {code: epoch ms}。引き継ぎのマージで「新しい方」を判定するために使う（v3.12） */
 var studyDates = [];     /* 学習した日付 "YYYY-MM-DD"（継続日数用） */
+var visitDates = [];     /* v3.56: アプリを開いた日付 "YYYY-MM-DD"（継続日数用。開くだけでも継続に数える） */
 var drillUnlocked = true;
 var drillTrialUsed = 0;  /* 無料お試しで解いた数（上限10） */
 var drillStats = {total:0, correct:0};
@@ -4455,6 +4469,7 @@ function loadState(){
     if(Array.isArray(d.history)) studyHistory = d.history;
     if(d.lastResult && typeof d.lastResult === "object") lastResult = d.lastResult;
     if(Array.isArray(d.studyDates)) studyDates = d.studyDates;
+    if(Array.isArray(d.visitDates)) visitDates = d.visitDates;
     if(Array.isArray(d.bookmarks)) bookmarks = d.bookmarks.filter(function(c){ return typeof c === "string"; });
     if(d.memos && typeof d.memos === "object" && !Array.isArray(d.memos)){
       memos = {};
@@ -4480,7 +4495,7 @@ function loadState(){
 function saveState(){
   try{
     localStorage.setItem(LS_KEY, JSON.stringify({
-      history:studyHistory, lastResult:lastResult, studyDates:studyDates,
+      history:studyHistory, lastResult:lastResult, studyDates:studyDates, visitDates:visitDates,
       bookmarks:bookmarks, memos:memos, memoUpdated:memoUpdated,
       drillUnlocked:drillUnlocked, drillTrialUsed:drillTrialUsed, drillStats:drillStats,
       profile:profile, profileSeen:profileSeen, profileCounted:profileCounted, timeRecords:timeRecords, timeAttackBestRec:timeAttackBestRec
@@ -5252,7 +5267,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev33";
+var KB_APP_VERSION = "cev34";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5385,10 +5400,28 @@ function markStudiedToday(){
   var k = dateKey(new Date());
   if(studyDates.indexOf(k) === -1) studyDates.push(k);
 }
+function kbMarkVisitedToday(){
+  var k = dateKey(new Date());
+  if(visitDates.indexOf(k) === -1){ visitDates.push(k); saveState(); }
+}
+function kbMyStats(code){
+  var n = 0, c = 0;
+  studyHistory.forEach(function(h){ if(h.code === code){ n++; if(h.correct) c++; } });
+  return {n:n, c:c, w:n - c};
+}
+function kbRenderMyStats(q){
+  var el = $("q-mystats"); if(!el) return;
+  var st = kbMyStats(q[0]);
+  if(!st.n){ el.style.display = "none"; el.textContent = ""; return; }
+  el.textContent = "あなたの記録： " + st.n + "回解いて 正答率" + Math.round(st.c / st.n * 100) + "%" + (st.w ? " ・ 間違い" + st.w + "回" : " ・ 間違いなし");
+  el.className = "q-mystats" + (st.w ? " weak" : "");
+  el.style.display = "";
+}
 
 function streakDays(){
   var set = {};
   studyDates.forEach(function(k){ set[k] = true; });
+  visitDates.forEach(function(k){ set[k] = true; }); /* v3.56: 開いた日も継続に数える */
   studyHistory.forEach(function(h){ if(h.date) set[h.date] = true; });
   var d = new Date();
   if(!set[dateKey(d)]) d.setDate(d.getDate()-1); /* 今日まだでも昨日までの継続は生きている */
@@ -5651,6 +5684,7 @@ $("btn-profile-home").addEventListener("click", function(){ openProfile(false); 
 $("btn-profile-report").addEventListener("click", function(){ openProfile(false); });
 
 function refreshHome(){
+  kbRefreshResumeCard(); /* v3.56: ホーム表示のたびに「前回の続き」を再判定する */
   var target = new Date(2027,2,7);
   var now = new Date();
   var days = Math.ceil((new Date(target.getFullYear(),target.getMonth(),target.getDate()) -
@@ -5711,6 +5745,7 @@ function show(view){
   if(view==="home") refreshHome();
   if(view==="menu" && typeof updateTimeAttackNote === "function") updateTimeAttackNote();
   if(view==="menu" && typeof updateBookmarkMenuRow === "function") updateBookmarkMenuRow();
+  if(view==="menu" && typeof updateReviewMenuRows === "function") updateReviewMenuRows();
   if(view==="bookmark") renderBookmarkList();
   if(view==="report"){ renderReport(); kbRankingLoad(); }
   if(view==="drill") enterDrill();
@@ -6298,6 +6333,10 @@ function kbShowResumeBanner(){
   if(window.kbApplyQuickStart) kbApplyQuickStart();
 }
 function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; if(window.kbApplyQuickStart) kbApplyQuickStart(); }
+function kbRefreshResumeCard(){
+  if(kbHasResume()) kbShowResumeBanner();
+  else kbHideResumeBanner();
+}
 function kbResumeStart(){
   var d = kbResumeLoad(); if(!d) return;
   var map = kbQmap();
@@ -6371,6 +6410,56 @@ function updateBookmarkMenuRow(){
   var note = $("set-bookmark-note");
   if(note) note.textContent = n ? (n + "問を登録中") : "登録分を解き直す";
 }
+/* ===== v3.56: 「正答率の低い問題」「間違えた問題」の入口 ===== */
+function kbWeakQuestions(){
+  var stats = {};
+  studyHistory.forEach(function(h){
+    var s = stats[h.code] || (stats[h.code] = {n:0, c:0});
+    s.n++; if(h.correct) s.c++;
+  });
+  var list = [];
+  profilePool().forEach(function(q){
+    var s = stats[q[0]];
+    if(s && s.n) list.push({q:q, n:s.n, c:s.c, w:s.n - s.c, rate:s.c / s.n});
+  });
+  list.sort(function(a, b){
+    if(a.rate !== b.rate) return a.rate - b.rate;
+    if(a.w !== b.w) return b.w - a.w;
+    return b.n - a.n;
+  });
+  return list.map(function(x){ return x.q; });
+}
+function kbWrongQuestions(){
+  return profilePool().filter(function(q){ return lastResult[q[0]] === false; });
+}
+function updateReviewMenuRows(){
+  var weakAll = kbWeakQuestions();
+  var wBtn = $("set-weak"), wCnt = $("set-weak-count"), wNote = $("set-weak-note");
+  if(wBtn){
+    if(wCnt) wCnt.textContent = weakAll.length;
+    if(wNote) wNote.textContent = weakAll.length ? "正答率の低い順に5問" : "まだ記録がありません";
+    wBtn.disabled = !weakAll.length;
+    wBtn.style.opacity = weakAll.length ? "" : ".55";
+  }
+  var wrongAll = kbWrongQuestions();
+  var rBtn = $("set-wrong"), rCnt = $("set-wrong-count"), rNote = $("set-wrong-note");
+  if(rBtn){
+    if(rCnt) rCnt.textContent = wrongAll.length;
+    if(rNote) rNote.textContent = wrongAll.length ? (wrongAll.length + "問から5問出題") : "間違えた問題はありません";
+    rBtn.disabled = !wrongAll.length;
+    rBtn.style.opacity = wrongAll.length ? "" : ".55";
+  }
+}
+var kbSetWeakBtn = $("set-weak");
+if(kbSetWeakBtn) kbSetWeakBtn.addEventListener("click", function(){
+  var list = kbWeakQuestions().slice(0, 5);
+  if(list.length) startQuiz(list, "正答率の低い問題");
+});
+var kbSetWrongBtn = $("set-wrong");
+if(kbSetWrongBtn) kbSetWrongBtn.addEventListener("click", function(){
+  var list = shuffle(kbWrongQuestions()).slice(0, 5);
+  if(list.length) startQuiz(list, "間違えた問題");
+});
 function renderBookmarkList(){
   renderMemoList();
   var box = $("bm-list");
@@ -6482,6 +6571,7 @@ function renderQuestion(){
   var kbTaFin = $("q-ta-finish"); if(kbTaFin) kbTaFin.style.display = quizMode === "timeattack" ? "" : "none";
   $("q-count").textContent = (qIndex+1) + " / " + queue.length;
   $("q-progress").style.width = (qIndex/queue.length*100) + "%";
+  kbRenderMyStats(q);
   $("q-meta").innerHTML =
     '<span class="tag">第'+q[1]+'回 '+esc(q[0].replace(/^ce-/,""))+'</span>' +
     '<span class="tag">'+esc(qMajor(q))+'</span>' +
@@ -7035,12 +7125,92 @@ $("rep-today-action").addEventListener("click", function(){
   if(wrong.length) startQuiz(shuffle(wrong), "間違えた問題の解き直し");
   else startQuiz(todaySet(), "今日の5問");
 });
-$("rep-reset").addEventListener("click", function(){
-  studyHistory = []; lastResult = {}; studyDates = []; timeRecords = []; timeAttackBestRec = null; updateTimeAttackNote();
-  drillStats = {total:0, correct:0};
+/* ===== v3.56: 記録リセットの安全化（対象を選んでから最終確認） =====
+   対象は (a)学習記録 (b)間違えた問題のリスト (c)プロフィール (d)すべて。
+   (a)は従来のリセット範囲（回答履歴・最新結果・学習日・開いた日・時間記録・
+   タイムアタックベスト・ドリル記録）。(b)は lastResult の誤答分だけを消し、
+   履歴ベースの正答率は保持する。(c)は共通プロフィールキーと他版 state の
+   profile も消し、旧プロフィール移行で復活しないようにする。
+   ブックマーク・メモ・ドリル解放状態・お試し消費数は従来どおり保持する。 */
+var kbResetTarget = null;
+function kbResetExec(kind){
+  if(kind === "study" || kind === "all"){
+    studyHistory = []; lastResult = {}; studyDates = []; visitDates = []; timeRecords = []; timeAttackBestRec = null; updateTimeAttackNote();
+    drillStats = {total:0, correct:0};
+  }
+  if(kind === "wrong"){
+    Object.keys(lastResult).forEach(function(code){ if(lastResult[code] === false) delete lastResult[code]; });
+  }
+  if(kind === "profile" || kind === "all"){
+    profile = null; profileSeen = false; profileCounted = false;
+    try{ localStorage.removeItem(KB_PROFILE_KEY); }catch(e){}
+    ["kokushi-bunkai-v1", "kokushi-bunkai-ce-v1", "kokushi-bunkai-st-v1"].forEach(function(key){
+      try{
+        var d = JSON.parse(localStorage.getItem(key));
+        if(d && typeof d === "object"){ d.profile = null; d.profileSeen = false; d.profileCounted = false; localStorage.setItem(key, JSON.stringify(d)); }
+      }catch(e){}
+    });
+  }
   saveState();
   renderReport(); refreshHome();
-});
+  if(typeof updateReviewMenuRows === "function") updateReviewMenuRows();
+}
+function kbResetConfirm(kind){
+  kbResetTarget = kind;
+  var labels = {
+    study: "学習記録（正答率・回答履歴・継続日数・時間の記録・ドリルの記録）",
+    wrong: "間違えた問題のリスト（正答率などの記録は残ります）",
+    profile: "プロフィール（ニックネーム・区分・アイコン）",
+    all: "すべての記録（学習記録・間違えた問題のリスト・プロフィール）"
+  };
+  var t = document.getElementById("kb-reset-confirm-text");
+  if(t) t.textContent = labels[kind] + "をリセットします。本当にリセットしますか？元に戻せません。";
+  document.getElementById("kb-reset-step1").style.display = "none";
+  document.getElementById("kb-reset-step2").style.display = "";
+}
+function kbShowResetDialog(){
+  var ov = document.getElementById("kb-reset-dialog");
+  if(!ov){
+    ov = document.createElement("div");
+    ov.id = "kb-reset-dialog";
+    ov.setAttribute("style", "position:fixed;inset:0;z-index:10001;background:rgba(20,32,48,.55);display:none;align-items:center;justify-content:center;padding:18px");
+    ov.innerHTML = "<div style=\"background:var(--surface);color:var(--ink);border-radius:16px;max-width:420px;width:100%;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.3)\">"
+      + "<h3 style=\"margin:0 0 10px;font-size:1.05rem\">記録をリセット</h3>"
+      + "<div id=\"kb-reset-step1\">"
+      + "<p style=\"margin:0 0 14px;font-size:.9rem;line-height:1.6\">リセットする対象を選んでください。選んだあと、もう一度確認します。</p>"
+      + "<button type=\"button\" class=\"btn ghost block\" data-kb-reset=\"study\" style=\"margin-bottom:8px\">学習記録（正答率・履歴・継続日数）</button>"
+      + "<button type=\"button\" class=\"btn ghost block\" data-kb-reset=\"wrong\" style=\"margin-bottom:8px\">間違えた問題のリスト</button>"
+      + "<button type=\"button\" class=\"btn ghost block\" data-kb-reset=\"profile\" style=\"margin-bottom:8px\">プロフィール（名前・区分・アイコン）</button>"
+      + "<button type=\"button\" class=\"btn ghost block\" data-kb-reset=\"all\" style=\"margin-bottom:14px\">すべてリセット</button>"
+      + "<button type=\"button\" class=\"btn accent block\" id=\"kb-reset-cancel\">やめる</button>"
+      + "</div>"
+      + "<div id=\"kb-reset-step2\" style=\"display:none\">"
+      + "<p id=\"kb-reset-confirm-text\" style=\"margin:0 0 16px;font-size:.9rem;line-height:1.6\"></p>"
+      + "<button type=\"button\" class=\"btn block\" id=\"kb-reset-do\" style=\"margin-bottom:10px;background:#c0392b;color:#fff\">リセットする</button>"
+      + "<button type=\"button\" class=\"btn ghost block\" id=\"kb-reset-back\">もどる</button>"
+      + "</div>"
+      + "</div>";
+    document.body.appendChild(ov);
+    ov.querySelectorAll("[data-kb-reset]").forEach(function(b){
+      b.addEventListener("click", function(){ kbResetConfirm(b.getAttribute("data-kb-reset")); });
+    });
+    document.getElementById("kb-reset-cancel").addEventListener("click", function(){ ov.style.display = "none"; });
+    document.getElementById("kb-reset-back").addEventListener("click", function(){
+      document.getElementById("kb-reset-step2").style.display = "none";
+      document.getElementById("kb-reset-step1").style.display = "";
+    });
+    document.getElementById("kb-reset-do").addEventListener("click", function(){
+      var kind = kbResetTarget;
+      ov.style.display = "none";
+      kbResetTarget = null;
+      if(kind) kbResetExec(kind);
+    });
+  }
+  document.getElementById("kb-reset-step1").style.display = "";
+  document.getElementById("kb-reset-step2").style.display = "none";
+  ov.style.display = "flex";
+}
+$("rep-reset").addEventListener("click", function(){ kbShowResetDialog(); });
 
 
 /* ===== 分解ドリル: ○×クイズ（高速二択） =====
@@ -7579,6 +7749,7 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
 
 /* v3.42: 初期化の末尾を try/catch で包み、途中で例外が出ても必ずスプラッシュを消す（読み込み画面で止めない） */
 try{
+kbMarkVisitedToday(); /* v3.56: 開いた日も継続に数える */
 refreshHome();
 kbApplyShowOne();
 if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
