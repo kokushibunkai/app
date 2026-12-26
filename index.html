@@ -194,15 +194,16 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .set-row h3{font-size:1rem; font-weight:900}
 .set-row p{margin:2px 0 0; font-size:.82rem; color:var(--sub)}
 .set-row .arr{margin-left:auto; color:var(--sub); font-weight:900}
-/* v3.19: 演習メニューを設定シートの区分ボタンのような2列グリッドにする。カード内はバッジ→タイトル→説明の縦積みにし、矢印は右上へ。7件目（最後）は1列幅いっぱいに広げる */
-.menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px}
-.menu-grid .set-row{margin-top:0; display:grid; grid-template-columns:44px 1fr; grid-template-areas:"icon title" "desc desc"; column-gap:10px; row-gap:8px; align-items:center; align-content:start; padding:14px; position:relative; height:100%}
+/* v3.45: 演習メニューのカードを整理。カード内はバッジ→タイトル→説明の縦積みにし、タイトルは
+   カード幅いっぱいで1行に収める（語の途中で折り返さない）。説明は短い1行にそろえ、
+   同じ行のカード同士で高さがそろうようにする。ドリルカードは廃止（下部タブから開く） */
+.menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; align-items:stretch}
+.menu-grid .set-row{margin-top:0; display:grid; grid-template-columns:1fr; grid-template-areas:"icon" "title" "desc"; row-gap:6px; align-content:start; padding:14px; position:relative; height:100%}
 .menu-grid .set-row .n{grid-area:icon; width:44px; height:44px; border-radius:12px; font-size:.95rem}
-.menu-grid .set-row h3{grid-area:title; font-size:.95rem; line-height:1.3; padding-right:12px}
+.menu-grid .set-row h3{grid-area:title; font-size:.9rem; line-height:1.3; letter-spacing:-.02em; white-space:nowrap}
 .menu-grid .set-row p{grid-area:desc; font-size:.76rem; line-height:1.5}
 .menu-grid .set-row .arr{position:absolute; top:14px; right:14px; margin-left:0}
 .menu-grid .set-row>span:not(.n):not(.arr){display:contents}
-.menu-grid .set-row:last-child{grid-column:1/-1}
 
 /* quiz */
 .q-top{display:flex; align-items:center; gap:12px; margin-bottom:12px}
@@ -1090,7 +1091,7 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.44 beta（ホーム主役化・タブ調整・文言の食い違い修正）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.45 beta（演習メニュー整理・ドリルカード削除）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1100,41 +1101,36 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="menu-grid">
     <button class="set-row" type="button" id="set-one">
       <span class="n" style="background:var(--teal)">1</span>
-      <span><h3>とりあえず1問</h3><p id="set-one-note">全6,300問から1問だけ。スキップもできます</p></span>
+      <span><h3>とりあえず1問</h3><p id="set-one-note">全6300問から1問だけ</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-today">
       <span class="n" style="background:var(--accent)">5</span>
-      <span><h3>今日の5問</h3><p id="set-today-note">日付で決まる今日のセット（全6,300問から日替わり）</p></span>
+      <span><h3>今日の5問</h3><p id="set-today-note">日替わりの5問セット</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-random">
       <span class="n" id="set-random-count" style="background:var(--teal)">10</span>
-      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">全6,300問からランダムに出題・時間配分チェック付き</p></span>
+      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">時間配分チェックつき</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-timeattack">
       <span class="n" style="background:var(--accent)">⏱</span>
-      <span><h3>タイムアタック10問</h3><p id="menu-timeattack-note">全6,300問からランダム10問・自己ベストに挑戦（解説を読む時間は除く）</p></span>
+      <span><h3>タイムアタック10問</h3><p id="menu-timeattack-note">自己ベストに挑戦</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-all">
       <span class="n" id="set-all-count" style="background:var(--navy)">6300</span>
-      <span><h3>全問チャレンジ</h3><p id="set-all-note">収録6,300問をすべて解く</p></span>
+      <span><h3>全問チャレンジ</h3><p id="set-all-note">収録6300問を解く</p></span>
       <span class="arr">›</span>
     </button>
 
     <button class="set-row" type="button" id="set-bookmark">
       <span class="n" id="set-bookmark-count" style="background:#b03a5b">0</span>
-      <span><h3>後で見返すリスト</h3><p id="set-bookmark-note">問題画面の「後で見返す」で登録した問題を解き直せます</p></span>
+      <span><h3>後で見返すリスト</h3><p id="set-bookmark-note">登録した問題を解き直す</p></span>
       <span class="arr">›</span>
     </button>
 
-    <button class="set-row" type="button" id="set-drill">
-      <span class="n" style="background:#5b3a8a">○×</span>
-      <span><h3>分解ドリル（○×クイズ）</h3><p id="menu-drill-note">○×クイズ・高速二択の一問一答</p></span>
-      <span class="arr">›</span>
-    </button>
     </div>
 
     <div class="sec">
@@ -16710,7 +16706,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.44";
+var KB_APP_VERSION = "v3.45";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17530,7 +17526,7 @@ function setRandomCount(n, skipSave){
   var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = "ランダム" + n + "問";
   var countEl = $("set-random-count"); if(countEl) countEl.textContent = n;
   var noteEl = $("set-random-note");
-  if(noteEl) noteEl.textContent = "全" + profilePool().length + "問からランダムに" + n + "問出題・時間配分チェック付き";
+  if(noteEl) noteEl.textContent = "時間配分チェックつき";
   refreshFilterCount();
 }
 document.querySelectorAll("#count-seg button").forEach(function(b){
@@ -17583,10 +17579,10 @@ function updateProfileScopeUI(){
   var pool = profilePool();
   var one = $("home-one-note");
   if(one) one.textContent = "全" + pool.length + "問から1問出題。分解解説が見られます。";
-  var setOne = $("set-one-note"); if(setOne) setOne.textContent = "全" + pool.length + "問から1問だけ。スキップもできます";
-  var setToday = $("set-today-note"); if(setToday) setToday.textContent = "日付で決まる今日のセット（全" + pool.length + "問から日替わり）";
-  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "全" + pool.length + "問からランダムに" + randomCount + "問出題・時間配分チェック付き";
-  var setAll = $("set-all-note"); if(setAll) setAll.textContent = "収録" + pool.length + "問をすべて解く";
+  var setOne = $("set-one-note"); if(setOne) setOne.textContent = "全" + pool.length + "問から1問だけ";
+  var setToday = $("set-today-note"); if(setToday) setToday.textContent = "日替わりの5問セット";
+  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "時間配分チェックつき";
+  var setAll = $("set-all-note"); if(setAll) setAll.textContent = "収録" + pool.length + "問を解く";
   var setAllCount = $("set-all-count"); if(setAllCount) setAllCount.textContent = pool.length;
   document.querySelectorAll(".year-card").forEach(function(card){
     var y = card.getAttribute("data-year");
@@ -17979,8 +17975,8 @@ function updateTimeAttackNote(){
   var el = $("menu-timeattack-note"); if(!el) return;
   var best = timeAttackBest();
   el.textContent = best
-    ? ("全" + profilePool().length + "問からランダム10問・自己ベスト ") + fmtSec(best.totalSec) + (isFinite(best.correct) ? "（" + best.correct + "/10問正解）" : "") + " に挑戦"
-    : "全" + profilePool().length + "問からランダム10問・自己ベストに挑戦（解説を読む時間は除く）";
+    ? "自己ベスト" + fmtSec(best.totalSec) + "に挑戦"
+    : "自己ベストに挑戦";
 }
 function updateTimerLabel(){
   var el = $("q-timer");
@@ -18130,7 +18126,7 @@ function updateBookmarkMenuRow(){
   var n = bookmarkQuestions().length;
   var cnt = $("set-bookmark-count"); if(cnt) cnt.textContent = n;
   var note = $("set-bookmark-note");
-  if(note) note.textContent = n ? (n + "問を登録中。リストから選んで解き直せます") : "問題画面の「後で見返す」で登録した問題を解き直せます";
+  if(note) note.textContent = n ? (n + "問を登録中") : "登録した問題を解き直す";
 }
 function renderBookmarkList(){
   var box = $("bm-list");
@@ -18792,14 +18788,14 @@ function updateDrillBadges(){
   if(drillUnlocked){
     if(badge) badge.textContent = "解放済み";
     if(note) note.textContent = "○×クイズ全"+drillItems().length+"問を何度でも回せます。";
-    menu.textContent = "解放済み ・ ○×クイズの高速二択";
+    if(menu) menu.textContent = "解放済み ・ ○×クイズの高速二択";
   } else {
     var left = Math.max(0, DRILL_FREE - drillTrialUsed);
     if(badge) badge.textContent = left > 0 ? "無料お試し 残り"+left+"問" : "本編は準備中";
     if(note) note.textContent = left > 0
       ? "過去問原題と分解解説は無料のまま。ドリルは最初の100問が無料お試しです。"
       : "無料お試しは終了しました。本編は準備中です。";
-    menu.textContent = left > 0
+    if(menu) menu.textContent = left > 0
       ? "○×クイズの高速二択 ・ 無料お試し残り"+left+"問"
       : "○×クイズの高速二択 ・ 本編は準備中";
   }
@@ -18943,7 +18939,7 @@ var kbNewsSetEl = $("btn-news-set");
 if(kbNewsSetEl) kbNewsSetEl.addEventListener("click", function(){ closeProfile(); show("news"); });
 var kbNewsBackEl = $("btn-news-back");
 if(kbNewsBackEl) kbNewsBackEl.addEventListener("click", function(){ show("home"); });
-$("set-drill").addEventListener("click", function(){ show("drill"); });
+var kbSetDrillEl = $("set-drill"); if(kbSetDrillEl) kbSetDrillEl.addEventListener("click", function(){ show("drill"); }); /* v3.45: 演習内のドリルカードは廃止したため存在チェック付き */
 
 /* ===== v3.11: 分解ドリルの解放コード =====
    照合は受け口（登録・ランキングと同じ Apps Script）へ POST {type:'unlock', code} で送り、
