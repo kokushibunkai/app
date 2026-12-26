@@ -84,7 +84,7 @@ p{line-height:1.7}
 .hero .days .streak-chip{align-self:center; margin-left:auto; display:inline-flex; align-items:baseline; gap:4px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:6px 13px; font-size:.8rem; font-weight:700; white-space:nowrap}
 .hero .days .streak-chip b{font-size:1.05rem; font-weight:900; font-variant-numeric:tabular-nums}
 
-.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
 /* v3.10: がんばったランキングの順位リストだけを枠内スクロールにする（1行=アバター38px+上下padding7px=約52px。5行=260pxに6行目の頭約18pxを足して max-height:278px） */
 .rank-frame{position:relative}
 .rank-scroll{max-height:278px; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:var(--line) transparent}
@@ -110,7 +110,7 @@ a.split-half p.split-days{font-weight:700; color:var(--ink)}
 a.split-half p.split-days b{font-variant-numeric:tabular-nums}
 a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; margin-top:8px}
 .sec{margin-top:26px}
-.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px}
 .sec-head h2{font-size:1.12rem; font-weight:900}
 .sec-head button{white-space:nowrap; flex:0 0 auto}
 .sec-head.unit-head{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px}
@@ -594,6 +594,12 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .kb-illust-hint{font-size:.72rem;color:var(--sub);text-align:center;margin-top:2px}
 .kb-illust-note{font-size:.6rem;color:var(--sub);text-align:center;margin-top:6px;line-height:1.6;text-wrap:balance}
 @media(max-width:640px){.kb-muscle-flex{grid-template-columns:1fr;grid-template-areas:"head" "illust" "main"}.kb-illust{max-width:340px;width:100%;margin:2px auto 8px}}
+/* v3.48: アプリ内ブラウザで開かれたときの案内バー */
+#kb-iab-bar{position:sticky; top:0; z-index:3000; background:var(--mine-bg); color:var(--ink); border-bottom:1px solid var(--line); padding:10px 44px 10px 14px}
+#kb-iab-bar p{margin:0}
+#kb-iab-main{font-size:14px; font-weight:700; line-height:1.5}
+#kb-iab-hint{font-size:12px; color:var(--sub); line-height:1.5; margin-top:2px}
+#kb-iab-close{position:absolute; top:4px; right:6px; width:34px; height:34px; border:none; background:transparent; color:var(--ink); font-size:16px; cursor:pointer}
 </style>
 
 <style>
@@ -722,17 +728,17 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
         background: var(--bg);
         color: var(--ink);
         font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
-        line-height: 1.65;
+        line-height: 1.6;
         -webkit-text-size-adjust: 100%; }
 .proscope button, .proscope select, .proscope input { font: inherit; color: inherit; }
 .proscope button, .proscope [role="button"], .proscope select, .proscope summary, .proscope input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
 .proscope a { color: var(--teal-dark); }
-.proscope .page-head { padding: 8px 2px 4px; }
+.proscope .page-head { padding: 4px 2px 2px; }
 .proscope .page-head h1 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: 0.01em; }
 .proscope .trial-note { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--orange);
         background: var(--orange-soft); border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
 .proscope .page-head p.lead { margin: 0; color: var(--muted); font-size: 0.92rem; }
-.proscope nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.proscope nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
 .proscope nav.toc a { display: inline-flex; align-items: center; min-height: 2.25rem;
         background: var(--card); border: 1px solid var(--line); border-radius: 999px;
         padding: 4px 14px; font-size: 0.85rem; font-weight: 700; color: var(--ink);
@@ -742,20 +748,20 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .proscope .sec-head { display: flex; align-items: baseline; gap: 10px; margin: 0 2px 6px; flex-wrap: wrap; }
 .proscope .sec-head h2 { font-size: 1.28rem; margin: 0; }
 .proscope .sec-head .sec-sub { color: var(--muted); font-size: 0.85rem; }
-.proscope .sec-desc { color: var(--muted); font-size: 0.9rem; margin: 0 2px 14px; }
-.proscope .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; }
+.proscope .sec-desc { color: var(--muted); font-size: 0.9rem; margin: 0 2px 10px; }
+.proscope .card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; }
 .proscope .note { font-size: 0.78rem; color: var(--faint); margin: 10px 2px 0; }
 .proscope .note a { color: var(--faint); text-decoration: underline; }
 .proscope .sample-banner { display: flex; gap: 8px; align-items: flex-start;
         background: var(--orange-soft); color: var(--ink);
-        border-radius: 14px; padding: 10px 14px; font-size: 0.83rem; margin-bottom: 14px; }
+        border-radius: 14px; padding: 8px 12px; font-size: 0.83rem; margin-bottom: 10px; }
 .proscope .sample-banner strong { color: var(--orange); white-space: nowrap; }
-.proscope .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+.proscope .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
 .proscope .tabs button { flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 999px;
         padding: 8px 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; box-shadow: var(--shadow); }
 .proscope .tabs button[aria-selected="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
 .proscope .stairs { display: flex; flex-direction: column; }
-.proscope .step { position: relative; padding-left: 46px; padding-bottom: 18px; }
+.proscope .step { position: relative; padding-left: 46px; padding-bottom: 12px; }
 .proscope .step:last-child { padding-bottom: 2px; }
 .proscope .step::before { content: ""; position: absolute; left: 17px; top: 40px; bottom: -2px;
         width: 3px; border-radius: 2px; background: var(--line); }
@@ -773,9 +779,9 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .proscope .step-card ul { margin: 2px 0 0; padding-left: 1.15em; }
 .proscope .step-card li { margin: 1px 0; }
 .proscope .verify { color: var(--orange); font-weight: 700; font-size: 0.8rem; }
-.proscope .filter-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; margin-bottom: 16px; }
+.proscope .filter-card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 14px; margin-bottom: 12px; }
 .proscope .filter-card h3 { margin: 0 0 4px; font-size: 1rem; }
-.proscope .filter-card p.hint { margin: 0 0 12px; color: var(--muted); font-size: 0.83rem; }
+.proscope .filter-card p.hint { margin: 0 0 8px; color: var(--muted); font-size: 0.83rem; }
 .proscope .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 @media (max-width: 560px) {
 .proscope .filter-grid { grid-template-columns: 1fr; }
@@ -924,7 +930,7 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .proscope .back-btn:active { background: var(--teal-soft); }
 .proscope .page-bar .page-cat { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
 .proscope section { margin-top: 10px; }
-.proscope footer { margin-top: 32px; }
+.proscope footer { margin-top: 24px; }
 .news-bar { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; box-shadow: var(--shadow); }
 .news-bar-lab { font-weight: 800; flex: 0 0 auto; }
 .news-bar-title { color: var(--sub); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -933,6 +939,40 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 </style>
 </head>
 <body>
+<!-- v3.48: アプリ内ブラウザ（Instagram等）で開かれた場合だけ、通常ブラウザで開き直す案内を出す -->
+<div id="kb-iab-bar" style="display:none" role="note">
+  <p id="kb-iab-main"></p>
+  <p id="kb-iab-hint"></p>
+  <button type="button" id="kb-iab-close" aria-label="閉じる">✕</button>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|musical_ly|TikTok/i.test(ua)) return;
+  try{ if(sessionStorage.getItem("kb-iab-closed") === "1") return; }catch(e){}
+  var main, hint;
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    main = "このままではホーム画面に追加できません。Safariで開き直してください。";
+    hint = "右下の「…」や共有メニューから「Safariで開く」を選んでください。";
+  } else if(/Android/i.test(ua)){
+    main = "このままではホーム画面に追加できません。Chromeで開き直してください。";
+    hint = "右上の「︙」から「Chromeで開く」を選んでください。";
+  } else {
+    main = "このままではホーム画面に追加できません。Safari（Chrome）で開き直してください。";
+    hint = "メニューから「Safariで開く」または「Chromeで開く」を選んでください。";
+  }
+  var bar = document.getElementById("kb-iab-bar");
+  if(!bar) return;
+  document.getElementById("kb-iab-main").textContent = main;
+  document.getElementById("kb-iab-hint").textContent = hint;
+  bar.style.display = "";
+  var btn = document.getElementById("kb-iab-close");
+  if(btn) btn.addEventListener("click", function(){
+    bar.style.display = "none";
+    try{ sessionStorage.setItem("kb-iab-closed", "1"); }catch(e){}
+  });
+})();
+</script>
 <!-- v3.35: 読み込み中スプラッシュ（body直後。初期化完了で消え、15秒のフェイルセーフつき） -->
 <div id="kb-splash" role="status" aria-label="読み込み中" style="position:fixed;inset:0;z-index:10005;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
   <div style="width:88px;height:88px;border-radius:22px;background:#12325e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(18,44,70,.25)">
@@ -1093,7 +1133,6 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.47 beta（作り込み：文言・表示の総点検）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1180,9 +1219,10 @@ setTimeout(window.kbSplashStuck, 15000);
         <div class="seg" id="count-seg" role="group" aria-label="出題数">
           <button type="button" data-n="5">5問</button>
           <button type="button" data-n="10" class="on">10問</button>
-          <button type="button" data-n="20">20問</button>
-          <button type="button" data-n="30">30問</button>
           <button type="button" data-n="50">50問</button>
+          <button type="button" data-n="100">100問</button>
+          <button type="button" data-n="200">200問</button>
+          <button type="button" data-n="all">全問</button>
         </div>
         <p class="chip-label">出題方式</p>
         <div class="seg" id="order-seg" role="group" aria-label="出題方式">
@@ -1448,7 +1488,7 @@ setTimeout(window.kbSplashStuck, 15000);
         </a>
       </div>
       <p class="small" style="margin:10px 2px 0">※臨床工学技士（CE）・言語聴覚士（ST）の個別相談・ミーティングは現在対応していません。</p>
-      <p class="source">特集記事や最新情報は <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
+      <p class="source">特集記事や最新情報は <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末に保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」からコードを発行してください。</p>
     </div>
   </section>
   <!-- ===== 国試分解単語帳 ===== -->
@@ -1539,7 +1579,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <header class="page-head">
         <span class="trial-note">beta</span>
         <h1>現役PT・OT向け</h1>
-        <p class="lead">就職したあとも開いてもらうための、現役PT・OT向けのコンテンツです。気になる項目をタップすると、そのページに移動します。</p>
+        <p class="lead">現役PT・OT向けのコンテンツです。気になる項目をタップで開けます。</p>
       </header>
       <div class="cat">
         <h2 class="cat-head">キャリアと資格</h2>
@@ -1584,7 +1624,7 @@ setTimeout(window.kbSplashStuck, 15000);
       </footer>
       <div class="card" style="margin-top:14px;">
         <h3 style="margin:0 0 6px; font-size:0.95rem;">感想・要望はこちら</h3>
-        <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">現役PT・OT向けページを使ってみた感想や、「こんな情報がほしい」という要望は、報告フォームから送れます。</p>
+        <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">感想や「こんな情報がほしい」という要望は、報告フォームから送れます。</p>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener" style="font-weight:700;">報告フォームを開く →</a>
       </div>
     </div>
@@ -1598,7 +1638,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>資格の階段</h2>
           <span class="sec-sub">登録 → 認定 → 専門の順序を、次にやることが分かる形で</span>
         </div>
-        <p class="sec-desc">協会の認定資格は「いきなり上は取れない」階段式です。下の段を取ってから、上の段に進みます。条件は要約です。正確な要件は各協会の公式ページで確認してください。</p>
+        <p class="sec-desc">協会の認定資格は階段式で、下の段から順に進みます。条件は要約です。正確な要件は各協会の公式ページで確認してください。</p>
 
         <div class="tabs" role="tablist" aria-label="職種の切り替え">
           <button type="button" role="tab" id="tab-pt" aria-selected="false" data-tab="pt">理学療法士（PT）</button>
@@ -1749,7 +1789,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>関連資格を知る</h2>
           <span class="sec-sub">OT・PTが取りにいくことのある、周辺の資格</span>
         </div>
-        <p class="sec-desc">協会の認定資格（上の「資格の階段」）とは別に、臨床の幅を広げるために取られることの多い資格です。難易度や合格率は目安で、年度によって変わります。</p>
+        <p class="sec-desc">「資格の階段」とは別に、臨床の幅を広げるためによく取られる資格です。難易度・合格率は目安で、年度によって変わります。</p>
 
         <div class="card">
           <h3 style="margin:0 0 2px; font-size:1.08rem;">福祉住環境コーディネーター</h3>
@@ -1817,7 +1857,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>協会・士会リンク</h2>
           <span class="sec-sub">全国団体と、都道府県士会の入口</span>
         </div>
-        <p class="sec-desc">リンクは公式サイト・公式一覧で実在を確認できたものだけを入れています。個別リンクが未確認の都道府県は、各協会の公式一覧ページからたどれます。</p>
+        <p class="sec-desc">リンクは、実在を確認できた公式サイトだけを入れています。未確認の都道府県は、各協会の公式一覧からたどれます。</p>
 
         <div class="org-grid">
           <div class="org">
@@ -1851,7 +1891,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <div class="pref-row"><span class="pref-name">和歌山県</span><a href="https://pt-wakayama.or.jp/" target="_blank" rel="noopener">和歌山県理学療法士会</a><a href="http://wakayama-ot.jp/" target="_blank" rel="noopener">和歌山県作業療法士会</a></div>
           <div class="pref-row"><span class="pref-name">三重県</span><a href="https://mie-pt.jp/" target="_blank" rel="noopener">三重県理学療法士会</a><span class="unset">三重県作業療法士会（リンク未設定）</span></div>
         </div>
-        <p class="note">近畿以外の都道府県士会は、上の公式一覧ページから確認できます。全都道府県ぶんの個別リンクは、順次確認して追加していく予定です。</p>
+        <p class="note">近畿以外の都道府県士会は、上の公式一覧ページから確認できます。</p>
       </section>
     </div>
   </section>
@@ -1864,11 +1904,11 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>研修・講習を探す</h2>
           <span class="sec-sub">協会・士会だけでなく、病院や個人が開く講習も</span>
         </div>
-        <div class="sample-banner"><strong>お知らせ</strong><span>掲載している講習は、各主催者の公式案内をもとにした実在の情報です。日時・料金・申込方法は変わることがあるため、必ず主催者の案内でご確認ください。</span></div>
+        <div class="sample-banner"><strong>お知らせ</strong><span>掲載中の講習は、主催者の公式案内をもとにした実在の情報です。日時・料金・申込方法は変わることがあるので、申込前に主催者の案内で確認してください。</span></div>
 
         <div class="filter-card">
           <h3>あなたの地域</h3>
-          <p class="hint">地域を選ぶと、その地域の講習に絞られます。将来は、プロフィールに都道府県（または地方）を登録してもらい、最初から自分の地域の講習が出る形にする予定です。</p>
+          <p class="hint">地域を選ぶと、その地域の講習に絞られます。</p>
           <div class="filter-grid">
             <div>
               <label for="region-select">地方</label>
@@ -1927,7 +1967,7 @@ setTimeout(window.kbSplashStuck, 15000);
         <div class="empty-msg" id="course-empty" hidden>条件に合う講習がありません。地域や分野を広げてみてください。</div>
         <div class="card" style="margin-top:14px;">
           <h3 style="margin:0 0 6px; font-size:0.95rem;">勉強会・講習会を主催している方へ</h3>
-          <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">このページへの掲載希望は、こちらのフォームからお送りください。内容を確認のうえ掲載します。</p>
+          <p style="margin:0 0 10px; font-size:0.85rem; color:var(--muted);">掲載希望は、こちらのフォームからお送りください。内容を確認のうえ掲載します。</p>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSfUD9l8ggWoHe3sjvJ7IaO9YhbOJSR9LvIYVZwhJmfiY7jRyw/viewform" target="_blank" rel="noopener" style="font-weight:700;">掲載希望フォームを開く →</a>
         </div>
       </section>
@@ -1942,7 +1982,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>学会発表・研究の参考資料</h2>
           <span class="sec-sub">文献を探す入口と、抄録の型</span>
         </div>
-        <p class="sec-desc">キーワードを入れると、各文献データベースの検索結果を新しいタブで開きます。本文は載せず、検索への導線だけを置いています（著作権のため）。</p>
+        <p class="sec-desc">キーワードを入れると、各文献データベースの検索結果を新しいタブで開きます。本文は載せず、検索への導線だけです（著作権のため）。</p>
 
         <div class="card">
           <div class="search-box">
@@ -1969,8 +2009,8 @@ setTimeout(window.kbSplashStuck, 15000);
         </div>
 
         <h3 style="margin:26px 2px 6px; font-size:1.08rem;">新着の有益な文献</h3>
-        <p class="sec-desc" style="margin-bottom:10px;">文献データベースに新しく登録された論文を、テーマ別に拾って並べるイメージです。</p>
-        <div class="sample-banner"><strong>サンプル</strong><span>以下はサンプルデータで、実在の論文ではありません。今後は PubMed や CiNii の公開APIから定期的に取得して差し替える予定です。</span></div>
+        <p class="sec-desc" style="margin-bottom:10px;">新着論文をテーマ別に並べるイメージです。</p>
+        <div class="sample-banner"><strong>サンプル</strong><span>以下はサンプルデータで、実在の論文ではありません。</span></div>
         <div class="chip-row" role="group" aria-label="文献のテーマで絞る" style="margin:0 0 14px;">
           <button type="button" class="chip" data-filter-group="theme" data-value="" aria-pressed="true">すべて</button>
           <button type="button" class="chip" data-filter-group="theme" data-value="脳卒中" aria-pressed="false">脳卒中</button>
@@ -1994,7 +2034,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>実務ノウハウ：カルテの書き方とSOAP</h2>
           <span class="sec-sub">毎日の記録を、短く・正確に・伝わる形で</span>
         </div>
-        <p class="sec-desc">SOAPは「S＝主観」「O＝客観」「A＝評価」「P＝計画」の4つに分けて書く記録の型です。欄ごとに役割が決まっているので、「どこに何を書くか」で迷わなくなります。</p>
+        <p class="sec-desc">SOAPは「S＝主観」「O＝客観」「A＝評価」「P＝計画」の4つに分けて書く記録の型です。欄ごとに役割が決まっているので、書く場所で迷いません。</p>
 
         <div class="soap-grid">
           <div class="soap-item">
@@ -2076,7 +2116,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <span class="sec-sub">疾患別リハビリテーション料の早見</span>
         </div>
         <div class="sample-banner"><strong>注意</strong><span>2024年度（令和6年度）改定ベースのイメージです。診療報酬は改定で変わります。正確な算定要件は、必ず最新の告示・通知で確認してください。</span></div>
-        <p class="sec-desc">点数は1単位（20分の個別療法）あたり。区分（Ⅰ・Ⅱ・Ⅲ）は施設基準の違いです。日数は「標準算定日数（算定できる上限）」で、超えた場合の例外（改善が見込める場合の継続、月13単位まで等）があります。</p>
+        <p class="sec-desc">点数は1単位（20分の個別療法）あたりで、区分（Ⅰ・Ⅱ・Ⅲ）は施設基準の違いです。日数は標準算定日数（上限）で、超えた場合の例外（継続算定など）があります。</p>
 
         <div class="fee-list">
           <div class="fee">
@@ -2141,7 +2181,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <h2>いざという時のBLS</h2>
           <span class="sec-sub">成人への一次救命処置の流れ（医療従事者向け）</span>
         </div>
-        <p class="sec-desc">倒れている人を見つけたら、の基本の流れです。ここでは医療従事者向けの流れ（脈拍の確認を含む）でまとめています。数値や手順の根拠は日本蘇生協議会（JRC）の蘇生ガイドラインです。<strong>正確な手順は、必ず最新のガイドラインと各施設のプロトコルで確認してください。</strong></p>
+        <p class="sec-desc">倒れている人を見つけたときの基本の流れ（医療従事者向け）です。根拠は日本蘇生協議会（JRC）の蘇生ガイドラインです。<strong>正確な手順は、最新のガイドラインと各施設のプロトコルで確認してください。</strong></p>
 
         <div class="stairs">
           <div class="step">
@@ -2427,7 +2467,7 @@ setTimeout(window.kbSplashStuck, 15000);
       </div>
 <div class="card" style="margin-top:12px">
         <h3 style="margin:0 0 8px">運営へのメッセージ</h3>
-        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。連絡先やSNS IDなどの個人情報は書かないでください。個別の返信はできません。全体へのお知らせで返すことがあります。</p>
+        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。個人情報は書かないでください。個別の返信はできず、全体へのお知らせで返すことがあります。</p>
         <textarea class="op-msg-text" id="op-msg-text" rows="4" maxlength="500" placeholder="例：今日の5問がちょうどいいです。筋肉のイラストを増やしてください"></textarea>
         <p class="small" style="margin:6px 0 10px"><span id="op-msg-count">0／500文字</span></p>
         <button class="btn block" type="button" id="op-msg-send">メッセージを送る</button>
@@ -2441,12 +2481,12 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="page-bar"><button type="button" class="back-btn" id="btn-guide-back">← アプリのホームへ</button><span class="page-cat">国試分解</span></div>
       <header class="page-head">
         <h1>使い方・説明書</h1>
-        <p class="lead">国試分解の各機能の使い方と、設定でできることの説明です。</p>
+        <p class="lead">国試分解の各機能の使い方の説明です。</p>
       </header>
       <div class="card">
         <h3>はじめに</h3>
         <p>国試分解は、PT・OT国家試験の過去問を、選択肢ごとの分解解説で解けるアプリです。登録は不要で、すべて無料で使えます。学習の記録は、この端末の中にだけ保存されます。</p>
-        <p style="margin-top:8px">アプリストアでの公開も目標にしていますが、問題や解説をすぐ直せる速さを優先して、今はWebアプリで提供しています。ホーム画面に追加すると、アプリのように開けます。</p>
+        <p style="margin-top:8px">問題や解説をすぐ直せる速さを優先して、今はWebアプリで提供しています。ホーム画面に追加すると、アプリのように開けます。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>プロフィール設定</h3>
@@ -2454,15 +2494,15 @@ setTimeout(window.kbSplashStuck, 15000);
       </div>
       <div class="card" style="margin-top:12px">
         <h3>とりあえず1問</h3>
-        <p>ホームを開いてすぐ解ける1問です。スキップもできます。1・2年生のうちから、少しずつ国試の問題に触れるための入口です。設定の「とりあえず1問を表示する」をオフにすると、カードと、開いたときの1問がスキップされます。</p>
+        <p>ホームを開いてすぐ解ける1問です（スキップ可）。1・2年生が少しずつ国試に触れるための入口です。設定でオフにすると、カードと開いたときの1問がスキップされます。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>今日の5問</h3>
-        <p>日付で決まる、その日だけの5問セットです。日付が変わると次のセットになります。1・2年生が毎日少しずつ国試に慣れるための入口です。設定の「今日の5問を表示する」をオフにすると、ホームのカードが表示されなくなります（演習メニューの「今日の5問」からは解けます）。</p>
+        <p>日付で決まる、その日だけの5問セットです。1・2年生が毎日少しずつ国試に慣れるための入口です。設定でオフにすると、ホームのカードが消えます（演習メニューからは解けます）。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>項目別・年度別に解く</h3>
-        <p>出題基準の大項目・中項目ごとに絞って解けます。項目のカードには、解いた割合の進捗バーと正答率が出ます。年度別では第41回〜第61回から選んで解けます。受験学年では、この項目別・年度別演習と分解ドリルが学習の中心になります。</p>
+        <p>出題基準の大項目・中項目ごとに絞って解けます。カードには進捗バーと正答率が出ます。年度別では第41回〜第61回から選べます。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>分解ドリル</h3>
@@ -2495,7 +2535,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <img class="install-ic" src="data:image/png;base64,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" alt="国試分解のアイコン" width="64" height="64">
           <div style="flex:1; min-width:0">
             <h3>「KB」のアイコンをホーム画面へ</h3>
-            <p>追加しておくと、ブラウザを開かずにアイコンからすぐ「とりあえず1問」に入れます。学習記録はこの端末に残ります。</p>\n            <p>※ニックネームや学習記録は、追加したアイコンから開いたアプリ側に保存されます。ブラウザで設定した内容は引き継がれないため、設定はアイコンから開いて行ってください。</p>
+            <p>追加しておくと、ブラウザを開かずにアイコンからすぐ「とりあえず1問」に入れます。学習記録はこの端末に残ります。</p>            <p>※ニックネームや学習記録は、追加したアイコンから開いたアプリ側に保存されます。ブラウザで設定した内容は引き継がれないため、設定はアイコンから開いて行ってください。</p>
           </div>
         </div>
         <div class="install-steps">
@@ -2532,7 +2572,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="page-bar"><button type="button" class="back-btn" id="btn-news-back">← アプリのホームへ</button><span class="page-cat">国試分解</span></div>
       <header class="page-head">
         <h1>お知らせ</h1>
-        <p class="lead">アプリの更新情報です。機能追加や収録追加など、大きな更新をお伝えします。</p>
+        <p class="lead">アプリの大きな更新のお知らせです。</p>
       </header>
       <div id="news-list"></div>
     </div>
@@ -2608,7 +2648,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <input type="checkbox" id="set-show-comments" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="みんなの質問・コメントを表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです。</small></span>
+      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにすると自分の名前が消えます（見ることはできます）。</small></span>
       <input type="checkbox" id="set-join-ranking" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="がんばったランキングに参加する">
     </label>
     <button class="btn ghost block" type="button" id="btn-guide-set" style="margin-top:10px">使い方・説明書を見る</button>
@@ -2619,7 +2659,7 @@ setTimeout(window.kbSplashStuck, 15000);
     <button class="btn ghost block" type="button" id="unlock-btn-set" style="margin-top:8px">コードで解放する</button>
     <p class="small" id="unlock-msg-set" style="margin:8px 0 0"></p>
     <span class="field-lab" style="margin-top:18px">別の端末へ引き継ぐ</span>
-    <p class="small" style="margin:0 0 8px">スマホとパソコンなど、別の端末でも同じ学習記録で使えます。引き継ぎ元の端末でコードを発行し、引き継ぎ先の端末で入力してください。コードは発行から24時間有効で、1回だけ使えます。発行すると、いまの学習記録が引き継ぎ用にサーバーへ一時保存されます。</p>
+    <p class="small" style="margin:0 0 8px">別の端末でも同じ学習記録で使えます。元の端末でコードを発行し、新しい端末で入力してください。コードは24時間有効で、1回だけ使えます。発行すると、学習記録が引き継ぎ用にサーバーへ一時保存されます。</p>
     <button class="btn ghost block" type="button" id="handover-issue-btn">引き継ぎコードを発行する</button>
     <div id="handover-issued" style="display:none;margin-top:10px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px">
       <div class="small">引き継ぎコード</div>
@@ -16708,7 +16748,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.47";
+var KB_APP_VERSION = "v3.48";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17498,11 +17538,13 @@ function profileAllowsQuestion(q){
 
 /* ランダム出題数: 選択を端末に保存し、次回も同じ出題数で始まる */
 var RANDOM_COUNT_KEY = "kokushi-bunkai-random-count-v1";
-var RANDOM_COUNTS = [5, 10, 20, 30, 50];
+var RANDOM_COUNTS = [5, 10, 50, 100, 200];
 var randomCount = 10;
+var randomAll = false; /* v3.48: 出題数「全問」 */
 try{
-  var savedRc = parseInt(localStorage.getItem(RANDOM_COUNT_KEY), 10);
-  if(RANDOM_COUNTS.indexOf(savedRc) >= 0) randomCount = savedRc;
+  var savedRcRaw = localStorage.getItem(RANDOM_COUNT_KEY);
+  if(savedRcRaw === "all") randomAll = true;
+  else { var savedRc = parseInt(savedRcRaw, 10); if(RANDOM_COUNTS.indexOf(savedRc) >= 0) randomCount = savedRc; }
 }catch(e){}
 /* 出題方式: ランダム／番号順。選択を端末に保存し、次回も同じ方式で始まる */
 var ORDER_MODE_KEY = "kokushi-bunkai-order-mode-v1";
@@ -17514,27 +17556,28 @@ try{
 function refreshFilterCount(){
   var n = filteredQuestions().length;
   var el = $("filter-count");
-  if(el) el.textContent = "該当 " + n + "問" + (n > randomCount ? (orderMode === "sequential" ? "（番号順に" + randomCount + "問出題）" : "（ランダムに" + randomCount + "問出題）") : "");
+  if(el) el.textContent = "該当 " + n + "問" + (randomAll && n > 0 ? "（全問出題）" : (n > randomCount ? (orderMode === "sequential" ? "（番号順に" + randomCount + "問出題）" : "（ランダムに" + randomCount + "問出題）") : ""));
   var bf = $("btn-filtered");
   if(bf) bf.disabled = n === 0;
 }
 function setRandomCount(n, skipSave){
-  if(RANDOM_COUNTS.indexOf(n) < 0) n = 10;
-  randomCount = n;
-  if(!skipSave){ try{ localStorage.setItem(RANDOM_COUNT_KEY, String(n)); }catch(e){} }
+  if(n === "all"){ randomAll = true; }
+  else { if(RANDOM_COUNTS.indexOf(n) < 0) n = 10; randomAll = false; randomCount = n; }
+  if(!skipSave){ try{ localStorage.setItem(RANDOM_COUNT_KEY, randomAll ? "all" : String(randomCount)); }catch(e){} }
   document.querySelectorAll("#count-seg button").forEach(function(b){
-    b.classList.toggle("on", parseInt(b.getAttribute("data-n"), 10) === n);
+    var bn = b.getAttribute("data-n");
+    b.classList.toggle("on", bn === "all" ? randomAll : (!randomAll && parseInt(bn, 10) === randomCount));
   });
-  var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = "ランダム" + n + "問";
-  var countEl = $("set-random-count"); if(countEl) countEl.textContent = n;
+  var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = randomAll ? "ランダム全問" : "ランダム" + randomCount + "問";
+  var countEl = $("set-random-count"); if(countEl) countEl.textContent = randomAll ? "全" : randomCount;
   var noteEl = $("set-random-note");
   if(noteEl) noteEl.textContent = "時間配分つき";
   refreshFilterCount();
 }
 document.querySelectorAll("#count-seg button").forEach(function(b){
-  b.addEventListener("click", function(){ setRandomCount(parseInt(b.getAttribute("data-n"), 10)); });
+  b.addEventListener("click", function(){ var bn = b.getAttribute("data-n"); setRandomCount(bn === "all" ? "all" : parseInt(bn, 10)); });
 });
-setRandomCount(randomCount, true);
+setRandomCount(randomAll ? "all" : randomCount, true);
 function setOrderMode(m, skipSave){
   if(m !== "sequential") m = "random";
   orderMode = m;
@@ -17930,12 +17973,13 @@ $("btn-one").addEventListener("click", startOne);
 $("set-one").addEventListener("click", startOne);
 $("btn-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
-$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()).slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
+$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()); if(!randomAll) list = list.slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
 $("set-timeattack").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "タイムアタック10問", "timeattack"); });
 $("set-all").addEventListener("click", function(){ startQuiz(shuffle(profilePool()), "全問チャレンジ"); });
 $("btn-filtered").addEventListener("click", function(){
   var pool = filteredQuestions();
-  var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool)).slice(0, randomCount);
+  var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool));
+  if(!randomAll) list = list.slice(0, randomCount);
   var labelParts = [];
   if(filterYears.length) labelParts.push("第" + filterYears.slice().sort(function(a,b){ return b-a; }).join("・") + "回");
   if(filterUnits.length){
@@ -18028,13 +18072,19 @@ function kbResumeEligible(){ return quizMode !== "one" && quizMode !== "timeatta
 function kbResumeSave(){
   if(!kbQuizActive || !kbResumeEligible() || !queue.length) return;
   try{
-    localStorage.setItem(KB_RESUME_KEY, JSON.stringify({
+    var prevResume = kbResumeLoad();
+    var curCodes = queue.map(function(q){ return q[0]; });
+    var sameSet = !!(prevResume && prevResume.label === qLabel && prevResume.codes.join(",") === curCodes.join(","));
+    var savedResume = {
       v:1, label:qLabel, mode:quizMode,
-      codes:queue.map(function(q){ return q[0]; }),
+      codes:curCodes,
       results:sessionResults.map(function(r){ return {code:r.q[0], correct:!!r.correct}; }),
       timeSec:Math.round(sessionTimeSec*10)/10,
       savedAt:Date.now()
-    }));
+    };
+    /* v3.48: 同じセットの続きなら表示日を引き継ぐ（続きカードは1日1回まで） */
+    if(sameSet && prevResume.shownOn) savedResume.shownOn = prevResume.shownOn;
+    localStorage.setItem(KB_RESUME_KEY, JSON.stringify(savedResume));
   }catch(e){}
 }
 function kbResumeLoad(){
@@ -18048,13 +18098,21 @@ function kbHasResume(){
   var d = kbResumeLoad();
   if(!d) return false;
   if(d.results.length >= d.codes.length){ kbResumeClear(); return false; }
+  /* v3.48: 「今日の5問」のレジュームは当日分だけ有効。昨日の残りは破棄する */
+  if(d.label === "今日の5問" && dateKey(new Date(d.savedAt || 0)) !== dateKey(new Date())){ kbResumeClear(); return false; }
   return true;
+}
+function kbResumeShownToday(){
+  var d = kbResumeLoad();
+  return !!(d && d.shownOn === dateKey(new Date()));
 }
 function kbShowResumeBanner(){
   var d = kbResumeLoad(); if(!d) return;
   var card = $("resume-card"); if(!card) return;
   $("resume-note").textContent = "「" + (d.label || "演習") + "」が " + d.codes.length + "問中 " + d.results.length + "問まで進んでいます。";
   card.style.display = "";
+  /* v3.48: 表示日を記録し、続きカードは1日1回までに抑える */
+  try{ d.shownOn = dateKey(new Date()); localStorage.setItem(KB_RESUME_KEY, JSON.stringify(d)); }catch(e){}
   if(window.kbApplyQuickStart) kbApplyQuickStart();
 }
 function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; if(window.kbApplyQuickStart) kbApplyQuickStart(); }
@@ -20070,8 +20128,8 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
 try{
 refreshHome();
 kbApplyShowOne();
-if(kbHasResume()) kbShowResumeBanner();
-else if(kbSettings.showOne && profile) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
+if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
+else if(kbSettings.showOne && profile && !studiedToday()) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
 }catch(kbInitErr){

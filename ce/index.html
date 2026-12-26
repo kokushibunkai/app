@@ -73,14 +73,14 @@ p{line-height:1.7}
 .hero-stat .val small{font-size:.82rem; font-weight:700}
 .hero-stat .note{font-size:.72rem; opacity:.85}
 
-.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
 /* v13: CE版への導線カード */
 a.ce-card{display:block; text-decoration:none; color:var(--ink); margin-bottom:14px}
 a.ce-card .ce-go{font-weight:900; color:var(--teal)}
 a.ce-card.strong{border:2px solid var(--teal); background:var(--sel-bg)}
 a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .sec{margin-top:26px}
-.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:12px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px}
 .sec-head h2{font-size:1.12rem; font-weight:900}
 .sec-head button{white-space:nowrap; flex:0 0 auto}
 .sec-head.unit-head{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px}
@@ -486,6 +486,12 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .kb-illust-hint{font-size:.72rem;color:var(--sub);text-align:center;margin-top:2px}
 .kb-illust-note{font-size:.6rem;color:var(--sub);text-align:center;margin-top:6px;line-height:1.6;text-wrap:balance}
 @media(max-width:640px){.kb-muscle-flex{grid-template-columns:1fr;grid-template-areas:"head" "illust" "main"}.kb-illust{max-width:340px;width:100%;margin:2px auto 8px}}
+/* v3.48: アプリ内ブラウザで開かれたときの案内バー */
+#kb-iab-bar{position:sticky; top:0; z-index:3000; background:var(--mine-bg); color:var(--ink); border-bottom:1px solid var(--line); padding:10px 44px 10px 14px}
+#kb-iab-bar p{margin:0}
+#kb-iab-main{font-size:14px; font-weight:700; line-height:1.5}
+#kb-iab-hint{font-size:12px; color:var(--sub); line-height:1.5; margin-top:2px}
+#kb-iab-close{position:absolute; top:4px; right:6px; width:34px; height:34px; border:none; background:transparent; color:var(--ink); font-size:16px; cursor:pointer}
 </style>
 
 <style>
@@ -575,6 +581,40 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 </style>
 </head>
 <body>
+<!-- v3.48: アプリ内ブラウザ（Instagram等）で開かれた場合だけ、通常ブラウザで開き直す案内を出す -->
+<div id="kb-iab-bar" style="display:none" role="note">
+  <p id="kb-iab-main"></p>
+  <p id="kb-iab-hint"></p>
+  <button type="button" id="kb-iab-close" aria-label="閉じる">✕</button>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  if(!/Instagram|FBAN|FBAV|FB_IAB|Line\/|Twitter|musical_ly|TikTok/i.test(ua)) return;
+  try{ if(sessionStorage.getItem("kb-iab-closed") === "1") return; }catch(e){}
+  var main, hint;
+  if(/iPhone|iPad|iPod/i.test(ua)){
+    main = "このままではホーム画面に追加できません。Safariで開き直してください。";
+    hint = "右下の「…」や共有メニューから「Safariで開く」を選んでください。";
+  } else if(/Android/i.test(ua)){
+    main = "このままではホーム画面に追加できません。Chromeで開き直してください。";
+    hint = "右上の「︙」から「Chromeで開く」を選んでください。";
+  } else {
+    main = "このままではホーム画面に追加できません。Safari（Chrome）で開き直してください。";
+    hint = "メニューから「Safariで開く」または「Chromeで開く」を選んでください。";
+  }
+  var bar = document.getElementById("kb-iab-bar");
+  if(!bar) return;
+  document.getElementById("kb-iab-main").textContent = main;
+  document.getElementById("kb-iab-hint").textContent = hint;
+  bar.style.display = "";
+  var btn = document.getElementById("kb-iab-close");
+  if(btn) btn.addEventListener("click", function(){
+    bar.style.display = "none";
+    try{ sessionStorage.setItem("kb-iab-closed", "1"); }catch(e){}
+  });
+})();
+</script>
 <!-- v3.35: 読み込み中スプラッシュ（body直後。初期化完了で消え、15秒のフェイルセーフつき） -->
 <div id="kb-splash" role="status" aria-label="読み込み中" style="position:fixed;inset:0;z-index:10005;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
   <div style="width:88px;height:88px;border-radius:22px;background:#12325e;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(18,44,70,.25)">
@@ -699,7 +739,6 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 CE版データ v28 beta（作り込み：文言・表示の総点検・全1,440問・図190問収録）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -757,9 +796,10 @@ setTimeout(window.kbSplashStuck, 15000);
         <div class="seg" id="count-seg" role="group" aria-label="出題数">
           <button type="button" data-n="5">5問</button>
           <button type="button" data-n="10" class="on">10問</button>
-          <button type="button" data-n="20">20問</button>
-          <button type="button" data-n="30">30問</button>
           <button type="button" data-n="50">50問</button>
+          <button type="button" data-n="100">100問</button>
+          <button type="button" data-n="200">200問</button>
+          <button type="button" data-n="all">全問</button>
         </div>
         <p class="chip-label">出題方式</p>
         <div class="seg" id="order-seg" role="group" aria-label="出題方式">
@@ -999,14 +1039,14 @@ setTimeout(window.kbSplashStuck, 15000);
         <p style="margin:0">個別相談・ミーティングはPT/OT版のみのサービスです。臨床工学技士（CE）の個別相談・ミーティングは現在対応していません。</p>
       </div>
       <p class="small" style="margin:10px 2px 0">※臨床工学技士（CE）の個別相談・ミーティングは現在対応していません。</p>
-      <p class="source">特集記事や最新情報は <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
+      <p class="source">特集記事や最新情報は <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末に保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」からコードを発行してください。</p>
     </div>
   </section>
   <section class="view" id="view-contact" aria-label="要望・報告・メッセージ">
     <div class="sec-head"><h2>要望・報告・メッセージ</h2><button class="btn ghost" type="button" id="btn-contact-back">← ホーム</button></div>
     <p class="small" style="margin:0 2px 12px">要望・不具合の報告と、運営へのメッセージの窓口です。</p>
 <div class="card">
-        <p style="margin:0 0 10px">使ってみた感想、ほしい機能、問題や解説の誤りの報告を送れます。個人情報（名前・学校名・連絡先など）は書かずに送ってください。問題に関する報告は、問題のコード（例：ce-39a-1）があると確認が早くなります。各問題の画面からも「この問題を報告」でコード入りのフォームを開けます。</p>
+        <p style="margin:0 0 10px">感想、ほしい機能、問題や解説の誤りの報告を送れます。個人情報（名前・学校名・連絡先など）は書かないでください。報告には問題のコード（例：ce-39a-1）があると確認が早くなります。各問題の画面からも「この問題を報告」で開けます。</p>
         <div class="link-row">
           <a class="ext-link" href="https://line.me/R/ti/p/@220ueaty" target="_blank" rel="noopener">
             <b><span class="dot" style="background:#06c755"></span>LINE公式で送る</b>
@@ -1020,7 +1060,7 @@ setTimeout(window.kbSplashStuck, 15000);
       </div>
 <div class="card" style="margin-top:12px">
         <h3 style="margin:0 0 8px">運営へのメッセージ</h3>
-        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。連絡先やSNS IDなどの個人情報は書かないでください。個別の返信はできません。全体へのお知らせで返すことがあります。</p>
+        <p style="margin:0 0 10px">感想や応援、運営への一言をアプリから直接送れます。プロフィールを設定している場合は、ニックネームと区分も一緒に送られます。個人情報は書かないでください。個別の返信はできず、全体へのお知らせで返すことがあります。</p>
         <textarea class="op-msg-text" id="op-msg-text" rows="4" maxlength="500" placeholder="例：今日の5問がちょうどいいです。第31回以前の問題も入れてください"></textarea>
         <p class="small" style="margin:6px 0 10px"><span id="op-msg-count">0／500文字</span></p>
         <button class="btn block" type="button" id="op-msg-send">メッセージを送る</button>
@@ -1034,7 +1074,7 @@ setTimeout(window.kbSplashStuck, 15000);
     <div>
       <div class="card">
         <h3>はじめに</h3>
-        <p>国試分解 CE版は、臨床工学技士国家試験の過去問（第39回〜第32回・全1,440問）を、選択肢ごとの分解解説で解けるアプリです。登録は不要で、すべて無料で使えます。学習の記録は、この端末の中にだけ保存されます。<span style="display:block;margin-top:8px">アプリストアでの公開も目標にしていますが、問題や解説をすぐ直せる速さを優先して、今はWebアプリで提供しています。ホーム画面に追加すると、アプリのように開けます。</span></p>
+        <p>国試分解 CE版は、臨床工学技士国家試験の過去問（第39回〜第32回・全1,440問）を、選択肢ごとの分解解説で解けるアプリです。登録は不要で、すべて無料で使えます。学習の記録は、この端末の中にだけ保存されます。<span style="display:block;margin-top:8px">問題や解説をすぐ直せる速さを優先して、今はWebアプリで提供しています。ホーム画面に追加すると、アプリのように開けます。</span></p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>プロフィール設定</h3>
@@ -1042,15 +1082,15 @@ setTimeout(window.kbSplashStuck, 15000);
       </div>
       <div class="card" style="margin-top:12px">
         <h3>とりあえず1問</h3>
-        <p>ホームを開いてすぐ解ける1問です。スキップもできます。1・2年生のうちから、少しずつ国試の問題に触れるための入口です。設定の「とりあえず1問を表示する」をオフにすると、カードと、開いたときの1問がスキップされます。</p>
+        <p>ホームを開いてすぐ解ける1問です（スキップ可）。1・2年生が少しずつ国試に触れるための入口です。設定でオフにすると、カードと開いたときの1問がスキップされます。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>今日の5問</h3>
-        <p>日付で決まる、その日だけの5問セットです。日付が変わると次のセットになります。1・2年生が毎日少しずつ国試に慣れるための入口です。設定の「今日の5問を表示する」をオフにすると、ホームのカードが表示されなくなります（演習メニューの「今日の5問」からは解けます）。</p>
+        <p>日付で決まる、その日だけの5問セットです。1・2年生が毎日少しずつ国試に慣れるための入口です。設定でオフにすると、ホームのカードが消えます（演習メニューからは解けます）。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>項目別・年度別に解く</h3>
-        <p>出題基準の大分類（9科目）・中分類（節）ごとに絞って解けます。年度別では第39回〜第32回から選んで解けます。受験学年では、この項目別・年度別演習と分解ドリルが学習の中心になります。</p>
+        <p>出題基準の大分類（9科目）・中分類（節）ごとに絞って解けます。年度別では第39回〜第32回から選べます。</p>
       </div>
       <div class="card" style="margin-top:12px">
         <h3>分解ドリル</h3>
@@ -1111,7 +1151,7 @@ setTimeout(window.kbSplashStuck, 15000);
 
   <section class="view" id="view-news" aria-label="お知らせ">
     <div class="sec-head"><h2>お知らせ</h2><button class="btn ghost" type="button" id="btn-news-back">← ホーム</button></div>
-    <p class="small" style="margin:0 2px 12px">アプリの更新情報です。機能追加や収録追加など、大きな更新をお伝えします。</p>
+    <p class="small" style="margin:0 2px 12px">アプリの大きな更新のお知らせです。</p>
     <div id="news-list"></div>
   </section>
 
@@ -1184,13 +1224,13 @@ setTimeout(window.kbSplashStuck, 15000);
       <input type="checkbox" id="set-show-comments" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="みんなの質問・コメントを表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです。</small></span>
+      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにすると自分の名前が消えます（見ることはできます）。</small></span>
       <input type="checkbox" id="set-join-ranking" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="がんばったランキングに参加する">
     </label>
     <button class="btn ghost block" type="button" id="btn-guide-set" style="margin-top:10px">使い方・説明書を見る</button>
     <button class="btn ghost block" type="button" id="btn-news-set" style="margin-top:10px">お知らせを見る <span class="news-badge" id="news-badge-set" style="display:none">NEW</span></button>
     <span class="field-lab" style="margin-top:18px">別の端末へ引き継ぐ</span>
-    <p class="small" style="margin:0 0 8px">スマホとパソコンなど、別の端末でも同じ学習記録で使えます。引き継ぎ元の端末でコードを発行し、引き継ぎ先の端末で入力してください。コードは発行から24時間有効で、1回だけ使えます。発行すると、いまの学習記録が引き継ぎ用にサーバーへ一時保存されます。</p>
+    <p class="small" style="margin:0 0 8px">別の端末でも同じ学習記録で使えます。元の端末でコードを発行し、新しい端末で入力してください。コードは24時間有効で、1回だけ使えます。発行すると、学習記録が引き継ぎ用にサーバーへ一時保存されます。</p>
     <button class="btn ghost block" type="button" id="handover-issue-btn">引き継ぎコードを発行する</button>
     <div id="handover-issued" style="display:none;margin-top:10px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px">
       <div class="small">引き継ぎコード</div>
@@ -5119,7 +5159,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev28";
+var KB_APP_VERSION = "cev29";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5760,11 +5800,13 @@ function profileAllowsQuestion(q){
 
 /* ランダム出題数: 選択を端末に保存し、次回も同じ出題数で始まる */
 var RANDOM_COUNT_KEY = "kokushi-bunkai-ce-random-count-v1";
-var RANDOM_COUNTS = [5, 10, 20, 30, 50];
+var RANDOM_COUNTS = [5, 10, 50, 100, 200];
 var randomCount = 10;
+var randomAll = false; /* v3.48: 出題数「全問」 */
 try{
-  var savedRc = parseInt(localStorage.getItem(RANDOM_COUNT_KEY), 10);
-  if(RANDOM_COUNTS.indexOf(savedRc) >= 0) randomCount = savedRc;
+  var savedRcRaw = localStorage.getItem(RANDOM_COUNT_KEY);
+  if(savedRcRaw === "all") randomAll = true;
+  else { var savedRc = parseInt(savedRcRaw, 10); if(RANDOM_COUNTS.indexOf(savedRc) >= 0) randomCount = savedRc; }
 }catch(e){}
 /* 出題方式: ランダム／番号順。選択を端末に保存し、次回も同じ方式で始まる */
 var ORDER_MODE_KEY = "kokushi-bunkai-ce-order-mode-v1";
@@ -5776,27 +5818,28 @@ try{
 function refreshFilterCount(){
   var n = filteredQuestions().length;
   var el = $("filter-count");
-  if(el) el.textContent = "該当 " + n + "問" + (n > randomCount ? (orderMode === "sequential" ? "（番号順に" + randomCount + "問出題）" : "（ランダムに" + randomCount + "問出題）") : "");
+  if(el) el.textContent = "該当 " + n + "問" + (randomAll && n > 0 ? "（全問出題）" : (n > randomCount ? (orderMode === "sequential" ? "（番号順に" + randomCount + "問出題）" : "（ランダムに" + randomCount + "問出題）") : ""));
   var bf = $("btn-filtered");
   if(bf) bf.disabled = n === 0;
 }
 function setRandomCount(n, skipSave){
-  if(RANDOM_COUNTS.indexOf(n) < 0) n = 10;
-  randomCount = n;
-  if(!skipSave){ try{ localStorage.setItem(RANDOM_COUNT_KEY, String(n)); }catch(e){} }
+  if(n === "all"){ randomAll = true; }
+  else { if(RANDOM_COUNTS.indexOf(n) < 0) n = 10; randomAll = false; randomCount = n; }
+  if(!skipSave){ try{ localStorage.setItem(RANDOM_COUNT_KEY, randomAll ? "all" : String(randomCount)); }catch(e){} }
   document.querySelectorAll("#count-seg button").forEach(function(b){
-    b.classList.toggle("on", parseInt(b.getAttribute("data-n"), 10) === n);
+    var bn = b.getAttribute("data-n");
+    b.classList.toggle("on", bn === "all" ? randomAll : (!randomAll && parseInt(bn, 10) === randomCount));
   });
-  var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = "ランダム" + n + "問";
-  var countEl = $("set-random-count"); if(countEl) countEl.textContent = n;
+  var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = randomAll ? "ランダム全問" : "ランダム" + randomCount + "問";
+  var countEl = $("set-random-count"); if(countEl) countEl.textContent = randomAll ? "全" : randomCount;
   var noteEl = $("set-random-note");
   if(noteEl) noteEl.textContent = "時間配分つき";
   refreshFilterCount();
 }
 document.querySelectorAll("#count-seg button").forEach(function(b){
-  b.addEventListener("click", function(){ setRandomCount(parseInt(b.getAttribute("data-n"), 10)); });
+  b.addEventListener("click", function(){ var bn = b.getAttribute("data-n"); setRandomCount(bn === "all" ? "all" : parseInt(bn, 10)); });
 });
-setRandomCount(randomCount, true);
+setRandomCount(randomAll ? "all" : randomCount, true);
 function setOrderMode(m, skipSave){
   if(m !== "sequential") m = "random";
   orderMode = m;
@@ -6022,12 +6065,13 @@ $("btn-one").addEventListener("click", startOne);
 $("set-one").addEventListener("click", startOne);
 $("btn-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
-$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()).slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
+$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()); if(!randomAll) list = list.slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
 $("set-timeattack").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "タイムアタック10問", "timeattack"); });
 $("set-all").addEventListener("click", function(){ startQuiz(shuffle(profilePool()), "全問チャレンジ"); });
 $("btn-filtered").addEventListener("click", function(){
   var pool = filteredQuestions();
-  var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool)).slice(0, randomCount);
+  var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool));
+  if(!randomAll) list = list.slice(0, randomCount);
   var label = (filterYear==="all" ? "" : "第"+filterYear+"回 ") +
     (filterSub!=="all" ? filterSub : (filterUnit==="all" ? "演習" : filterUnit));
   startQuiz(list, label.trim(), "random");
@@ -6115,13 +6159,19 @@ function kbResumeEligible(){ return quizMode !== "one" && quizMode !== "timeatta
 function kbResumeSave(){
   if(!kbQuizActive || !kbResumeEligible() || !queue.length) return;
   try{
-    localStorage.setItem(KB_RESUME_KEY, JSON.stringify({
+    var prevResume = kbResumeLoad();
+    var curCodes = queue.map(function(q){ return q[0]; });
+    var sameSet = !!(prevResume && prevResume.label === qLabel && prevResume.codes.join(",") === curCodes.join(","));
+    var savedResume = {
       v:1, label:qLabel, mode:quizMode,
-      codes:queue.map(function(q){ return q[0]; }),
+      codes:curCodes,
       results:sessionResults.map(function(r){ return {code:r.q[0], correct:!!r.correct}; }),
       timeSec:Math.round(sessionTimeSec*10)/10,
       savedAt:Date.now()
-    }));
+    };
+    /* v3.48: 同じセットの続きなら表示日を引き継ぐ（続きカードは1日1回まで） */
+    if(sameSet && prevResume.shownOn) savedResume.shownOn = prevResume.shownOn;
+    localStorage.setItem(KB_RESUME_KEY, JSON.stringify(savedResume));
   }catch(e){}
 }
 function kbResumeLoad(){
@@ -6135,13 +6185,21 @@ function kbHasResume(){
   var d = kbResumeLoad();
   if(!d) return false;
   if(d.results.length >= d.codes.length){ kbResumeClear(); return false; }
+  /* v3.48: 「今日の5問」のレジュームは当日分だけ有効。昨日の残りは破棄する */
+  if(d.label === "今日の5問" && dateKey(new Date(d.savedAt || 0)) !== dateKey(new Date())){ kbResumeClear(); return false; }
   return true;
+}
+function kbResumeShownToday(){
+  var d = kbResumeLoad();
+  return !!(d && d.shownOn === dateKey(new Date()));
 }
 function kbShowResumeBanner(){
   var d = kbResumeLoad(); if(!d) return;
   var card = $("resume-card"); if(!card) return;
   $("resume-note").textContent = "「" + (d.label || "演習") + "」が " + d.codes.length + "問中 " + d.results.length + "問まで進んでいます。";
   card.style.display = "";
+  /* v3.48: 表示日を記録し、続きカードは1日1回までに抑える */
+  try{ d.shownOn = dateKey(new Date()); localStorage.setItem(KB_RESUME_KEY, JSON.stringify(d)); }catch(e){}
   if(window.kbApplyQuickStart) kbApplyQuickStart();
 }
 function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; if(window.kbApplyQuickStart) kbApplyQuickStart(); }
@@ -7275,8 +7333,8 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
 try{
 refreshHome();
 kbApplyShowOne();
-if(kbHasResume()) kbShowResumeBanner();
-else if(kbSettings.showOne && profile) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
+if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
+else if(kbSettings.showOne && profile && !studiedToday()) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
 sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
 }catch(kbInitErr){
