@@ -1406,6 +1406,8 @@ setTimeout(window.kbSplashStuck, 15000);
       <button class="btn accent block" type="button" id="bm-start-all" style="display:none">リスト全部を解く</button>
       <button class="btn ghost block" type="button" id="bm-back">演習メニューへ戻る</button>
     </div>
+    <div class="sec-head"><h2>メモした問題</h2><span class="small">メモを書いた問題の一覧です</span></div>
+    <div class="card" id="memo-list"></div>
   </section>
 
   <!-- ===== レポート ===== -->
@@ -16752,7 +16754,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.50";
+var KB_APP_VERSION = "v3.51";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17199,7 +17201,7 @@ function show(view){
   if(view==="pro-stairs" && typeof kbApplyProStairsTab==="function") kbApplyProStairsTab();
   if(view==="menu" && typeof updateTimeAttackNote === "function") updateTimeAttackNote();
   if(view==="menu" && typeof updateBookmarkMenuRow === "function") updateBookmarkMenuRow();
-  if(view==="bookmark") renderBookmarkList();
+  if(view==="bookmark"){ renderBookmarkList(); renderMemoList(); }
   if(view==="report"){ renderReport(); kbRankingLoad(); }
   if(view==="drill") enterDrill();
   if(view==="word") renderWords();
@@ -18260,6 +18262,39 @@ function renderBookmarkList(){
     startBtn.style.display = "";
     startBtn.textContent = "リスト全部を解く（" + list.length + "問）";
   }
+}
+/* ===== v3.51: メモした問題の一覧。「後で見返すリスト」画面の下部に出す。
+   メモ本文つきで表示し、行タップでその問題を開く（ブックマークと同じく範囲外でも開ける） ===== */
+function memoQuestions(){
+  return Object.keys(memos).filter(function(code){
+    return memos[code] && String(memos[code]).trim() && KB_UNIT_QMAP[code];
+  }).map(function(code){ return KB_UNIT_QMAP[code]; }).sort(function(a, b){
+    return (memoUpdated[b[0]] || 0) - (memoUpdated[a[0]] || 0);
+  });
+}
+function renderMemoList(){
+  var box = $("memo-list");
+  if(!box) return;
+  var list = memoQuestions();
+  if(!list.length){
+    box.innerHTML = '<div class="empty"><b>メモした問題はまだありません</b>問題画面のメモ欄に書くと、ここに残ります。</div>';
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach(function(q){
+    var row = document.createElement("div");
+    row.className = "review-row";
+    row.style.cursor = "pointer";
+    row.innerHTML = '<span class="mark" style="background:#2f7d6e;color:#fff">✎</span>' +
+      '<span style="flex:1;min-width:0"><span class="r-t">' + esc(q[4]) + '</span><br>' +
+      '<span class="r-s">' + esc(qCodeLabel(q)) + ' ・ ' + esc(qMajor(q)) + ' / ' + esc(qSub(q)) + '</span><br>' +
+      '<span class="r-s" style="white-space:pre-wrap">📝 ' + esc(memos[q[0]]) + '</span></span>';
+    row.addEventListener("click", function(){
+      window.__kbBypassScope = true;   /* メモした問題は区分の範囲外でもそのまま開けるようにする */
+      startQuiz([q], "メモした問題");
+    });
+    box.appendChild(row);
+  });
 }
 $("q-bookmark").addEventListener("click", function(){
   var q = queue[qIndex];
