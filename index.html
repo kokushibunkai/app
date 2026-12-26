@@ -17022,7 +17022,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.56";
+var KB_APP_VERSION = "v3.57";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17156,7 +17156,7 @@ function kbMyStats(code){
 function kbRenderMyStats(q){
   var el = $("q-mystats"); if(!el) return;
   var st = kbMyStats(q[0]);
-  if(!st.n){ el.style.display = "none"; el.textContent = ""; return; }
+  if(!st.n){ el.textContent = "あなたの記録： 初挑戦（初めて解く問題）"; el.className = "q-mystats"; el.style.display = ""; return; } /* v3.57: 未挑戦の問題も「初挑戦」と分かるように表示する */
   el.textContent = "あなたの記録： " + st.n + "回解いて 正答率" + Math.round(st.c / st.n * 100) + "%" + (st.w ? " ・ 間違い" + st.w + "回" : " ・ 間違いなし");
   el.className = "q-mystats" + (st.w ? " weak" : "");
   el.style.display = "";
@@ -17981,6 +17981,7 @@ function setCat(cat){
   renderUnitChips();
   renderSubChips();
   refreshFilterCount();
+  kbSaveFilter(); /* v3.57: 絞り込み条件を保存 */
 }
 document.querySelectorAll("#cat-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setCat(b.getAttribute("data-c")); });
@@ -17993,6 +17994,7 @@ function setJicchi(j){
     b.classList.toggle("on", b.getAttribute("data-j")===j);
   });
   refreshFilterCount();
+  kbSaveFilter(); /* v3.57: 絞り込み条件を保存 */
 }
 document.querySelectorAll("#jicchi-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setJicchi(b.getAttribute("data-j")); });
@@ -18253,6 +18255,7 @@ function applyFilterUI(){
   renderUnitChips();
   renderSubChips();
   refreshFilterCount();
+  kbSaveFilter(); /* v3.57: 絞り込み条件を保存 */
 }
 /* 互換用: 年度カードなど「単一指定で開く」呼び出しを受ける */
 function setFilter(year, unit, sub){
@@ -18268,9 +18271,51 @@ function setFilter(year, unit, sub){
   }
   applyFilterUI();
 }
+/* ===== v3.57: 演習の絞り込み条件を保存し、開き直しても前回の条件を復元する =====
+   保存が無いとき（初回）は従来どおり「すべて」がデフォルト。
+   復元が終わるまでは保存しない（初期化中のデフォルト値で前回の保存を上書きしないため）。 */
+var KB_FILTER_KEY = "kokushi-bunkai-filter-v1";
+var kbFilterLive = false;
+function kbSaveFilter(){
+  if(!kbFilterLive) return;
+  try{
+    localStorage.setItem(KB_FILTER_KEY, JSON.stringify({
+      cat: filterCat, jicchi: filterJicchi,
+      years: filterYears, units: filterUnits, subs: filterSubs
+    }));
+  }catch(e){}
+}
+function kbRestoreFilter(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(KB_FILTER_KEY) || "null"); }catch(e){}
+  if(saved && typeof saved === "object"){
+    if(typeof saved.cat === "string") setCat(saved.cat);
+    if((filterCat === "pt" || filterCat === "ot") && typeof saved.jicchi === "string") setJicchi(saved.jicchi);
+    if(Array.isArray(saved.years)){
+      filterYears = saved.years.filter(function(y){ return typeof y === "string" && /^\d+$/.test(y); });
+    }
+    if(Array.isArray(saved.units)){
+      filterUnits = saved.units.filter(function(k){
+        if(typeof k !== "string") return false;
+        var p = k.split("|");
+        return p.length === 2 && QUESTIONS.some(function(q){ return qCat(q) === p[0] && qMajor(q) === p[1]; });
+      });
+    }
+    if(Array.isArray(saved.subs)){
+      filterSubs = saved.subs.filter(function(k){
+        if(typeof k !== "string") return false;
+        var p = k.split("|");
+        return p.length === 3 && unitSelected(p[0] + "|" + p[1]) && QUESTIONS.some(function(q){ return qCat(q) === p[0] && qMajor(q) === p[1] && qSub(q) === p[2]; });
+      });
+    }
+    applyFilterUI();
+  }
+  kbFilterLive = true;
+}
 setFilter("all","all","all");
 if(profile && profile.role==="PT") setCat("pt");
 if(profile && profile.role==="OT") setCat("ot");
+kbRestoreFilter(); /* v3.57: 前回の絞り込み条件を復元する */
 
 /* セット開始 */
 function todaySet(){

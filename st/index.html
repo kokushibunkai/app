@@ -2177,7 +2177,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv28";
+var KB_APP_VERSION = "stv29";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -2322,7 +2322,7 @@ function kbMyStats(code){
 function kbRenderMyStats(q){
   var el = $("q-mystats"); if(!el) return;
   var st = kbMyStats(q[0]);
-  if(!st.n){ el.style.display = "none"; el.textContent = ""; return; }
+  if(!st.n){ el.textContent = "あなたの記録： 初挑戦（初めて解く問題）"; el.className = "q-mystats"; el.style.display = ""; return; } /* v3.57: 未挑戦の問題も「初挑戦」と分かるように表示する */
   el.textContent = "あなたの記録： " + st.n + "回解いて 正答率" + Math.round(st.c / st.n * 100) + "%" + (st.w ? " ・ 間違い" + st.w + "回" : " ・ 間違いなし");
   el.className = "q-mystats" + (st.w ? " weak" : "");
   el.style.display = "";
@@ -2967,6 +2967,7 @@ function setCat(cat){
   renderUnitChips();
   renderSubChips();
   refreshFilterCount();
+  kbSaveFilter(); /* v3.57: 絞り込み条件を保存 */
 }
 document.querySelectorAll("#cat-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setCat(b.getAttribute("data-c")); });
@@ -3075,10 +3076,38 @@ function setFilter(year, unit, sub){
   renderUnitChips();
   renderSubChips();
   refreshFilterCount();
+  kbSaveFilter(); /* v3.57: 絞り込み条件を保存 */
+}
+/* ===== v3.57: 演習の絞り込み条件を保存し、開き直しても前回の条件を復元する =====
+   保存が無いとき（初回）は従来どおり「すべて」がデフォルト。
+   復元が終わるまでは保存しない（初期化中のデフォルト値で前回の保存を上書きしないため）。 */
+var KB_FILTER_KEY = "kokushi-bunkai-st-filter-v1";
+var kbFilterLive = false;
+function kbSaveFilter(){
+  if(!kbFilterLive) return;
+  try{
+    localStorage.setItem(KB_FILTER_KEY, JSON.stringify({
+      cat: filterCat, year: filterYear, unit: filterUnit, sub: filterSub
+    }));
+  }catch(e){}
+}
+function kbRestoreFilter(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(KB_FILTER_KEY) || "null"); }catch(e){}
+  if(saved && typeof saved === "object"){
+    if(typeof saved.cat === "string") setCat(saved.cat);
+    var year = "all", unit = "all", sub = "all";
+    if(typeof saved.year === "string" && (saved.year === "all" || QUESTIONS.some(function(q){ return String(q[1]) === saved.year; }))) year = saved.year;
+    if(typeof saved.unit === "string" && (saved.unit === "all" || QUESTIONS.some(function(q){ return qMajor(q) === saved.unit; }))) unit = saved.unit;
+    if(unit !== "all" && typeof saved.sub === "string" && (saved.sub === "all" || QUESTIONS.some(function(q){ return qMajor(q) === unit && qSub(q) === saved.sub; }))) sub = saved.sub;
+    setFilter(year, unit, sub);
+  }
+  kbFilterLive = true;
 }
 setFilter("all","all","all");
 if(profile && profile.role==="PT") setCat("pt");
 if(profile && profile.role==="OT") setCat("ot");
+kbRestoreFilter(); /* v3.57: 前回の絞り込み条件を復元する */
 
 /* セット開始 */
 function todaySet(){
