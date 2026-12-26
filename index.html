@@ -185,6 +185,11 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .seg button{flex:1; border:0; background:transparent; border-radius:10px; padding:10px 4px; font-weight:700; color:var(--sub)}
 .seg button.on{background:var(--surface); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.10)}
 .seg button:disabled{opacity:.38; cursor:not-allowed; box-shadow:none}
+/* v3.50: 項目・年度フィルターのカードは余白を詰めてコンパクトに */
+.kb-filter-card{padding:12px 14px}
+.kb-filter-card .chip-label{margin-top:10px}
+.kb-filter-card .chip-label:first-child{margin-top:0}
+.kb-filter-card .seg button{padding:8px 4px}
 .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 .chip{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:9px 15px; font-weight:700; font-size:.88rem}
 .chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
@@ -1150,19 +1155,9 @@ setTimeout(window.kbSplashStuck, 15000);
       <span><h3>今日の5問</h3><p id="set-today-note">日替わりの5問</p></span>
       <span class="arr">›</span>
     </button>
-    <button class="set-row" type="button" id="set-random">
-      <span class="n" id="set-random-count" style="background:var(--teal)">10</span>
-      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">時間配分つき</p></span>
-      <span class="arr">›</span>
-    </button>
     <button class="set-row" type="button" id="set-timeattack">
       <span class="n" style="background:var(--accent)">⏱</span>
       <span><h3>タイムアタック&#8203;10問</h3><p id="menu-timeattack-note">自己ベストに挑戦</p></span>
-      <span class="arr">›</span>
-    </button>
-    <button class="set-row" type="button" id="set-all">
-      <span class="n" id="set-all-count" style="background:var(--navy)">6300</span>
-      <span><h3>全問&#8203;チャレンジ</h3><p id="set-all-note">収録6300問を解く</p></span>
       <span class="arr">›</span>
     </button>
 
@@ -1176,7 +1171,7 @@ setTimeout(window.kbSplashStuck, 15000);
 
     <div class="sec">
       <div class="sec-head"><h2>出題基準の項目・年度で絞る</h2><span class="small">令和6年版 ・ 区分ごとに項目が切り替わります</span></div>
-      <div class="card">
+      <div class="card kb-filter-card">
                 <p class="chip-label">区分</p>
         <div class="seg" id="cat-seg" role="group" aria-label="区分">
           <button type="button" data-c="all" class="on">すべて</button>
@@ -1255,6 +1250,7 @@ setTimeout(window.kbSplashStuck, 15000);
     <button class="btn ghost block" type="button" id="q-back-kb" style="display:none;margin:8px 0 2px">← 戻る</button>
     <div class="progress"><i id="q-progress"></i></div>
     <p class="small" id="q-timer" style="display:none;margin:6px 2px 0"></p>
+    <button class="btn ghost block" type="button" id="q-ta-finish" style="display:none;margin:8px 0 2px">ここで終了する（結果を見る）</button>
     <div class="card">
       <div class="q-meta" id="q-meta"></div>
       <p class="q-text" id="q-text"></p>
@@ -16756,7 +16752,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.49";
+var KB_APP_VERSION = "v3.50";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -18013,9 +18009,7 @@ $("btn-one").addEventListener("click", startOne);
 $("set-one").addEventListener("click", startOne);
 $("btn-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
-$("set-random").addEventListener("click", function(){ var list = shuffle(profilePool()); if(!randomAll) list = list.slice(0, randomCount); startQuiz(list, "ランダム" + list.length + "問", "random"); });
 $("set-timeattack").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "タイムアタック10問", "timeattack"); });
-$("set-all").addEventListener("click", function(){ startQuiz(shuffle(profilePool()), "全問チャレンジ"); });
 $("btn-filtered").addEventListener("click", function(){
   var pool = filteredQuestions();
   var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool));
@@ -18040,7 +18034,7 @@ function fmtSec(sec){
   return Math.floor(sec/60) + "分" + ("0"+(sec%60)).slice(-2) + "秒";
 }
 function timeDiffText(totalSec, prev){
-  if(!prev) return "初回記録です。次回から前回と比べられます。";
+  if(!prev) return "初回記録です。次回から比べられます。";
   var diff = Math.round(totalSec - prev.totalSec);
   if(diff < 0) return "前回より" + fmtSec(-diff) + "速くなりました。";
   if(diff > 0) return "前回より" + fmtSec(diff) + "ゆっくりでした。";
@@ -18301,6 +18295,7 @@ function renderQuestion(){
     kbBk.textContent = kbReturn ? (kbReturn.type === "muscle" ? "← 筋肉ノートに戻る" : "← 単語帳に戻る") : "← 戻る";
   }
   $("q-skip-note").style.display = quizMode === "one" ? "" : "none";
+  var kbTaFin = $("q-ta-finish"); if(kbTaFin) kbTaFin.style.display = quizMode === "timeattack" ? "" : "none";
   $("q-count").textContent = (qIndex+1) + " / " + queue.length;
   $("q-progress").style.width = (qIndex/queue.length*100) + "%";
   $("q-meta").innerHTML =
@@ -18428,7 +18423,6 @@ $("q-check").addEventListener("click", function(){
   ownEl.textContent = prior.length === 0
     ? "この問題は初挑戦です（自分の正答率 " + Math.round(ownCorrect/ownTotal*100) + "%・" + ownTotal + "回中" + ownCorrect + "回正解）"
     : "この問題の自分の正答率：" + Math.round(ownCorrect/ownTotal*100) + "%（" + ownTotal + "回中" + ownCorrect + "回正解）";
-  var beforeToday = todayCount();
   studyHistory.push({code:q[0], year:q[1], unit:qMajor(q), sub:qSub(q), correct:ok, date:dateKey(new Date())});
   lastResult[q[0]] = ok;
   markStudiedToday();
@@ -18436,7 +18430,9 @@ $("q-check").addEventListener("click", function(){
   kbRankingOnAnswer(prior.length === 0);
   sessionResults.push({q:q, correct:ok});
   kbResumeSave();
-  if(beforeToday < 5 && todayCount() >= 5){
+  /* v3.50: 達成モーダルは「今日の5問」セッションを解き終えたときだけ出す。
+     通常の演習で今日の累計が5問に達しても出さない（通常の結果画面が正しい挙動） */
+  if(qLabel === "今日の5問" && sessionResults.length >= queue.length){
     setTimeout(showCelebration, 650);
   }
   renderComments(false); /* 答え合わせのあとに質問・コメント欄を開く */
@@ -18461,6 +18457,14 @@ $("q-skip-next").addEventListener("click", function(){
   startOne();
 });
 $("q-exit").addEventListener("click", function(){ if(kbResumeEligible()){ kbQuizActive = false; kbResumeClear(); } kbReturn = null; stopTimer(); questionStartedAt = null; show(quizMode === "one" ? "home" : "menu"); });
+/* v3.50: タイムアタックは途中で終了でき、終了した時点の回答分で結果を出す */
+function finishTimeAttack(){
+  if(quizMode !== "timeattack" || !kbQuizActive) return;
+  stopTimer(); questionStartedAt = null;
+  renderResult();
+}
+var kbTaFinishBtn = $("q-ta-finish");
+if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
 
 /* ===== みんなの質問・コメント（試作） =====
    問題ごとの公開質問欄の試作。共有できる保存先がまだないため、投稿は
@@ -18668,7 +18672,8 @@ function renderResult(){
     pct>=40 ? "間違えた選択肢こそ伸びしろです。戻る単元から復習を。" :
               "まずは解説の「戻る単元」に戻って、土台から固めましょう。";
   var timeEl = $("result-time");
-  if(timedSet && (quizMode === "timeattack" ? total === 10 : total >= 2)){
+  var taPartial = (quizMode === "timeattack" && total < 10); /* v3.50: 途中終了は記録・自己ベストの対象外 */
+  if(timedSet && (quizMode === "timeattack" ? total >= 1 : total >= 2)){
     var prev = null;
     for(var ti = timeRecords.length-1; ti >= 0; ti--){
       var tr = timeRecords[ti];
@@ -18679,10 +18684,10 @@ function renderResult(){
     var isBest = sessionIsBest;
     if(!sessionTimeRecorded){
       sessionTimeRecorded = true;
-      isBest = sessionIsBest = (quizMode === "timeattack") && (!prevBest || sessionTimeSec < prevBest.totalSec);
+      isBest = sessionIsBest = !taPartial && (quizMode === "timeattack") && (!prevBest || sessionTimeSec < prevBest.totalSec);
       if(isBest) timeAttackBestRec = {date:dateKey(new Date()), totalSec:Math.round(sessionTimeSec*10)/10,
         avgSec:Math.round(sessionTimeSec/10*10)/10, label:qLabel, mode:"timeattack", correct:correct};
-      timeRecords.push({date:dateKey(new Date()), totalSec:Math.round(sessionTimeSec*10)/10,
+      if(!taPartial) timeRecords.push({date:dateKey(new Date()), totalSec:Math.round(sessionTimeSec*10)/10,
         avgSec:Math.round(sessionTimeSec/total*10)/10, label:qLabel,
         mode:(quizMode === "timeattack" ? "timeattack" : "timed"), correct:correct, n:total});
       timeRecords = timeRecords.slice(-20);
@@ -18697,12 +18702,13 @@ function renderResult(){
       else if(Math.round(sessionTimeSec*10) === Math.round(prevBest.totalSec*10)) bestText = "自己ベストと同タイムでした。";
       else bestText = "自己ベスト " + fmtSec(prevBest.totalSec) + " まであと" + fmtSec(sessionTimeSec - prevBest.totalSec) + "です。";
       timeEl.innerHTML = "⏱ タイムアタック：" + fmtSec(sessionTimeSec) +
-        "（" + correct + "/10問正解・1問あたり平均 " + (Math.round(sessionTimeSec/10*10)/10) + "秒）<br>" +
-        esc(bestText) + (isBest ? '<br><span class="best-badge">' + (prevBest ? "自己ベスト更新！" : "自己ベスト記録！") + '</span>' : "");
+        "（" + correct + "/" + total + "問正解・1問あたり平均 " + (Math.round(sessionTimeSec/total*10)/10) + "秒）<br>" +
+        (taPartial ? "途中で終了したため、自己ベストには記録されません。"
+          : esc(bestText) + (isBest ? '<br><span class="best-badge">' + (prevBest ? "自己ベスト更新！" : "自己ベスト記録！") + '</span>' : ""));
       if(isBest) setTimeout(function(){ celebrateCorrect(timeEl); }, 250);
     } else {
       timeEl.textContent = total + "問の解答時間：" + fmtSec(sessionTimeSec) +
-        "（1問あたり平均 " + (Math.round(sessionTimeSec/total*10)/10) + "秒）・" +
+        "（平均 " + (Math.round(sessionTimeSec/total*10)/10) + "秒）・" +
         timeDiffText(sessionTimeSec, prev);
     }
   } else {

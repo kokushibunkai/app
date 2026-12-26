@@ -1,4 +1,4 @@
-/* 国試分解 Service Worker（本体 v3.49 / オフライン対応・読み込み高速化）
+/* 国試分解 Service Worker（本体 v3.50 / オフライン対応・読み込み高速化）
    役割は1つだけ：この版のページ（HTML）を「キャッシュ優先＋裏で更新」で返し、
    一度開いた端末では、次から電波が悪くても・オフラインでもすぐ開けるようにする。
    裏で取得した新しい版はキャッシュに入れ替わり、版数チェック（version.json照合）と
@@ -11,7 +11,7 @@
    - version.json は扱わない（版数チェックは従来どおりネットワークで判定され、更新バナーと競合しない）。
    - 受け口（script.google.com）など他ドメインの通信には一切干渉しない。
    - 他版のフォルダ（/ce/・/st/ など）には干渉しない。 */
-var CACHE_NAME = "kb-main-v3.49";
+var CACHE_NAME = "kb-main-v3.50";
 var FIG_CACHE_NAME = "kb-fig-v1"; /* 図の保存場所（全版共通・版が上がっても消さない） */
 var CACHE_PREFIX = "kb-main-";
 var INDEX_KEY = self.registration.scope;
