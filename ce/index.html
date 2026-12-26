@@ -4412,7 +4412,8 @@ var FIGURES = {
   "ce-39p-80":{src:"fig/ce-39p-80.jpg",alt:"図：力学的エネルギー保存則"},
   "ce-39p-86":{src:"fig/ce-39p-86.jpg",alt:"図：生体磁場の強さの比較"},
   "ce-39p-88":{src:"fig/ce-39p-88.jpg",alt:"図：毛細血管の濾過圧（スターリングの仮説）"}
-}; // 図問題190問の図を公式問題PDFから切り抜いて収録
+}
+var NO_SHUFFLE = {"ce-32a-53":1,"ce-32a-55":1,"ce-32p-53":1,"ce-32p-56":1,"ce-33a-44":1,"ce-33a-48":1,"ce-34p-46":1,"ce-36a-54":1,"ce-36a-58":1,"ce-36p-52":1,"ce-36p-54":1,"ce-37a-55":1,"ce-39a-83":1,"ce-39p-49":1};; // 図問題190問の図を公式問題PDFから切り抜いて収録
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
@@ -5251,7 +5252,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev32";
+var KB_APP_VERSION = "cev33";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -6469,7 +6470,7 @@ updateBookmarkMenuRow();
 function renderQuestion(){
   var q = queue[qIndex];
   selected = {}; checked = false;
-  currentChoices = shuffle(q[5]);
+  currentChoices = NO_SHUFFLE[q[0]] ? q[5].slice() : shuffle(q[5]);
   $("q-set-label").textContent = qLabel;
   $("q-exit").textContent = quizMode === "one" ? "✕ スキップしてホームへ" : "← やめる";
   var kbBk = $("q-back-kb");
