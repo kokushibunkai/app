@@ -202,10 +202,10 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .menu-grid .set-row{margin-top:0; display:grid; grid-template-columns:38px minmax(0,1fr); grid-template-areas:"icon title" "icon desc"; column-gap:8px; row-gap:2px; align-items:center; align-content:center; padding:12px; position:relative; height:100%}
 .menu-grid .set-row .n{grid-area:icon; width:38px; height:38px; border-radius:11px; font-size:.88rem}
 .menu-grid .set-row h3{grid-area:title; font-size:.82rem; line-height:1.3; letter-spacing:-.02em; padding-right:12px; word-break:keep-all; overflow-wrap:anywhere; min-width:0}
-.menu-grid .set-row p{grid-area:desc; font-size:.76rem; line-height:1.45; min-width:0}
+.menu-grid .set-row p{grid-area:desc; font-size:.74rem; line-height:1.45; min-width:0}
 .menu-grid .set-row .arr{position:absolute; top:12px; right:12px; margin-left:0}
 .menu-grid .set-row>span:not(.n):not(.arr){display:contents}
-@media(max-width:385px){ .menu-grid .set-row{grid-template-columns:36px minmax(0,1fr); column-gap:7px; padding:11px} .menu-grid .set-row .n{width:36px; height:36px} .menu-grid .set-row h3{font-size:.74rem; letter-spacing:-.03em} }
+@media(max-width:385px){ .menu-grid .set-row{grid-template-columns:36px minmax(0,1fr); column-gap:7px; padding:11px} .menu-grid .set-row .n{width:36px; height:36px} .menu-grid .set-row h3{font-size:.74rem; letter-spacing:-.03em} .menu-grid .set-row p{font-size:.7rem} }
 
 /* quiz */
 .q-top{display:flex; align-items:center; gap:12px; margin-bottom:12px}
@@ -1093,7 +1093,7 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <p class="small" style="text-align:center;margin:16px 0 2px"><button type="button" class="footer-guide-link" id="btn-guide-footer">使い方・説明書</button></p>
-    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.46 beta（演習カードを横並びに戻す）</p>
+    <p class="small" style="text-align:center;opacity:.55;margin:16px 0 2px">国試分解 v3.47 beta（作り込み：文言・表示の総点検）</p>
   </section>
 
   <!-- ===== 演習メニュー ===== -->
@@ -1103,17 +1103,17 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="menu-grid">
     <button class="set-row" type="button" id="set-one">
       <span class="n" style="background:var(--teal)">1</span>
-      <span><h3>とりあえず&#8203;1問</h3><p id="set-one-note">全6300問から1問だけ</p></span>
+      <span><h3>とりあえず&#8203;1問</h3><p id="set-one-note">全6300問から1問</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-today">
       <span class="n" style="background:var(--accent)">5</span>
-      <span><h3>今日の5問</h3><p id="set-today-note">日替わりの5問セット</p></span>
+      <span><h3>今日の5問</h3><p id="set-today-note">日替わりの5問</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-random">
       <span class="n" id="set-random-count" style="background:var(--teal)">10</span>
-      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">時間配分チェックつき</p></span>
+      <span><h3 id="set-random-title">ランダム10問</h3><p id="set-random-note">時間配分つき</p></span>
       <span class="arr">›</span>
     </button>
     <button class="set-row" type="button" id="set-timeattack">
@@ -1129,7 +1129,7 @@ setTimeout(window.kbSplashStuck, 15000);
 
     <button class="set-row" type="button" id="set-bookmark">
       <span class="n" id="set-bookmark-count" style="background:#b03a5b">0</span>
-      <span><h3>後で見返す&#8203;リスト</h3><p id="set-bookmark-note">登録した問題を解き直す</p></span>
+      <span><h3>後で見返す&#8203;リスト</h3><p id="set-bookmark-note">登録分を解き直す</p></span>
       <span class="arr">›</span>
     </button>
 
@@ -1448,7 +1448,7 @@ setTimeout(window.kbSplashStuck, 15000);
         </a>
       </div>
       <p class="small" style="margin:10px 2px 0">※臨床工学技士（CE）・言語聴覚士（ST）の個別相談・ミーティングは現在対応していません。</p>
-      <p class="source">無料演習の続きは <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
+      <p class="source">特集記事や最新情報は <a href="https://note.com/kokushi_bunkai" target="_blank" rel="noopener">note「国試分解」</a> からどうぞ。プロフィールと学習記録はこの端末のこのページに保存されます。別の端末へ移すときは、設定の「別の端末へ引き継ぐ」から引き継ぎコードを発行してください（機種変更の前に発行しておくと安心です）。</p>
     </div>
   </section>
   <!-- ===== 国試分解単語帳 ===== -->
@@ -2567,7 +2567,7 @@ setTimeout(window.kbSplashStuck, 15000);
         <label class="field-lab" for="profile-name">ニックネーム</label>
         <input class="field-input" id="profile-name" type="text" autocomplete="off"
           placeholder="例：たろう" enterkeyhint="done">
-        <p class="small name-limit-note" id="profile-name-note" style="display:none;margin:6px 0 0">ニックネームは12文字までです</p>
+        <p class="small name-limit-note" id="profile-name-note" style="display:none;margin:6px 0 0">ニックネームは12文字までです。</p>
       </div>
       <div class="icon-field">
         <span class="field-lab" id="profile-icon-lab">アイコン</span>
@@ -2596,19 +2596,19 @@ setTimeout(window.kbSplashStuck, 15000);
 
     <span class="field-lab">表示設定</span>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer">
-      <span style="font-weight:700">とりあえず1問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「とりあえず1問」と、開いたときの1問がスキップされます</small></span>
+      <span style="font-weight:700">とりあえず1問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「とりあえず1問」と、開いたときの1問がスキップされます。</small></span>
       <input type="checkbox" id="set-show-one" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="とりあえず1問を表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">今日の5問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「今日の5問」が表示されなくなります（演習メニューの「今日の5問」からは解けます）</small></span>
+      <span style="font-weight:700">今日の5問を表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームの「今日の5問」が表示されなくなります（演習メニューの「今日の5問」からは解けます）。</small></span>
       <input type="checkbox" id="set-show-today" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="今日の5問を表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">みんなの質問・コメントを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、問題画面で答え合わせのあとに出る「みんなの質問・コメント」欄が表示されなくなります</small></span>
+      <span style="font-weight:700">みんなの質問・コメントを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、問題画面で答え合わせのあとに出る「みんなの質問・コメント」欄が表示されなくなります。</small></span>
       <input type="checkbox" id="set-show-comments" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="みんなの質問・コメントを表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです</small></span>
+      <span style="font-weight:700">がんばったランキングに参加する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オンにすると、解いた問題の種類数がニックネームと一緒にランキングに載ります。オフにするとランキングから自分の名前が消えます（見ることはできます）。他の人のがんばりを見て、モチベーションと継続につなげるためのランキングです。</small></span>
       <input type="checkbox" id="set-join-ranking" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="がんばったランキングに参加する">
     </label>
     <button class="btn ghost block" type="button" id="btn-guide-set" style="margin-top:10px">使い方・説明書を見る</button>
@@ -16708,7 +16708,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.46";
+var KB_APP_VERSION = "v3.47";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -16875,7 +16875,7 @@ function renderProfileBars(){
     }else{
       av.textContent = "KB"; av.className = "avatar unset"; av.style.background = "";
       nm.textContent = "プロフィール未設定";
-      sub.textContent = "ニックネームと区分（PT／OT／CE／ST）を設定できます。設定すると専門問題は自分の区分に合わせて出題されます";
+      sub.textContent = "ニックネームと区分（PT／OT／CE／ST）を設定できます。設定すると専門問題は自分の区分に合わせて出題されます。";
     }
     btn.innerHTML = KB_GEAR_SVG + "設定"; /* v12: 入口は歯車＋「設定」に統一 */
   });
@@ -17528,7 +17528,7 @@ function setRandomCount(n, skipSave){
   var titleEl = $("set-random-title"); if(titleEl) titleEl.textContent = "ランダム" + n + "問";
   var countEl = $("set-random-count"); if(countEl) countEl.textContent = n;
   var noteEl = $("set-random-note");
-  if(noteEl) noteEl.textContent = "時間配分チェックつき";
+  if(noteEl) noteEl.textContent = "時間配分つき";
   refreshFilterCount();
 }
 document.querySelectorAll("#count-seg button").forEach(function(b){
@@ -17581,9 +17581,9 @@ function updateProfileScopeUI(){
   var pool = profilePool();
   var one = $("home-one-note");
   if(one) one.textContent = "全" + pool.length + "問から1問出題。分解解説が見られます。";
-  var setOne = $("set-one-note"); if(setOne) setOne.textContent = "全" + pool.length + "問から1問だけ";
-  var setToday = $("set-today-note"); if(setToday) setToday.textContent = "日替わりの5問セット";
-  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "時間配分チェックつき";
+  var setOne = $("set-one-note"); if(setOne) setOne.textContent = "全" + pool.length + "問から1問";
+  var setToday = $("set-today-note"); if(setToday) setToday.textContent = "日替わりの5問";
+  var setRandom = $("set-random-note"); if(setRandom) setRandom.textContent = "時間配分つき";
   var setAll = $("set-all-note"); if(setAll) setAll.textContent = "収録" + pool.length + "問を解く";
   var setAllCount = $("set-all-count"); if(setAllCount) setAllCount.textContent = pool.length;
   document.querySelectorAll(".year-card").forEach(function(card){
@@ -18128,7 +18128,7 @@ function updateBookmarkMenuRow(){
   var n = bookmarkQuestions().length;
   var cnt = $("set-bookmark-count"); if(cnt) cnt.textContent = n;
   var note = $("set-bookmark-note");
-  if(note) note.textContent = n ? (n + "問を登録中") : "登録した問題を解き直す";
+  if(note) note.textContent = n ? (n + "問を登録中") : "登録分を解き直す";
 }
 function renderBookmarkList(){
   var box = $("bm-list");
