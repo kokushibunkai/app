@@ -449,7 +449,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
   background:var(--surface); border-top:1px solid var(--line);
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
 }
-.bottom-nav .inner{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:8px 10px}
+.bottom-nav .inner{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:8px 10px}
 .bottom-nav button{
   border:1px solid var(--line); background:var(--surface2); color:var(--ink); font-weight:700; font-size:.78rem;
   padding:7px 0 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:52px;
@@ -457,6 +457,13 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 }
 .bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button.on{background:var(--sel-bg); border-color:var(--accent); color:var(--accent); font-weight:900}
+/* シンプル過去問（v3.58）: カードの間隔だけ追加し、見た目は既存のカード類と共通 */
+.simple-card{margin-bottom:14px}
+/* 閲覧モードの判定欄は中立色（正解・不正解の色を使わない） */
+.verdict.view{display:block; background:var(--surface2); color:var(--ink)}
+/* 絞り込みの .seg は演習の年度セグと同じ折り返しピル形 */
+.simple-seg{flex-wrap:wrap}
+.simple-seg button{flex:0 0 auto; padding:9px 13px; border-radius:999px}
 /* v3.44: 大ボタン（過去問演習をはじめる）の中の小さい1行と、継続0日目の「今日からスタート」 */
 #btn-quick-start{flex-direction:column; gap:2px}
 .btn .quick-sub{display:block; font-size:.74rem; font-weight:700; opacity:.88}
@@ -1329,6 +1336,25 @@ setTimeout(window.kbSplashStuck, 15000);
         <button type="button" class="cmt-act" id="cmt-show">表示する</button>
       </div>
     </div>
+  </section>
+
+  <!-- ===== シンプル過去問 ===== -->
+  <section class="view" id="view-simple" aria-label="シンプル過去問">
+    <div class="sec-head"><h2>シンプル過去問</h2><span class="small" id="simple-count"></span></div>
+    <p class="small" style="margin:0 2px 12px">問題が上から順に流れます。解かなくても、「答え・解説を見る」で正解と解説が見られます。</p>
+    <div class="card kb-filter-card" style="margin-bottom:14px">
+      <p class="chip-label" style="margin-top:0">年度</p>
+      <div class="seg simple-seg" id="simple-year-seg" role="group" aria-label="年度"></div>
+      <p class="chip-label">分野</p>
+      <div class="seg simple-seg" id="simple-unit-seg" role="group" aria-label="分野"></div>
+      <div id="simple-sub-wrap" style="display:none">
+        <p class="chip-label">中項目</p>
+        <div class="seg simple-seg" id="simple-sub-seg" role="group" aria-label="中項目"></div>
+      </div>
+    </div>
+    <div id="simple-list"></div>
+    <button class="btn ghost block" type="button" id="simple-more" style="display:none">次の10問</button>
+    <p class="small" id="simple-progress" style="text-align:center;margin:10px 0 0"></p>
   </section>
 
   <!-- ===== 結果 ===== -->
@@ -2706,6 +2732,10 @@ setTimeout(window.kbSplashStuck, 15000);
     <button type="button" data-tab="home" class="on">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
       ホーム
+    </button>
+    <button type="button" data-tab="simple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+      過去問
     </button>
     <button type="button" data-tab="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -17022,7 +17052,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.57";
+var KB_APP_VERSION = "v3.58";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -17448,7 +17478,7 @@ function refreshHome(){
 }
 
 /* ビュー切替 */
-var VIEWS = ["home","menu","quiz","result","drill","report","word","muscle","bone","iquiz","bookmark","pro","pro-stairs","pro-qual","pro-links","pro-courses","pro-research","pro-knowhow","pro-fees","pro-bls","pro-rfe","guide","news","contact"];
+var VIEWS = ["home","menu","quiz","result","drill","report","word","muscle","bone","iquiz","bookmark","pro","pro-stairs","pro-qual","pro-links","pro-courses","pro-research","pro-knowhow","pro-fees","pro-bls","pro-rfe","guide","news","contact","simple"];
 var currentView = "home";
 /* ===== v12: ブラウザの戻る/進む対応（History API連動） ===== */
 var kbHistView = "home", kbPopNav = false, kbHistReplace = false;
@@ -17492,6 +17522,7 @@ function show(view){
   if(view==="bookmark"){ renderBookmarkList(); renderMemoList(); }
   if(view==="report"){ renderReport(); kbRankingLoad(); }
   if(view==="drill") enterDrill();
+  if(view==="simple") kbSimpleEnter();
   if(view==="word") renderWords();
   if(view==="muscle") renderMuscles();
   if(view==="bone") renderBones();
@@ -18888,6 +18919,284 @@ function finishTimeAttack(){
 }
 var kbTaFinishBtn = $("q-ta-finish");
 if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
+
+/* ===== シンプル過去問（v3.58） =====
+   明日へブログのような縦流れ表示。区分に応じたプールの問題を収録順に
+   カードで並べる。上部の絞り込みで年度（第○回）と分野（大項目・中項目）を
+   選ぶと、該当する問題だけが流れる（デフォルトはすべて）。
+   使い方は2通り。「答え合わせ」は選択肢を選んで押すと正解と選択肢ごとの
+   分解解説が開き、記録の付け方は通常の演習とまったく同じで、間違えた問題
+   リストや解いた数（ランキング）にもそのまま反映される。「答え・解説を見る」
+   は閲覧用で、解かなくても正解と解説が見られる代わりに学習記録には数えない。 */
+var KB_SIMPLE_PAGE = 10;
+var kbSimpleList = [];
+var kbSimpleShown = 0;
+var kbSimpleSig = null;
+var kbSimpleFilter = { year:"all", unit:"all", sub:"all" };
+function kbSimpleEnter(){
+  var sig = (profile ? (profile.role || "") : "") + ":" + QUESTIONS.length;
+  if(sig !== kbSimpleSig){
+    kbSimpleSig = sig;
+    kbSimpleFilter = { year:"all", unit:"all", sub:"all" };
+    kbSimpleBuild();
+  }
+}
+function kbSimpleBuild(){
+  var pool = profilePool(QUESTIONS);
+  kbSimpleBuildFilters(pool);
+  kbSimpleApply(pool);
+}
+function kbSimpleSeg(seg, items, current, onPick){
+  if(!seg) return;
+  seg.innerHTML = "";
+  items.forEach(function(it){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.t;
+    b.setAttribute("data-v", it.v);
+    if(it.v === current) b.className = "on";
+    b.addEventListener("click", function(){
+      seg.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
+      onPick(it.v);
+    });
+    seg.appendChild(b);
+  });
+}
+function kbSimpleBuildFilters(pool){
+  var years = [];
+  pool.forEach(function(q){ var y = String(q[1]); if(years.indexOf(y) < 0) years.push(y); });
+  years.sort(function(a, b){ return Number(b) - Number(a); });
+  if(kbSimpleFilter.year !== "all" && years.indexOf(kbSimpleFilter.year) < 0) kbSimpleFilter.year = "all";
+  kbSimpleSeg($("simple-year-seg"),
+    [{v:"all", t:"すべて"}].concat(years.map(function(y){ return {v:y, t:"第" + y + "回"}; })),
+    kbSimpleFilter.year,
+    function(v){ kbSimpleFilter.year = v; kbSimpleApply(); });
+  var units = [];
+  pool.forEach(function(q){ var u = qMajor(q); if(u && units.indexOf(u) < 0) units.push(u); });
+  if(kbSimpleFilter.unit !== "all" && units.indexOf(kbSimpleFilter.unit) < 0){ kbSimpleFilter.unit = "all"; kbSimpleFilter.sub = "all"; }
+  kbSimpleSeg($("simple-unit-seg"),
+    [{v:"all", t:"すべて"}].concat(units.map(function(u){ return {v:u, t:u}; })),
+    kbSimpleFilter.unit,
+    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleApply(); });
+  kbSimpleBuildSubs(pool);
+}
+function kbSimpleBuildSubs(pool){
+  var wrap = $("simple-sub-wrap"), seg = $("simple-sub-seg");
+  if(!wrap || !seg) return;
+  if(kbSimpleFilter.unit === "all"){ wrap.style.display = "none"; seg.innerHTML = ""; return; }
+  var subs = [];
+  pool.forEach(function(q){
+    if(qMajor(q) === kbSimpleFilter.unit){ var s2 = qSub(q); if(s2 && subs.indexOf(s2) < 0) subs.push(s2); }
+  });
+  if(kbSimpleFilter.sub !== "all" && subs.indexOf(kbSimpleFilter.sub) < 0) kbSimpleFilter.sub = "all";
+  wrap.style.display = "";
+  kbSimpleSeg(seg,
+    [{v:"all", t:"すべて"}].concat(subs.map(function(s2){ return {v:s2, t:s2}; })),
+    kbSimpleFilter.sub,
+    function(v){ kbSimpleFilter.sub = v; kbSimpleApply(); });
+}
+function kbSimpleApply(pool){
+  pool = pool || profilePool(QUESTIONS);
+  var f = kbSimpleFilter;
+  kbSimpleList = pool.filter(function(q){
+    if(f.year !== "all" && String(q[1]) !== f.year) return false;
+    if(f.unit !== "all" && qMajor(q) !== f.unit) return false;
+    if(f.sub !== "all" && qSub(q) !== f.sub) return false;
+    return true;
+  });
+  kbSimpleShown = 0;
+  var list = $("simple-list"); if(!list) return;
+  list.innerHTML = "";
+  kbSimpleMore();
+}
+function kbSimpleMore(){
+  var list = $("simple-list"); if(!list) return;
+  var end = Math.min(kbSimpleShown + KB_SIMPLE_PAGE, kbSimpleList.length);
+  for(var i = kbSimpleShown; i < end; i++) list.appendChild(kbSimpleCard(kbSimpleList[i]));
+  kbSimpleShown = end;
+  var cnt = $("simple-count"); if(cnt) cnt.textContent = "全" + kbSimpleList.length + "問";
+  var prog = $("simple-progress");
+  if(prog) prog.textContent = kbSimpleList.length ? (kbSimpleShown + "問まで表示しています（全" + kbSimpleList.length + "問）。") : "表示できる問題がありません。";
+  var more = $("simple-more"); if(more) more.style.display = kbSimpleShown < kbSimpleList.length ? "" : "none";
+}
+function kbSimpleStats(el, q){
+  if(!el) return;
+  var st = kbMyStats(q[0]);
+  if(!st.n){ el.textContent = "あなたの記録： 初挑戦（初めて解く問題）"; el.className = "q-mystats"; el.style.display = ""; return; }
+  el.textContent = "あなたの記録： " + st.n + "回解いて 正答率" + Math.round(st.c / st.n * 100) + "%" + (st.w ? " ・ 間違い" + st.w + "回" : " ・ 間違いなし");
+  el.className = "q-mystats" + (st.w ? " weak" : "");
+  el.style.display = "";
+}
+function kbSimpleCard(q){
+  var state = { selected:{}, checked:false, viewed:false, choices: (isNumberOnlyChoices(q) || NO_SHUFFLE[q[0]]) ? q[5].slice() : shuffle(q[5]) };
+  var card = document.createElement("div");
+  card.className = "card simple-card";
+  var meta = document.createElement("div");
+  meta.className = "q-meta";
+  meta.innerHTML = '<span class=\"tag\">'+esc(qCodeLabel(q))+'</span>' +
+    '<span class=\"tag\">'+esc(qMajor(q))+'</span>' +
+    '<span class=\"tag\">'+esc(qSub(q))+'</span>' +
+    '<span class=\"tag\">'+esc(q[3])+'</span>' +
+    (correctCount(q)>1 ? '<span class=\"tag accent\">2つ選べ</span>' : '') +
+    (qIsJicchi(q) ? '<span class=\"tag accent\">実地問題（3点）</span>' : '');
+  card.appendChild(meta);
+  var stats = document.createElement("div");
+  kbSimpleStats(stats, q);
+  card.appendChild(stats);
+  var textEl = document.createElement("p");
+  textEl.className = "q-text";
+  textEl.textContent = q[4];
+  
+  card.appendChild(textEl);
+  var fig = FIGURES[q[0]];
+  if(fig){
+    var f = document.createElement("figure");
+    f.className = "q-figure";
+    var img = document.createElement("img");
+    img.src = fig.src; img.alt = fig.alt;
+    f.appendChild(img);
+    card.appendChild(f);
+  }
+  if(q[9]){
+    var note = document.createElement("p");
+    note.className = "q-note";
+    note.textContent = q[9];
+    card.appendChild(note);
+  }
+  var hint = document.createElement("p");
+  hint.className = "q-hint";
+  hint.textContent = correctCount(q)>1 ? "当てはまるものを2つ選んでください。" : "当てはまるものを1つ選んでください。";
+  card.appendChild(hint);
+  var box = document.createElement("div");
+  box.className = "choices";
+  var letters = ["A","B","C","D","E"];
+  var checkBtn = document.createElement("button");
+  state.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice"; b.setAttribute("aria-pressed","false");
+    b.innerHTML = '<span class="letter">'+letters[i]+'</span>' +
+      '<span class="c-body"><span class="c-text">'+esc(c[0])+'</span>' +
+      '<span class="c-reason">'+esc(c[2])+'</span></span>' +
+      '<span class="c-mark"></span>';
+    b.addEventListener("click", function(){ kbSimpleToggle(state, q, i, b, checkBtn); });
+    box.appendChild(b);
+  });
+  card.appendChild(box);
+  var verdict = document.createElement("div");
+  verdict.className = "verdict";
+  card.appendChild(verdict);
+  var own = document.createElement("p");
+  own.className = "small simple-own";
+  own.style.display = "none"; own.style.margin = "8px 2px 0";
+  card.appendChild(own);
+  var bunkai = document.createElement("div");
+  bunkai.className = "bunkai";
+  bunkai.innerHTML = '<h3>選択肢分解</h3>' +
+    '<div class="b-row"><div class="b-lab">戻る単元</div><div class="b-val kb-b-back"></div></div>' +
+    '<div class="b-row"><div class="b-lab">絞る範囲</div><div class="b-val kb-b-narrow"></div></div>' +
+    '<div class="b-row"><div class="b-lab">派生知識</div><div class="b-val kb-b-derive"></div></div>' +
+    '<div class="b-row"><div class="b-lab">キーワード</div><div class="b-val kb-b-keys"></div></div>';
+  card.appendChild(bunkai);
+  var actions = document.createElement("div");
+  actions.className = "q-actions";
+  checkBtn.type = "button";
+  checkBtn.className = "btn accent block simple-check";
+  checkBtn.textContent = "答え合わせ";
+  checkBtn.disabled = true;
+  checkBtn.addEventListener("click", function(){ kbSimpleCheck(state, q, card); });
+  actions.appendChild(checkBtn);
+  var viewBtn = document.createElement("button");
+  viewBtn.type = "button";
+  viewBtn.className = "btn ghost block simple-view";
+  viewBtn.textContent = "答え・解説を見る";
+  viewBtn.addEventListener("click", function(){ kbSimpleView(state, q, card); });
+  actions.appendChild(viewBtn);
+  card.appendChild(actions);
+  return card;
+}
+function kbSimpleToggle(state, q, i, btn, checkBtn){
+  if(state.checked || state.viewed) return;
+  if(correctCount(q) === 1){
+    state.selected = {}; state.selected[i] = true;
+    var btns = btn.parentNode.children;
+    for(var j = 0; j < btns.length; j++){
+      btns[j].classList.toggle("sel", j === i);
+      btns[j].setAttribute("aria-pressed", j === i ? "true" : "false");
+    }
+  } else {
+    if(state.selected[i]){ delete state.selected[i]; btn.classList.remove("sel"); btn.setAttribute("aria-pressed","false"); }
+    else { state.selected[i] = true; btn.classList.add("sel"); btn.setAttribute("aria-pressed","true"); }
+  }
+  checkBtn.disabled = Object.keys(state.selected).length === 0;
+}
+/* 正解ハイライトと選択肢ごとの分解解説を開く共通処理。
+   答え合わせ（記録あり）と閲覧（記録なし）で見た目をそろえるため共用する。 */
+function kbSimpleReveal(state, q, card){
+  var isExcluded = !!EXCLUDED[q[0]];
+  var choices = state.choices;
+  var ok = isExcluded ? true : choices.every(function(c, i){ return !!c[1] === !!state.selected[i]; });
+  var burstTarget = null;
+  card.querySelectorAll(".choice").forEach(function(el, i){
+    var c = choices[i];
+    el.classList.add("revealed");
+    el.disabled = true;
+    var mark = el.querySelector(".c-mark");
+    if(isExcluded){ mark.textContent = "－"; mark.style.color = "var(--sub)"; }
+    else if(c[1]){ el.classList.add("correct"); if(ok){ el.classList.add("just-correct"); if(!burstTarget) burstTarget = el; } mark.textContent = "○"; }
+    else if(state.selected[i]){ el.classList.add("wrongpick"); mark.textContent = "×"; }
+    else { mark.textContent = "×"; mark.style.color = "var(--sub)"; }
+  });
+  var answers = q[5].filter(function(c){ return c[1]; }).map(function(c){ return c[0]; }).join(" ／ ");
+  card.querySelector(".kb-b-back").textContent = q[6];
+  card.querySelector(".kb-b-narrow").textContent = q[7];
+  card.querySelector(".kb-b-derive").textContent = q[8];
+  card.querySelector(".kb-b-keys").innerHTML = qKeywords(q).map(function(k){ return '<span class="kw">'+esc(k)+"</span>"; }).join("");
+  card.querySelector(".bunkai").classList.add("on");
+  return { ok: ok, isExcluded: isExcluded, answers: answers, burstTarget: burstTarget };
+}
+function kbSimpleHideActions(card){
+  var checkBtn = card.querySelector(".simple-check");
+  if(checkBtn) checkBtn.style.display = "none";
+  var viewBtn = card.querySelector(".simple-view");
+  if(viewBtn) viewBtn.style.display = "none";
+}
+/* 閲覧モード: 解かなくても正解と解説が見られる。学習記録には数えない。 */
+function kbSimpleView(state, q, card){
+  if(state.checked || state.viewed) return;
+  state.viewed = true;
+  var r = kbSimpleReveal(state, q, card);
+  var v = card.querySelector(".verdict");
+  v.className = "verdict view";
+  v.innerHTML = r.isExcluded ? '採点除外問題です<small>公式に正解が設定されていないため、どの選択肢でも正解として扱います</small>' : "正解は「" + esc(r.answers) + "」";
+  kbSimpleHideActions(card);
+}
+function kbSimpleCheck(state, q, card){
+  if(state.checked || state.viewed) return;
+  state.checked = true;
+  var r = kbSimpleReveal(state, q, card);
+  var ok = r.ok, isExcluded = r.isExcluded;
+  var v = card.querySelector(".verdict");
+  v.className = "verdict " + (ok ? "good" : "bad");
+  v.innerHTML = isExcluded ? '<span class="v-mark" aria-hidden="true">○</span>採点除外問題です<small>公式に正解が設定されていないため、どの選択肢でも正解として扱います</small>' : ((ok ? '<span class="v-mark" aria-hidden="true">○</span>正解！' : "不正解") + "<small>正解は「" + esc(r.answers) + "」</small>");
+  if(ok && r.burstTarget) celebrateCorrect(r.burstTarget);
+  var prior = studyHistory.filter(function(h){ return h.code === q[0]; });
+  var ownTotal = prior.length + 1;
+  var ownCorrect = prior.filter(function(h){ return h.correct; }).length + (ok ? 1 : 0);
+  var ownEl = card.querySelector(".simple-own");
+  ownEl.style.display = "";
+  ownEl.textContent = prior.length === 0
+    ? "この問題は初挑戦です（自分の正答率 " + Math.round(ownCorrect/ownTotal*100) + "%・" + ownTotal + "回中" + ownCorrect + "回正解）"
+    : "この問題の自分の正答率：" + Math.round(ownCorrect/ownTotal*100) + "%（" + ownTotal + "回中" + ownCorrect + "回正解）";
+  studyHistory.push({code:q[0], year:q[1], unit:qMajor(q), sub:qSub(q), correct:ok, date:dateKey(new Date())});
+  lastResult[q[0]] = ok;
+  markStudiedToday();
+  saveState();
+  kbRankingOnAnswer(prior.length === 0);
+  kbSimpleHideActions(card);
+  kbSimpleStats(card.querySelector(".q-mystats"), q);
+}
+var kbSimpleMoreBtn = $("simple-more");
+if(kbSimpleMoreBtn) kbSimpleMoreBtn.addEventListener("click", kbSimpleMore);
 
 /* ===== みんなの質問・コメント（試作） =====
    問題ごとの公開質問欄の試作。共有できる保存先がまだないため、投稿は
