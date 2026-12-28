@@ -278,9 +278,19 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .op-msg-text{width:100%; box-sizing:border-box; padding:8px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; background:var(--surface); color:var(--ink)}
 .tax-row:disabled{opacity:.45; cursor:not-allowed}
 /* stv4: 演習の大項目カードを本体と同じ .f-cards グリッドにする（広い画面では3列） */
-.f-cards{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
-@media(max-width:560px){ .f-cards{grid-template-columns:1fr} }
+.f-cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px}
 .f-cards > .f-wide{grid-column:1/-1}
+/* v3.62: スマホでも2列に統一（v3.38で決めた形。広い画面は下の3列のまま）。
+   2列では幅が狭いため、カード内の余白・バッジ・文字を3列時と同じ寸法に詰める */
+@media(max-width:899px){
+  .f-cards > .tax-row{min-width:0; padding:6px 10px; gap:8px}
+  .f-cards .tax-row .t-num{min-width:36px; font-size:.66rem; padding:3px 3px}
+  .f-cards .tax-row .t-name{font-size:.88rem}
+  .f-cards .tax-row .t-sub{font-size:.7rem}
+  .f-cards .tax-row .t-check{width:20px; height:20px; font-size:.7rem}
+  .f-cards .tax-row .t-prog{gap:6px; margin-top:2px}
+  .f-cards .tax-row .t-prog-num{font-size:.68rem; min-width:0; overflow:hidden; text-overflow:ellipsis}
+}
 @media(min-width:900px){
   .f-cards{grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
   .f-cards > .tax-row{min-width:0; padding:6px 10px; gap:8px}
@@ -355,6 +365,18 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .simple-seg button{flex:0 0 auto; padding:5px 13px; border-radius:999px}
 .simple-unit-toggle{display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:0; padding:0; margin-top:6px; font-size:.78rem; font-weight:900; color:var(--sub); text-align:left; cursor:pointer}
 .simple-unit-arrow{font-size:.85rem}
+/* v3.62: 過去問タブの絞り込みをコンパクトに（ピル・文字・余白を小さくし、問題が早く見える形に）。
+   対象は #view-simple 内だけ（演習の絞り込みカードには効かせない） */
+#view-simple .kb-filter-card{padding:6px 10px}
+#view-simple .kb-filter-card .chip-label{font-size:.72rem; margin-top:3px}
+#view-simple .kb-filter-card .chip-label:first-child{margin-top:0}
+#view-simple .simple-seg{padding:2px 3px; gap:3px}
+#view-simple .simple-seg button{padding:3px 9px; font-size:.82rem}
+#view-simple .simple-unit-toggle{margin-top:4px; font-size:.74rem}
+/* v3.62: 種別は区分（左）と午前・午後（右）の横並び2グループに分け、間に仕切りを入れる */
+.simple-kind-row{display:flex; align-items:stretch; gap:8px}
+.simple-kind-group{flex:1 1 0; min-width:0}
+.simple-kind-sep{flex:0 0 1px; background:var(--line); margin:5px 0 3px}
 /* v3.44: 大ボタン（過去問演習をはじめる）の中の小さい1行と、継続0日目の「今日からスタート」 */
 #btn-quick-start, #btn-quick-kakomon{flex-direction:column; gap:2px}
 .btn .quick-sub{display:block; font-size:.74rem; font-weight:700; opacity:.88}
@@ -942,13 +964,22 @@ setTimeout(window.kbSplashStuck, 15000);
   <!-- ===== シンプル過去問 ===== -->
   <section class="view" id="view-simple" aria-label="シンプル過去問">
     <div class="sec-head"><h2>シンプル過去問</h2><span class="small" id="simple-count"></span></div>
-    <p class="small" style="margin:0 2px 12px">問題が上から順に流れます。解かなくても、「答え・解説を見る」で正解と解説が見られます。</p>
-    <div class="card kb-filter-card" style="margin-bottom:14px">
+    <p class="small" style="margin:0 2px 8px">問題が上から順に流れます。解かなくても、「答え・解説を見る」で正解と解説が見られます。</p>
+    <div class="card kb-filter-card" style="margin-bottom:10px">
       <p class="chip-label" style="margin-top:0">年度</p>
       <div class="seg simple-seg" id="simple-year-seg" role="group" aria-label="年度"></div>
       <div id="simple-kind-wrap" style="display:none">
-        <p class="chip-label">種別</p>
-        <div class="seg simple-seg" id="simple-kind-seg" role="group" aria-label="種別"></div>
+        <div class="simple-kind-row">
+          <div class="simple-kind-group" id="simple-kind-group">
+            <p class="chip-label">種別</p>
+            <div class="seg simple-seg" id="simple-kind-seg" role="group" aria-label="種別"></div>
+          </div>
+          <div class="simple-kind-sep" id="simple-kind-sep" aria-hidden="true"></div>
+          <div class="simple-kind-group" id="simple-ampm-group">
+            <p class="chip-label">午前・午後</p>
+            <div class="seg simple-seg" id="simple-ampm-seg" role="group" aria-label="午前・午後"></div>
+          </div>
+        </div>
       </div>
       <button type="button" class="simple-unit-toggle" id="simple-unit-toggle" aria-expanded="false"><span>項目：<span id="simple-unit-current">すべて</span></span><span class="simple-unit-arrow" id="simple-unit-arrow">▾</span></button>
       <div id="simple-unit-wrap" style="display:none">
@@ -2230,7 +2261,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv35";
+var KB_APP_VERSION = "stv36";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -3746,19 +3777,20 @@ if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
    分解解説が開き、記録の付け方は通常の演習とまったく同じで、間違えた問題
    リストや解いた数（ランキング）にもそのまま反映される。「答え・解説を見る」
    は閲覧用で、解かなくても正解と解説が見られる代わりに学習記録には数えない。
-   絞り込みには種別（共通／専門／実地／午前／午後）もあり、実地は専門の部分集合として扱う。
+   絞り込みには種別（共通／専門／実地）と午前・午後もあり、両方を組み合わせて
+   絞れる（例：午前×共通）。実地は専門の部分集合として扱う。
    選択肢はシャッフルせず原題の並びのまま出し、選んだ分は全件表示する。
    全件表示のまま軽くするため、先頭の数問だけ先に本体まで描き、残りは軽い枠
    （タグと問題文だけ）を置いて、画面に近づいたら本体に差し替える。追加の
    操作は不要で、スクロールすれば選んだ分は全部見られる。 */
 var kbSimpleList = [];
 var kbSimpleSig = null;
-var kbSimpleFilter = { year:"all", kind:"all", unit:"all", sub:"all" };
+var kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
 function kbSimpleEnter(){
   var sig = (profile ? (profile.role || "") : "") + ":" + QUESTIONS.length;
   if(sig !== kbSimpleSig){
     kbSimpleSig = sig;
-    kbSimpleFilter = { year:"all", kind:"all", unit:"all", sub:"all" };
+    kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
     kbSimpleUnitToggle(false);
     kbSimpleBuild();
   }
@@ -3801,20 +3833,34 @@ function kbSimpleBuildFilters(pool){
     var ap = kbSimpleAmPm(q); if(ap === "am") hasAm = true; else if(ap === "pm") hasPm = true;
   });
   var kindWrap = $("simple-kind-wrap");
-  if((hasCommon && hasSpecial) || (hasAm && hasPm)){
+  var showKind = hasCommon && hasSpecial, showAmPm = hasAm && hasPm;
+  if(showKind || showAmPm){
     if(kindWrap) kindWrap.style.display = "";
-    var kindItems = [{v:"all", t:"すべて"}];
-    if(hasCommon && hasSpecial){
-      kindItems.push({v:"common", t:"共通"}, {v:"special", t:"専門"});
+    var kindGroup = $("simple-kind-group"), ampmGroup = $("simple-ampm-group"), kindSep = $("simple-kind-sep");
+    if(kindGroup) kindGroup.style.display = showKind ? "" : "none";
+    if(ampmGroup) ampmGroup.style.display = showAmPm ? "" : "none";
+    if(kindSep) kindSep.style.display = (showKind && showAmPm) ? "" : "none";
+    if(showKind){
+      var kindItems = [{v:"all", t:"すべて"}, {v:"common", t:"共通"}, {v:"special", t:"専門"}];
       if(hasJicchi) kindItems.push({v:"jicchi", t:"実地"});
+      if(kbSimpleFilter.kind !== "all" && !kindItems.some(function(it){ return it.v === kbSimpleFilter.kind; })) kbSimpleFilter.kind = "all";
+      kbSimpleSeg($("simple-kind-seg"), kindItems, kbSimpleFilter.kind,
+        function(v){ kbSimpleFilter.kind = v; kbSimpleApply(); });
+    } else {
+      kbSimpleFilter.kind = "all";
     }
-    if(hasAm && hasPm){ kindItems.push({v:"am", t:"午前"}, {v:"pm", t:"午後"}); }
-    if(kbSimpleFilter.kind !== "all" && !kindItems.some(function(it){ return it.v === kbSimpleFilter.kind; })) kbSimpleFilter.kind = "all";
-    kbSimpleSeg($("simple-kind-seg"), kindItems, kbSimpleFilter.kind,
-      function(v){ kbSimpleFilter.kind = v; kbSimpleApply(); });
+    if(showAmPm){
+      var ampmItems = [{v:"all", t:"すべて"}, {v:"am", t:"午前"}, {v:"pm", t:"午後"}];
+      if(kbSimpleFilter.ampm !== "all" && !ampmItems.some(function(it){ return it.v === kbSimpleFilter.ampm; })) kbSimpleFilter.ampm = "all";
+      kbSimpleSeg($("simple-ampm-seg"), ampmItems, kbSimpleFilter.ampm,
+        function(v){ kbSimpleFilter.ampm = v; kbSimpleApply(); });
+    } else {
+      kbSimpleFilter.ampm = "all";
+    }
   } else {
     if(kindWrap) kindWrap.style.display = "none";
     kbSimpleFilter.kind = "all";
+    kbSimpleFilter.ampm = "all";
   }
   var units = [];
   pool.forEach(function(q){ var u = qMajor(q); if(u && units.indexOf(u) < 0) units.push(u); });
@@ -3874,8 +3920,8 @@ function kbSimpleApply(pool){
     if(f.kind === "common" && kbSimpleKind(q) !== "common") return false;
     if(f.kind === "special" && kbSimpleKind(q) === "common") return false;
     if(f.kind === "jicchi" && kbSimpleKind(q) !== "jicchi") return false;
-    if(f.kind === "am" && kbSimpleAmPm(q) !== "am") return false;
-    if(f.kind === "pm" && kbSimpleAmPm(q) !== "pm") return false;
+    if(f.ampm === "am" && kbSimpleAmPm(q) !== "am") return false;
+    if(f.ampm === "pm" && kbSimpleAmPm(q) !== "pm") return false;
     if(f.unit !== "all" && qMajor(q) !== f.unit) return false;
     if(f.sub !== "all" && qSub(q) !== f.sub) return false;
     return true;
