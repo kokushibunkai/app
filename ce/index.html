@@ -377,6 +377,13 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .simple-kind-row{display:flex; align-items:stretch; gap:8px}
 .simple-kind-group{flex:1 1 0; min-width:0}
 .simple-kind-sep{flex:0 0 1px; background:var(--line); margin:5px 0 3px}
+/* v3.63: 種別グループ（ピル4つ）に幅を広めに配り、種別行のピルだけ
+   文字と左右余白を小さくして、「実地」「午後」が下に落ちる折り返しを防ぐ */
+#simple-kind-group{flex:4 1 0}
+#simple-ampm-group{flex:3 1 0}
+#view-simple .simple-kind-row{gap:6px}
+#view-simple .simple-kind-row .simple-seg{gap:2px}
+#view-simple .simple-kind-row .simple-seg button{padding-left:6px; padding-right:6px; font-size:.78rem}
 /* v3.44: 大ボタン（過去問演習をはじめる）の中の小さい1行と、継続0日目の「今日からスタート」 */
 #btn-quick-start, #btn-quick-kakomon{flex-direction:column; gap:2px}
 .btn .quick-sub{display:block; font-size:.74rem; font-weight:700; opacity:.88}
@@ -537,6 +544,44 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 #kb-iab-main{font-size:14px; font-weight:700; line-height:1.5}
 #kb-iab-hint{font-size:12px; color:var(--sub); line-height:1.5; margin-top:2px}
 #kb-iab-close{position:absolute; top:4px; right:6px; width:34px; height:34px; border:none; background:transparent; color:var(--ink); font-size:16px; cursor:pointer}
+/* v3.63: 文字まわりの上下余白と行間を全体的にもう一段詰める（余白圧縮の第4段）。
+   行間（変更前→変更後）: p 1.55→1.45 / .q-text 1.5→1.42 / .choice 1.45→1.42 /
+   .choice .c-reason 1.5→1.42 / .bunkai .b-val 1.55→1.45 / .q-note 1.5→1.42 /
+   .review-row .r-t 1.5→1.42 / .tax-head 1.5→1.4 / .tax-row .t-name 1.4→1.32 /
+   .drill-q 1.55→1.45 / .drill-explain 1.55→1.45 / .drill-card p 1.5→1.42 /
+   .source 1.6→1.5 / .iq-note 1.55→1.45 / .kb-illust-note 1.55→1.45 /
+   .install-card p 1.55→1.45 / .install-step ol 1.6→1.5 / .celebrate-card p 1.6→1.5 /
+   .sheet-card .lead 1.6→1.5 / a.split-half p 1.55→1.45 /
+   #home-sec-year .year-card p 1.55→1.45 / .menu-grid .set-row p 1.45→1.4 /
+   #kb-iab-main・#kb-iab-hint 1.5→1.42 / body は既定→1.45 に固定。
+   上下余白: .card 10px→8px / .verdict 8px→6px / .choice 7px→6px */
+body{line-height:1.45}
+p{line-height:1.45}
+.q-text{line-height:1.42}
+.choice{line-height:1.42; padding-top:6px; padding-bottom:6px}
+.choice .c-reason{line-height:1.42}
+.bunkai .b-val{line-height:1.45}
+.q-note{line-height:1.42}
+.review-row .r-t{line-height:1.42}
+.tax-head{line-height:1.4}
+.tax-row .t-name{line-height:1.32}
+.drill-q{line-height:1.45}
+.drill-explain{line-height:1.45}
+.drill-card p{line-height:1.42}
+.source{line-height:1.5}
+.iq-note{line-height:1.45}
+.kb-illust-note{line-height:1.45}
+.install-card p{line-height:1.45}
+.install-step ol{line-height:1.5}
+.celebrate-card p{line-height:1.5}
+.sheet-card .lead{line-height:1.5}
+a.split-half p{line-height:1.45}
+#home-sec-year .year-card p{line-height:1.45}
+.menu-grid .set-row p{line-height:1.4}
+.card{padding-top:8px; padding-bottom:8px}
+.verdict{padding-top:6px; padding-bottom:6px}
+#kb-iab-main{line-height:1.42}
+#kb-iab-hint{line-height:1.42}
 </style>
 
 <style>
@@ -845,6 +890,8 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="sec">
       <div class="sec-head"><h2>出題基準の項目・年度で絞る</h2><span class="small">令和8年版 ・ 全9科目</span></div>
       <div class="card kb-filter-card">
+        <button type="button" class="simple-unit-toggle" id="year-toggle" aria-expanded="false" style="margin-top:0"><span>年度：<span id="year-current">すべて</span></span><span class="simple-unit-arrow" id="year-arrow">▾</span></button>
+        <div id="year-wrap" style="display:none">
         <div class="seg" id="year-seg" role="group" aria-label="年度">
           <button type="button" data-y="all" class="on">すべて</button>
           <button type="button" data-y="39">第39回</button>
@@ -855,6 +902,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <button type="button" data-y="34">第34回</button>
           <button type="button" data-y="33">第33回</button>
           <button type="button" data-y="32">第32回</button>
+        </div>
         </div>
         <p class="chip-label">大分類（9科目）</p>
         <div class="chips" id="unit-chips"></div>
@@ -961,10 +1009,12 @@ setTimeout(window.kbSplashStuck, 15000);
   <!-- ===== シンプル過去問 ===== -->
   <section class="view" id="view-simple" aria-label="シンプル過去問">
     <div class="sec-head"><h2>シンプル過去問</h2><span class="small" id="simple-count"></span></div>
-    <p class="small" style="margin:0 2px 8px">問題が上から順に流れます。解かなくても、「答え・解説を見る」で正解と解説が見られます。</p>
+    <p class="small" style="margin:0 2px 8px">「答え・解説を見る」で正解と解説が見られます。</p>
     <div class="card kb-filter-card" style="margin-bottom:10px">
-      <p class="chip-label" style="margin-top:0">年度</p>
-      <div class="seg simple-seg" id="simple-year-seg" role="group" aria-label="年度"></div>
+      <button type="button" class="simple-unit-toggle" id="simple-year-toggle" aria-expanded="false" style="margin-top:0"><span>年度：<span id="simple-year-current">すべて</span></span><span class="simple-unit-arrow" id="simple-year-arrow">▾</span></button>
+      <div id="simple-year-wrap" style="display:none">
+        <div class="seg simple-seg" id="simple-year-seg" role="group" aria-label="年度"></div>
+      </div>
       <div id="simple-kind-wrap" style="display:none">
         <div class="simple-kind-row">
           <div class="simple-kind-group" id="simple-kind-group">
@@ -5342,7 +5392,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev40";
+var KB_APP_VERSION = "cev41";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5994,6 +6044,23 @@ var chipsBox = $("unit-chips");
 document.querySelectorAll("#year-seg button").forEach(function(b){
   b.addEventListener("click", function(){ setFilter(b.getAttribute("data-y"), filterUnit, filterSub); });
 });
+/* v3.63: 演習の年度もアコーディオン式に（普段は選んでいる年度を1行で表示）。
+   年度は従来どおり単一選択。表示の同期は setFilter から呼ぶ */
+function kbYearSync(){
+  var cur = $("year-current");
+  if(!cur) return;
+  cur.textContent = filterYear === "all" ? "すべて" : "第" + filterYear + "回";
+}
+function kbYearToggle(force){
+  var wrap = $("year-wrap"), btn = $("year-toggle"), arrow = $("year-arrow");
+  if(!wrap || !btn) return;
+  var open = typeof force === "boolean" ? force : wrap.style.display === "none";
+  wrap.style.display = open ? "" : "none";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(arrow) arrow.textContent = open ? "▴" : "▾";
+}
+var kbYearToggleBtn = $("year-toggle");
+if(kbYearToggleBtn) kbYearToggleBtn.addEventListener("click", function(){ kbYearToggle(); });
 var filterCat = "all";
 function qCat(q){
   if(q[0].indexOf("pt-")===0) return "pt";
@@ -6243,6 +6310,7 @@ function setFilter(year, unit, sub){
   document.querySelectorAll("#year-seg button").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-y")===year);
   });
+  kbYearSync();
   document.querySelectorAll("#unit-chips .tax-row").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-unit")===unit);
   });
@@ -6907,7 +6975,8 @@ function kbSimpleBuildFilters(pool){
   kbSimpleSeg($("simple-year-seg"),
     [{v:"all", t:"すべて"}].concat(years.map(function(y){ return {v:y, t:"第" + y + "回"}; })),
     kbSimpleFilter.year,
-    function(v){ kbSimpleFilter.year = v; kbSimpleApply(); });
+    function(v){ kbSimpleFilter.year = v; kbSimpleYearSync(); kbSimpleYearToggle(false); kbSimpleApply(); });
+  kbSimpleYearSync();
   var hasCommon = false, hasSpecial = false, hasJicchi = false, hasAm = false, hasPm = false;
   pool.forEach(function(q){
     if(qCat(q) === "common") hasCommon = true; else hasSpecial = true;
@@ -6958,6 +7027,19 @@ function kbSimpleUnitSync(){
   if(!cur) return;
   var f = kbSimpleFilter;
   cur.textContent = f.unit === "all" ? "すべて" : (f.sub === "all" ? f.unit : f.unit + " › " + f.sub);
+}
+function kbSimpleYearSync(){
+  var cur = $("simple-year-current");
+  if(!cur) return;
+  cur.textContent = kbSimpleFilter.year === "all" ? "すべて" : "第" + kbSimpleFilter.year + "回";
+}
+function kbSimpleYearToggle(force){
+  var wrap = $("simple-year-wrap"), btn = $("simple-year-toggle"), arrow = $("simple-year-arrow");
+  if(!wrap || !btn) return;
+  var open = typeof force === "boolean" ? force : wrap.style.display === "none";
+  wrap.style.display = open ? "" : "none";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(arrow) arrow.textContent = open ? "▴" : "▾";
 }
 function kbSimpleUnitToggle(force){
   var wrap = $("simple-unit-wrap"), btn = $("simple-unit-toggle"), arrow = $("simple-unit-arrow");
@@ -7238,6 +7320,8 @@ function kbSimpleCheck(state, q, card){
 }
 var kbUnitToggleBtn = $("simple-unit-toggle");
 if(kbUnitToggleBtn) kbUnitToggleBtn.addEventListener("click", function(){ kbSimpleUnitToggle(); });
+var kbSimpleYearToggleBtn = $("simple-year-toggle");
+if(kbSimpleYearToggleBtn) kbSimpleYearToggleBtn.addEventListener("click", function(){ kbSimpleYearToggle(); });
 /* ===== みんなの質問・コメント（試作） =====
    問題ごとの公開質問欄の試作。共有できる保存先がまだないため、投稿は
    この端末の localStorage に問題コードごと（キー末尾が 61a-51 など）に保存する。
