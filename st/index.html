@@ -42,14 +42,14 @@ body{
 }
 button{font:inherit; cursor:pointer; min-height:40px}
 a{color:inherit}
-.wrap{max-width:560px; margin:0 auto; padding:18px 16px 8px}
+.wrap{max-width:560px; margin:0 auto; padding:14px 16px 8px}
 @media(min-width:900px){ .wrap{max-width:760px; padding-top:32px} }
 .view{display:none}
 .view.on{display:block}
 h1,h2,h3{margin:0; line-height:1.35}
-p{line-height:1.7}
+p{line-height:1.65}
 .small{font-size:.82rem; color:var(--sub)}
-.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:999px; background:var(--chip); color:var(--navy); vertical-align:middle}
+.tag{display:inline-block; font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--navy); vertical-align:middle}
 .tag.accent{background:var(--accent); color:#fff}
 
 /* countdown hero */
@@ -73,14 +73,14 @@ p{line-height:1.7}
 .hero-stat .val small{font-size:.82rem; font-weight:700}
 .hero-stat .note{font-size:.72rem; opacity:.85}
 
-.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:var(--shadow)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow)}
 /* v13: CE版への導線カード */
 a.ce-card{display:block; text-decoration:none; color:var(--ink); margin-bottom:14px}
 a.ce-card .ce-go{font-weight:900; color:var(--teal)}
 a.ce-card.strong{border:2px solid var(--teal); background:var(--sel-bg)}
 a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .sec{margin-top:26px}
-.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px}
+.sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:8px}
 .sec-head h2{font-size:1.12rem; font-weight:900}
 .sec-head button{white-space:nowrap; flex:0 0 auto}
 .sec-head.unit-head{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px}
@@ -93,15 +93,16 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .today-card p{margin:4px 0 0; font-size:.86rem; color:var(--sub)}
 .btn{
   display:inline-flex; align-items:center; justify-content:center; gap:8px;
-  border:0; border-radius:14px; padding:13px 20px; font-weight:900; text-decoration:none;
+  border:0; border-radius:14px; padding:11px 20px; font-weight:900; text-decoration:none;
   background:var(--navy); color:#fff; min-height:50px;
 }
 @media (prefers-color-scheme: dark){ .btn{background:#1e5b8a} }
 .btn.accent{background:var(--accent); color:#fff}
 .btn.ghost{background:var(--surface2); color:var(--ink); border:1px solid var(--line)}
 .btn.block{display:flex; width:100%}
+.btn-sub{min-height:46px; font-size:.95rem}
 .btn:disabled{opacity:.42; cursor:not-allowed}
-.today-card .btn{margin-top:12px}
+.today-card .btn{margin-top:10px}
 .today-num.one{background:var(--teal)}
 .today-card + .today-card{margin-top:12px}
 /* v3.44: ホーム冒頭は「過去問演習をはじめる」大ボタンを主役にし、「とりあえず1問」「今日の5問」は
@@ -123,7 +124,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .start-name{font-weight:900; font-size:.92rem}
 .q-figure{margin:0 0 14px; text-align:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px}
 .q-figure img{max-width:min(100%,340px); max-height:420px; width:auto; height:auto}
-.q-note{font-size:.84rem; color:var(--sub); background:var(--surface2); border-radius:12px; padding:10px 13px; margin:0 0 14px; line-height:1.65}
+.q-note{font-size:.84rem; color:var(--sub); background:var(--surface2); border-radius:12px; padding:8px 13px; margin:0 0 12px; line-height:1.6}
 .skip-note{text-align:center; font-size:.84rem; color:var(--sub); margin:14px 0 0}
 
 .grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
@@ -141,23 +142,23 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .ext-link b{display:block; font-size:.98rem}
 .ext-link span{font-size:.8rem; color:var(--sub)}
 .ext-link .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
-.source{margin-top:26px; font-size:.76rem; color:var(--sub); line-height:1.8}
+.source{margin-top:20px; font-size:.76rem; color:var(--sub); line-height:1.7}
 
 /* exercise menu */
-.seg{display:flex; background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:4px; gap:4px}
-.seg button{flex:1; border:0; background:transparent; border-radius:10px; padding:10px 4px; font-weight:700; color:var(--sub)}
+.seg{display:flex; background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:3px 4px; gap:4px}
+.seg button{flex:1; border:0; background:transparent; border-radius:10px; padding:8px 4px; font-weight:700; color:var(--sub)}
 .seg button.on{background:var(--surface); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.10)}
 .seg button:disabled{opacity:.38; cursor:not-allowed; box-shadow:none}
 /* v3.50: 項目・年度フィルターのカードは余白を詰めてコンパクトに */
 .kb-filter-card{padding:12px 14px}
-.kb-filter-card .chip-label{margin-top:10px}
+.kb-filter-card .chip-label{margin-top:8px}
 .kb-filter-card .chip-label:first-child{margin-top:0}
-.kb-filter-card .seg button{padding:8px 4px}
+.kb-filter-card .seg button{padding:7px 4px}
 .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
 .chip{border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:9px 15px; font-weight:700; font-size:.88rem}
 .chip.on{background:var(--navy); border-color:var(--navy); color:#fff}
 @media (prefers-color-scheme: dark){ .chip.on{background:#1e5b8a; border-color:#1e5b8a} }
-.set-row{display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px; color:var(--ink); box-shadow:var(--shadow); margin-top:12px}
+.set-row{display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; color:var(--ink); box-shadow:var(--shadow); margin-top:10px}
 .set-row .n{flex:0 0 auto; width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:1.15rem;color:#fff}
 .set-row h3{font-size:1rem; font-weight:900}
 .set-row p{margin:2px 0 0; font-size:.82rem; color:var(--sub)}
@@ -169,23 +170,23 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .q-count{margin-left:auto; font-weight:900; font-variant-numeric:tabular-nums}
 .progress{height:9px; background:var(--chip); border-radius:999px; overflow:hidden; margin-bottom:16px}
 .progress i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .35s ease}
-.q-meta{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:10px}
+.q-meta{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:8px}
 .q-mystats{text-align:right; font-size:.74rem; color:var(--sub); margin:-4px 0 8px; font-variant-numeric:tabular-nums}
 .q-mystats.weak{color:var(--accent); font-weight:700}
-.q-text{font-size:1.16rem; font-weight:900; line-height:1.65; margin:0 0 6px}
-.q-hint{font-size:.84rem; color:var(--sub); margin:0 0 14px}
+.q-text{font-size:1.16rem; font-weight:900; line-height:1.6; margin:0 0 4px}
+.q-hint{font-size:.84rem; color:var(--sub); margin:0 0 10px}
 .choices{display:grid; gap:10px}
 .choice{
   display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left;
   background:var(--surface); border:2px solid var(--line); border-radius:16px;
-  padding:14px 15px; color:var(--ink); font-size:1rem; line-height:1.55;
+  padding:12px 15px; color:var(--ink); font-size:1rem; line-height:1.55;
 }
 .choice .letter{flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:var(--chip); color:var(--navy); display:grid; place-items:center; font-weight:900; font-size:.88rem; margin-top:1px}
 .choice.sel{border-color:var(--navy); background:var(--sel-bg)}
 .choice.sel .letter{background:var(--navy); color:#fff}
 @media (prefers-color-scheme: dark){ .choice.sel .letter{background:#1e5b8a} }
 .choice .c-body{flex:1}
-.choice .c-reason{display:none; margin-top:8px; font-size:.86rem; line-height:1.65; color:var(--sub); border-top:1px dashed var(--line); padding-top:8px}
+.choice .c-reason{display:none; margin-top:6px; font-size:.86rem; line-height:1.6; color:var(--sub); border-top:1px dashed var(--line); padding-top:6px}
 .choice .c-mark{flex:0 0 auto; font-weight:900; font-size:1.05rem; display:none}
 .choice.revealed .c-reason{display:block}
 .choice.revealed .c-mark{display:block}
@@ -196,7 +197,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .choice.wrongpick .letter{background:var(--bad); color:#fff}
 .choice.wrongpick .c-mark{color:var(--bad)}
 .choice:disabled{cursor:default; opacity:1}
-.verdict{position:relative; border-radius:16px; padding:15px 17px; margin:16px 0 4px; font-weight:900; font-size:1.05rem; display:none}
+.verdict{position:relative; border-radius:16px; padding:12px 17px; margin:12px 0 4px; font-weight:900; font-size:1.05rem; display:none}
 .verdict.good{display:block; background:var(--good-bg); color:var(--good); animation:verdict-pop .45s cubic-bezier(.2,1.4,.4,1)}
 .verdict.bad{display:block; background:var(--bad-bg); color:var(--bad)}
 .verdict small{display:block; font-weight:700; font-size:.84rem; margin-top:3px}
@@ -215,16 +216,16 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
   0%{transform:translate(-50%,-50%) rotate(0deg); opacity:1}
   100%{transform:translate(calc(-50% + var(--bx,0px)),calc(-50% + var(--by,0px))) rotate(var(--br,180deg)); opacity:0}
 }
-.bunkai{margin-top:16px; display:none}
+.bunkai{margin-top:12px; display:none}
 .bunkai.on{display:block}
-.bunkai h3{font-size:1rem; font-weight:900; margin-bottom:10px}
-.bunkai .b-row{display:grid; grid-template-columns:86px 1fr; gap:12px; padding:13px 0; border-top:1px solid var(--line)}
+.bunkai h3{font-size:1rem; font-weight:900; margin-bottom:8px}
+.bunkai .b-row{display:grid; grid-template-columns:86px 1fr; gap:12px; padding:10px 0; border-top:1px solid var(--line)}
 .bunkai .b-lab{font-weight:900; font-size:.84rem; color:var(--accent)}
-.bunkai .b-val{font-size:.94rem; line-height:1.75}
-.q-actions{margin-top:18px; display:grid; gap:10px}
+.bunkai .b-val{font-size:.94rem; line-height:1.65}
+.q-actions{margin-top:14px; display:grid; gap:10px}
 
 /* result / report */
-.score-hero{text-align:center; padding:28px 18px}
+.score-hero{text-align:center; padding:22px 18px}
 #result-time{position:relative}
 #result-time .burst-p{left:50%}
 .best-badge{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#fff;font-weight:900;animation:choice-pop .5s cubic-bezier(.2,1.4,.4,1)}
@@ -238,10 +239,11 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .review-row .r-t{font-weight:700; font-size:.93rem; line-height:1.5}
 .review-row .r-s{font-size:.8rem; color:var(--sub)}
 .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
-.stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:16px 10px; text-align:center; box-shadow:var(--shadow)}
+.stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:13px 10px; text-align:center; box-shadow:var(--shadow)}
 .stat .v{font-size:1.65rem; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums}
 .stat .l{font-size:.76rem; color:var(--sub); font-weight:700; margin-top:2px}
 .bar-row{margin-top:14px}
+.weak-row{display:block; width:100%; background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer}
 .bar-row .bar-lab{display:flex; justify-content:space-between; font-size:.88rem; font-weight:700; margin-bottom:6px}
 .bar-row .bar-lab span:last-child{color:var(--sub); font-variant-numeric:tabular-nums}
 .bar{height:10px; background:var(--chip); border-radius:999px; overflow:hidden}
@@ -270,7 +272,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .tax-row .t-prog-num{font-size:.72rem; font-weight:700; color:var(--sub); white-space:nowrap}
 .tax-row.open{border-color:var(--teal)}
 .tax-panel{grid-column:1/-1; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:13px; box-shadow:var(--shadow)}
-.tax-panel .chip-label{margin:12px 0 6px}
+.tax-panel .chip-label{margin:10px 0 5px}
 .tax-panel .chip-label:first-child{margin-top:0}
 .op-msg-text{width:100%; box-sizing:border-box; padding:11px 12px; border:1px solid var(--line); border-radius:12px; font:inherit; background:var(--surface); color:var(--ink)}
 .tax-row:disabled{opacity:.45; cursor:not-allowed}
@@ -299,7 +301,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 /* stv4: 進捗行はテキストを先・バーを後にし、上の行（.t-sub）とテキストの左端をそろえる（本体 v3.29 と同じ） */
 .tax-row .t-prog-num{order:1}
 .tax-row .t-bar{order:2}
-.chip-label{font-size:.78rem; font-weight:900; color:var(--sub); margin:16px 0 0}
+.chip-label{font-size:.78rem; font-weight:900; color:var(--sub); margin:12px 0 0}
 .chip:disabled{opacity:.38; cursor:not-allowed}
 .chip .cnt{font-size:.72rem; opacity:.75; margin-left:4px}
 /* v3.36: ドリル案内は大きな紫バナーから、他のホームカードに馴染む細いカードへ縮小（紫は左端の細いアクセントと○×だけに残す） */
@@ -314,20 +316,20 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .drill-card p{margin:3px 0 0; font-size:.8rem; color:var(--sub); line-height:1.55}
 .drill-card .tag.free{background:var(--accent); color:#fff}
 .drill-card .go{flex:0 0 auto; color:var(--sub); font-size:1.15rem; font-weight:700}
-.drill-q{font-size:1.18rem; font-weight:800; color:var(--ink); line-height:1.75; margin:0 0 18px}
+.drill-q{font-size:1.18rem; font-weight:800; color:var(--ink); line-height:1.65; margin:0 0 14px}
 .ox-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 .ox-btn{border:2px solid var(--line); background:var(--surface); color:var(--ink); border-radius:16px; padding:16px 8px; font-size:1.15rem; font-weight:900; min-height:64px}
 .ox-btn small{display:block; font-size:.76rem; font-weight:700; color:var(--sub); margin-top:2px}
 .ox-btn.pick-good{border-color:var(--good); background:var(--good-bg); color:var(--good)}
 .ox-btn.pick-bad{border-color:var(--bad); background:var(--bad-bg); color:var(--bad)}
 .ox-btn:disabled{cursor:default; opacity:1}
-.drill-explain{display:none; margin:14px 0 0; font-size:.92rem; line-height:1.75; background:var(--surface2); border-radius:14px; padding:13px 15px}
+.drill-explain{display:none; margin:12px 0 0; font-size:.92rem; line-height:1.65; background:var(--surface2); border-radius:14px; padding:11px 15px}
 .drill-explain.on{display:block}
 .lock-card{text-align:center; padding:28px 20px}
 .lock-card h3{font-size:1.2rem; font-weight:900; margin:12px 0 8px}
 .lock-card p{margin:0 0 12px; font-size:.92rem; color:var(--sub)}
 .lock-ic{width:58px;height:58px;border-radius:18px;background:var(--chip);color:var(--navy);display:grid;place-items:center;margin:0 auto}
-.kw{display:inline-block; font-size:.78rem; font-weight:700; background:var(--chip); color:var(--navy); border-radius:999px; padding:3px 10px; margin:0 5px 5px 0}
+.kw{display:inline-block; font-size:.78rem; font-weight:700; background:var(--chip); color:var(--navy); border-radius:999px; padding:2px 10px; margin:0 5px 4px 0}
 
 /* bottom nav */
 .bottom-nav{
@@ -335,23 +337,25 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
   background:var(--surface); border-top:1px solid var(--line);
   padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
 }
-.bottom-nav .inner{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:8px 10px}
+.bottom-nav .inner{max-width:560px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:8px; padding:6px 10px}
 .bottom-nav button{
   border:1px solid var(--line); background:var(--surface2); color:var(--ink); font-weight:700; font-size:.78rem;
-  padding:7px 0 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:52px;
+  padding:6px 0 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:52px;
   border-radius:999px; cursor:pointer;
 }
 .bottom-nav button svg{width:23px;height:23px}
 .bottom-nav button.on{background:var(--sel-bg); border-color:var(--accent); color:var(--accent); font-weight:900}
 /* シンプル過去問（v3.58）: カードの間隔だけ追加し、見た目は既存のカード類と共通 */
-.simple-card{margin-bottom:14px}
+.simple-card{margin-bottom:12px; content-visibility:auto; contain-intrinsic-size:auto 560px}
 /* 閲覧モードの判定欄は中立色（正解・不正解の色を使わない） */
 .verdict.view{display:block; background:var(--surface2); color:var(--ink)}
 /* 絞り込みの .seg は演習の年度セグと同じ折り返しピル形 */
 .simple-seg{flex-wrap:wrap}
-.simple-seg button{flex:0 0 auto; padding:9px 13px; border-radius:999px}
+.simple-seg button{flex:0 0 auto; padding:7px 13px; border-radius:999px}
+.simple-unit-toggle{display:flex; align-items:center; justify-content:space-between; width:100%; background:none; border:0; padding:0; margin-top:10px; font-size:.78rem; font-weight:900; color:var(--sub); text-align:left; cursor:pointer}
+.simple-unit-arrow{font-size:.85rem}
 /* v3.44: 大ボタン（過去問演習をはじめる）の中の小さい1行と、継続0日目の「今日からスタート」 */
-#btn-quick-start{flex-direction:column; gap:2px}
+#btn-quick-start, #btn-quick-kakomon{flex-direction:column; gap:2px}
 .btn .quick-sub{display:block; font-size:.74rem; font-weight:700; opacity:.88}
 .hero-stat .val .streak-start{font-size:.95rem; font-weight:900}
 
@@ -367,7 +371,7 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 @media(max-width:520px){ .install-steps{grid-template-columns:1fr} }
 .install-step{background:var(--surface2); border:1px solid var(--line); border-radius:14px; padding:13px 15px}
 .install-step b{font-size:.88rem}
-.install-step ol{margin:8px 0 0; padding-left:1.25em; font-size:.84rem; line-height:1.75; color:var(--sub)}
+.install-step ol{margin:8px 0 0; padding-left:1.25em; font-size:.84rem; line-height:1.65; color:var(--sub)}
 .install-step ol b{color:var(--ink)}
 
 /* goal celebration */
@@ -420,8 +424,8 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 @media(min-width:640px){ .sheet{place-items:center; padding:20px} .sheet-card{border-radius:26px} }
 .sheet-card h2{font-size:1.3rem; font-weight:900}
 .sheet-card .lead{margin:7px 0 0; color:var(--sub); font-size:.9rem; line-height:1.7}
-.field-lab{display:block; font-size:.82rem; font-weight:900; margin:20px 0 8px}
-.field-input{width:100%; font:inherit; font-weight:700; padding:13px 15px; min-height:52px;
+.field-lab{display:block; font-size:.82rem; font-weight:900; margin:16px 0 6px}
+.field-input{width:100%; font:inherit; font-weight:700; padding:11px 15px; min-height:52px;
   border:2px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink)}
 .field-input:focus{border-color:var(--teal); outline:none}
 .role-seg{display:grid; grid-template-columns:repeat(2,1fr); gap:8px}
@@ -469,7 +473,7 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 
 .sheet-card .lead .lead-note{display:block; margin-top:6px; font-size:.78rem}
 .name-limit-note{color:var(--accent); font-weight:700}
-.news-bar { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; box-shadow: var(--shadow); }
+.news-bar { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px; margin: 0 0 10px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; box-shadow: var(--shadow); }
 .news-bar-lab { font-weight: 800; flex: 0 0 auto; }
 .news-bar-title { color: var(--sub); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news-bar-arrow { color: var(--sub); font-weight: 700; flex: 0 0 auto; }
@@ -544,7 +548,7 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .kb-f:first-of-type{border-top:0}
 .kb-fl{font-size:.75rem;font-weight:900;color:var(--accent);margin-bottom:4px}
 .kb-search{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--surface);color:var(--ink);margin:0 0 10px}
-.kb-select{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--surface);color:var(--ink);margin:0 0 12px}
+.kb-select{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:var(--surface);color:var(--ink);margin:0 0 10px}
 .kb-hidebox{width:100%;padding:16px;border:1px dashed var(--line);border-radius:12px;background:var(--surface2);color:var(--sub);font:inherit;cursor:pointer}
 /* みんなの質問・コメント（試作） */
 .comments{margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
@@ -580,7 +584,7 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .cmt-form{margin-top:16px; border-top:1px solid var(--line); padding-top:16px}
 .cmt-as{font-size:.82rem; color:var(--sub); margin:0 0 8px; overflow-wrap:anywhere}
 .cmt-form label{display:block; font-size:.84rem; font-weight:900; margin-bottom:8px}
-.cmt-input{width:100%; font:inherit; font-size:1rem; line-height:1.65; padding:12px 14px;
+.cmt-input{width:100%; font:inherit; font-size:1rem; line-height:1.6; padding:10px 14px;
   border:2px solid var(--line); border-radius:14px; background:var(--surface); color:var(--ink);
   resize:vertical; min-height:86px}
 .cmt-input:focus{border-color:var(--teal); outline:none}
@@ -736,7 +740,8 @@ setTimeout(window.kbSplashStuck, 15000);
     </div>
 
     <div class="sec" id="home-quick-sec" style="display:none">
-      <button class="btn accent block" type="button" id="btn-quick-start">過去問演習をはじめる<span class="quick-sub">項目別・年度別で解く</span></button>
+      <button class="btn accent block" type="button" id="btn-quick-kakomon">過去問をはじめる<span class="quick-sub">年度・項目で選んで、解説まで見られます。</span></button>
+      <button class="btn ghost block btn-sub" type="button" id="btn-quick-start" style="margin-top:10px">演習をはじめる<span class="quick-sub">項目別・年度別で解く。</span></button>
     </div>
             <div class="sec" id="home-sec-start">
       <div class="start-grid" id="start-grid">
@@ -941,16 +946,20 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="card kb-filter-card" style="margin-bottom:14px">
       <p class="chip-label" style="margin-top:0">年度</p>
       <div class="seg simple-seg" id="simple-year-seg" role="group" aria-label="年度"></div>
-      <p class="chip-label">分野</p>
-      <div class="seg simple-seg" id="simple-unit-seg" role="group" aria-label="分野"></div>
-      <div id="simple-sub-wrap" style="display:none">
-        <p class="chip-label">中項目</p>
-        <div class="seg simple-seg" id="simple-sub-seg" role="group" aria-label="中項目"></div>
+      <div id="simple-kind-wrap" style="display:none">
+        <p class="chip-label">種別</p>
+        <div class="seg simple-seg" id="simple-kind-seg" role="group" aria-label="種別"></div>
+      </div>
+      <button type="button" class="simple-unit-toggle" id="simple-unit-toggle" aria-expanded="false"><span>項目：<span id="simple-unit-current">すべて</span></span><span class="simple-unit-arrow" id="simple-unit-arrow">▾</span></button>
+      <div id="simple-unit-wrap" style="display:none">
+        <div class="seg simple-seg" id="simple-unit-seg" role="group" aria-label="項目"></div>
+        <div id="simple-sub-wrap" style="display:none">
+          <p class="chip-label">中項目</p>
+          <div class="seg simple-seg" id="simple-sub-seg" role="group" aria-label="中項目"></div>
+        </div>
       </div>
     </div>
     <div id="simple-list"></div>
-    <button class="btn ghost block" type="button" id="simple-more" style="display:none">次の10問</button>
-    <p class="small" id="simple-progress" style="text-align:center;margin:10px 0 0"></p>
   </section>
 
   <!-- ===== 結果 ===== -->
@@ -1096,6 +1105,11 @@ setTimeout(window.kbSplashStuck, 15000);
     <div class="sec">
       <div class="sec-head"><h2>大分類（科目）別の正答率</h2><span class="small">出題基準・全12科目</span></div>
       <div class="card" id="rep-units"></div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2>苦手な分野</h2><span class="small">3問以上挑戦した項目・正答率の低い順</span></div>
+      <div class="card" id="rep-weak"></div>
     </div>
 
     <div class="sec">
@@ -2216,7 +2230,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv32";
+var KB_APP_VERSION = "stv33";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -3719,28 +3733,30 @@ if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
 
 /* ===== シンプル過去問（v3.58） =====
    明日へブログのような縦流れ表示。区分に応じたプールの問題を収録順に
-   カードで並べる。上部の絞り込みで年度（第○回）と分野（大項目・中項目）を
+   カードで並べる。上部の絞り込みで年度（第○回）と項目（大項目・中項目）を
    選ぶと、該当する問題だけが流れる（デフォルトはすべて）。
    使い方は2通り。「答え合わせ」は選択肢を選んで押すと正解と選択肢ごとの
    分解解説が開き、記録の付け方は通常の演習とまったく同じで、間違えた問題
    リストや解いた数（ランキング）にもそのまま反映される。「答え・解説を見る」
-   は閲覧用で、解かなくても正解と解説が見られる代わりに学習記録には数えない。 */
-var KB_SIMPLE_PAGE = 10;
+   は閲覧用で、解かなくても正解と解説が見られる代わりに学習記録には数えない。
+   絞り込みには種別（共通／専門／実地）もあり、実地は専門の部分集合として扱う。
+   選択肢はシャッフルせず原題の並びのまま出し、選んだ分は全件表示する。 */
 var kbSimpleList = [];
-var kbSimpleShown = 0;
 var kbSimpleSig = null;
-var kbSimpleFilter = { year:"all", unit:"all", sub:"all" };
+var kbSimpleFilter = { year:"all", kind:"all", unit:"all", sub:"all" };
 function kbSimpleEnter(){
   var sig = (profile ? (profile.role || "") : "") + ":" + QUESTIONS.length;
   if(sig !== kbSimpleSig){
     kbSimpleSig = sig;
-    kbSimpleFilter = { year:"all", unit:"all", sub:"all" };
+    kbSimpleFilter = { year:"all", kind:"all", unit:"all", sub:"all" };
+    kbSimpleUnitToggle(false);
     kbSimpleBuild();
   }
 }
 function kbSimpleBuild(){
   var pool = profilePool(QUESTIONS);
   kbSimpleBuildFilters(pool);
+  kbSimpleUnitSync();
   kbSimpleApply(pool);
 }
 function kbSimpleSeg(seg, items, current, onPick){
@@ -3768,14 +3784,45 @@ function kbSimpleBuildFilters(pool){
     [{v:"all", t:"すべて"}].concat(years.map(function(y){ return {v:y, t:"第" + y + "回"}; })),
     kbSimpleFilter.year,
     function(v){ kbSimpleFilter.year = v; kbSimpleApply(); });
+  var hasCommon = false, hasSpecial = false, hasJicchi = false;
+  pool.forEach(function(q){
+    if(qCat(q) === "common") hasCommon = true; else hasSpecial = true;
+    if(typeof qIsJicchi === "function" && qIsJicchi(q)) hasJicchi = true;
+  });
+  var kindWrap = $("simple-kind-wrap");
+  if(hasCommon && hasSpecial){
+    if(kindWrap) kindWrap.style.display = "";
+    var kindItems = [{v:"all", t:"すべて"}, {v:"common", t:"共通"}, {v:"special", t:"専門"}];
+    if(hasJicchi) kindItems.push({v:"jicchi", t:"実地"});
+    if(kbSimpleFilter.kind !== "all" && !kindItems.some(function(it){ return it.v === kbSimpleFilter.kind; })) kbSimpleFilter.kind = "all";
+    kbSimpleSeg($("simple-kind-seg"), kindItems, kbSimpleFilter.kind,
+      function(v){ kbSimpleFilter.kind = v; kbSimpleApply(); });
+  } else {
+    if(kindWrap) kindWrap.style.display = "none";
+    kbSimpleFilter.kind = "all";
+  }
   var units = [];
   pool.forEach(function(q){ var u = qMajor(q); if(u && units.indexOf(u) < 0) units.push(u); });
   if(kbSimpleFilter.unit !== "all" && units.indexOf(kbSimpleFilter.unit) < 0){ kbSimpleFilter.unit = "all"; kbSimpleFilter.sub = "all"; }
   kbSimpleSeg($("simple-unit-seg"),
     [{v:"all", t:"すべて"}].concat(units.map(function(u){ return {v:u, t:u}; })),
     kbSimpleFilter.unit,
-    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleApply(); });
+    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleUnitSync(); if(v === "all") kbSimpleUnitToggle(false); kbSimpleApply(); });
   kbSimpleBuildSubs(pool);
+}
+function kbSimpleUnitSync(){
+  var cur = $("simple-unit-current");
+  if(!cur) return;
+  var f = kbSimpleFilter;
+  cur.textContent = f.unit === "all" ? "すべて" : (f.sub === "all" ? f.unit : f.unit + " › " + f.sub);
+}
+function kbSimpleUnitToggle(force){
+  var wrap = $("simple-unit-wrap"), btn = $("simple-unit-toggle"), arrow = $("simple-unit-arrow");
+  if(!wrap || !btn) return;
+  var open = typeof force === "boolean" ? force : wrap.style.display === "none";
+  wrap.style.display = open ? "" : "none";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(arrow) arrow.textContent = open ? "▴" : "▾";
 }
 function kbSimpleBuildSubs(pool){
   var wrap = $("simple-sub-wrap"), seg = $("simple-sub-seg");
@@ -3790,31 +3837,31 @@ function kbSimpleBuildSubs(pool){
   kbSimpleSeg(seg,
     [{v:"all", t:"すべて"}].concat(subs.map(function(s2){ return {v:s2, t:s2}; })),
     kbSimpleFilter.sub,
-    function(v){ kbSimpleFilter.sub = v; kbSimpleApply(); });
+    function(v){ kbSimpleFilter.sub = v; kbSimpleUnitSync(); kbSimpleUnitToggle(false); kbSimpleApply(); });
+}
+/* 種別（共通／専門／実地）の判定は既存の qCat と qIsJicchi（v3.49）に合わせる。
+   専門は実地問題を含み、実地は専門の部分集合。 */
+function kbSimpleKind(q){
+  if(qCat(q) === "common") return "common";
+  if(typeof qIsJicchi === "function" && qIsJicchi(q)) return "jicchi";
+  return "special";
 }
 function kbSimpleApply(pool){
   pool = pool || profilePool(QUESTIONS);
   var f = kbSimpleFilter;
   kbSimpleList = pool.filter(function(q){
     if(f.year !== "all" && String(q[1]) !== f.year) return false;
+    if(f.kind === "common" && kbSimpleKind(q) !== "common") return false;
+    if(f.kind === "special" && kbSimpleKind(q) === "common") return false;
+    if(f.kind === "jicchi" && kbSimpleKind(q) !== "jicchi") return false;
     if(f.unit !== "all" && qMajor(q) !== f.unit) return false;
     if(f.sub !== "all" && qSub(q) !== f.sub) return false;
     return true;
   });
-  kbSimpleShown = 0;
   var list = $("simple-list"); if(!list) return;
   list.innerHTML = "";
-  kbSimpleMore();
-}
-function kbSimpleMore(){
-  var list = $("simple-list"); if(!list) return;
-  var end = Math.min(kbSimpleShown + KB_SIMPLE_PAGE, kbSimpleList.length);
-  for(var i = kbSimpleShown; i < end; i++) list.appendChild(kbSimpleCard(kbSimpleList[i]));
-  kbSimpleShown = end;
+  for(var i = 0; i < kbSimpleList.length; i++) list.appendChild(kbSimpleCard(kbSimpleList[i]));
   var cnt = $("simple-count"); if(cnt) cnt.textContent = "全" + kbSimpleList.length + "問";
-  var prog = $("simple-progress");
-  if(prog) prog.textContent = kbSimpleList.length ? (kbSimpleShown + "問まで表示しています（全" + kbSimpleList.length + "問）。") : "表示できる問題がありません。";
-  var more = $("simple-more"); if(more) more.style.display = kbSimpleShown < kbSimpleList.length ? "" : "none";
 }
 function kbSimpleStats(el, q){
   if(!el) return;
@@ -3825,7 +3872,7 @@ function kbSimpleStats(el, q){
   el.style.display = "";
 }
 function kbSimpleCard(q){
-  var state = { selected:{}, checked:false, viewed:false, choices: NO_SHUFFLE[q[0]] ? q[5].slice() : shuffle(q[5]) };
+  var state = { selected:{}, checked:false, viewed:false, choices: q[5].slice() };
   var card = document.createElement("div");
   card.className = "card simple-card";
   var meta = document.createElement("div");
@@ -3991,9 +4038,8 @@ function kbSimpleCheck(state, q, card){
   kbSimpleHideActions(card);
   kbSimpleStats(card.querySelector(".q-mystats"), q);
 }
-var kbSimpleMoreBtn = $("simple-more");
-if(kbSimpleMoreBtn) kbSimpleMoreBtn.addEventListener("click", kbSimpleMore);
-
+var kbUnitToggleBtn = $("simple-unit-toggle");
+if(kbUnitToggleBtn) kbUnitToggleBtn.addEventListener("click", function(){ kbSimpleUnitToggle(); });
 /* ===== みんなの質問・コメント（試作） =====
    問題ごとの公開質問欄の試作。共有できる保存先がまだないため、投稿は
    この端末の localStorage に問題コードごと（キー末尾が 61a-51 など）に保存する。
@@ -4330,13 +4376,42 @@ function renderReport(){
   TAXONOMY.forEach(function(u){
     u.subs.forEach(function(sub){
       var hs = scopedHistory.filter(function(h){ return hUnit(h)===u.name && hSub(h)===sub; });
-      if(hs.length) subGroups.push({name:u.name+" / "+sub, total:hs.length,
+      if(hs.length) subGroups.push({name:u.name+" / "+sub, unit:u.name, sub:sub, total:hs.length,
         correct:hs.filter(function(h){return h.correct;}).length});
     });
   });
   $("rep-subs").innerHTML = subGroups.length
     ? barRows(subGroups)
     : '<div class="empty"><b>まだ記録がありません</b>演習を解くと中項目ごとの正答率が出ます。</div>';
+  /* 苦手な分野: 3問以上挑戦した中項目から、正答率の低い順に最大5件。同率なら挑戦数が多い順 */
+  var weakGroups = subGroups.filter(function(g){ return g.total >= 3; }).sort(function(a, b){
+    var pa = a.correct / a.total, pb = b.correct / b.total;
+    if(pa !== pb) return pa - pb;
+    if(a.total !== b.total) return b.total - a.total;
+    return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+  }).slice(0, 5);
+  var weakEl = $("rep-weak");
+  if(weakEl){
+    if(weakGroups.length){
+      weakEl.innerHTML = weakGroups.map(function(g){
+        var pct = Math.round(g.correct / g.total * 100);
+        return '<button type="button" class="bar-row weak-row" data-unit="' + esc(g.unit) + '" data-sub="' + esc(g.sub) + '">' +
+          '<div class="bar-lab"><span>' + esc(g.name) + '</span><span>' + pct + '%（' + g.correct + '/' + g.total + '）</span></div>' +
+          '<div class="bar"><i style="width:' + pct + '%"></i></div></button>';
+      }).join("") + '<p class="small" style="margin:10px 0 0">タップすると、その項目の問題を解けます。</p>';
+      weakEl.querySelectorAll(".weak-row").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var u = btn.getAttribute("data-unit"), sb = btn.getAttribute("data-sub");
+          var pool = profilePool().filter(function(q){ return qMajor(q) === u && qSub(q) === sb; });
+          if(pool.length) startQuiz(shuffle(pool), u + " / " + sb);
+        });
+      });
+    } else {
+      weakEl.innerHTML = total
+        ? '<div class="empty"><b>まだ対象の項目がありません</b>同じ項目を3問以上解くと、正答率の低い順に出ます。</div>'
+        : '<div class="empty"><b>まだ記録がありません</b>演習を解くと、正答率の低い項目が出ます。</div>';
+    }
+  }
   $("rep-years").innerHTML = total
     ? barRows([39,38,37,36,35,34,33,32].map(function(y){
         var hs = scopedHistory.filter(function(h){ return h.year===y; });
@@ -5139,6 +5214,8 @@ if(window.kbHideSplash) kbHideSplash(); /* v3.35: 初期化完了で読み込み
   });
   var qs = document.getElementById("btn-quick-start");
   if(qs) qs.addEventListener("click", function(){ show("menu"); });
+  var qk = document.getElementById("btn-quick-kakomon");
+  if(qk) qk.addEventListener("click", function(){ show("simple"); });
   /* 演習クイックボタン: v3.44 からは常時表示（ホームの主役）。1問・5問の小さいボタンはその下に並ぶ */
   window.kbApplyQuickStart = function(){
     var sec = document.getElementById("home-quick-sec");
