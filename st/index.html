@@ -2311,7 +2311,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv37";
+var KB_APP_VERSION = "stv38";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -3854,11 +3854,37 @@ if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
 var kbSimpleList = [];
 var kbSimpleSig = null;
 var kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
+/* ===== 過去問タブの絞り込み条件を保存し、開き直しても前回の条件を復元する =====
+   演習側の kbSaveFilter／kbRestoreFilter（KB_FILTER_KEY）と同じ考え方。
+   保存が無いとき（初回）は従来どおり「すべて」がデフォルト。
+   復元が終わるまでは保存しない（初期化中のデフォルト値で前回の保存を上書きしないため）。 */
+var KB_SIMPLE_FILTER_KEY = "kokushi-bunkai-st-simple-filter-v1";
+var kbSimpleFilterLive = false;
+function kbSimpleSaveFilter(){
+  if(!kbSimpleFilterLive) return;
+  try{
+    localStorage.setItem(KB_SIMPLE_FILTER_KEY, JSON.stringify({
+      year: kbSimpleFilter.year, kind: kbSimpleFilter.kind, ampm: kbSimpleFilter.ampm,
+      unit: kbSimpleFilter.unit, sub: kbSimpleFilter.sub
+    }));
+  }catch(e){}
+}
+function kbSimpleRestoreFilter(){
+  var saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(KB_SIMPLE_FILTER_KEY) || "null"); }catch(e){}
+  kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
+  if(saved && typeof saved === "object"){
+    ["year","kind","ampm","unit","sub"].forEach(function(k){
+      if(typeof saved[k] === "string") kbSimpleFilter[k] = saved[k];
+    });
+  }
+  kbSimpleFilterLive = true;
+}
 function kbSimpleEnter(){
   var sig = (profile ? (profile.role || "") : "") + ":" + QUESTIONS.length;
   if(sig !== kbSimpleSig){
     kbSimpleSig = sig;
-    kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
+    kbSimpleRestoreFilter();
     kbSimpleUnitToggle(false);
     kbSimpleBuild();
   }
@@ -3893,7 +3919,7 @@ function kbSimpleBuildFilters(pool){
   kbSimpleSeg($("simple-year-seg"),
     [{v:"all", t:"すべて"}].concat(years.map(function(y){ return {v:y, t:"第" + y + "回"}; })),
     kbSimpleFilter.year,
-    function(v){ kbSimpleFilter.year = v; kbSimpleYearSync(); kbSimpleYearToggle(false); kbSimpleApply(); });
+    function(v){ kbSimpleFilter.year = v; kbSimpleYearSync(); kbSimpleYearToggle(false); kbSimpleApply(); kbSimpleSaveFilter(); });
   kbSimpleYearSync();
   var hasCommon = false, hasSpecial = false, hasJicchi = false, hasAm = false, hasPm = false;
   pool.forEach(function(q){
@@ -3914,7 +3940,7 @@ function kbSimpleBuildFilters(pool){
       if(hasJicchi) kindItems.push({v:"jicchi", t:"実地"});
       if(kbSimpleFilter.kind !== "all" && !kindItems.some(function(it){ return it.v === kbSimpleFilter.kind; })) kbSimpleFilter.kind = "all";
       kbSimpleSeg($("simple-kind-seg"), kindItems, kbSimpleFilter.kind,
-        function(v){ kbSimpleFilter.kind = v; kbSimpleApply(); });
+        function(v){ kbSimpleFilter.kind = v; kbSimpleApply(); kbSimpleSaveFilter(); });
     } else {
       kbSimpleFilter.kind = "all";
     }
@@ -3922,7 +3948,7 @@ function kbSimpleBuildFilters(pool){
       var ampmItems = [{v:"all", t:"すべて"}, {v:"am", t:"午前"}, {v:"pm", t:"午後"}];
       if(kbSimpleFilter.ampm !== "all" && !ampmItems.some(function(it){ return it.v === kbSimpleFilter.ampm; })) kbSimpleFilter.ampm = "all";
       kbSimpleSeg($("simple-ampm-seg"), ampmItems, kbSimpleFilter.ampm,
-        function(v){ kbSimpleFilter.ampm = v; kbSimpleApply(); });
+        function(v){ kbSimpleFilter.ampm = v; kbSimpleApply(); kbSimpleSaveFilter(); });
     } else {
       kbSimpleFilter.ampm = "all";
     }
@@ -3937,7 +3963,7 @@ function kbSimpleBuildFilters(pool){
   kbSimpleSeg($("simple-unit-seg"),
     [{v:"all", t:"すべて"}].concat(units.map(function(u){ return {v:u, t:u}; })),
     kbSimpleFilter.unit,
-    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleUnitSync(); if(v === "all") kbSimpleUnitToggle(false); kbSimpleApply(); });
+    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleUnitSync(); if(v === "all") kbSimpleUnitToggle(false); kbSimpleApply(); kbSimpleSaveFilter(); });
   kbSimpleBuildSubs(pool);
 }
 function kbSimpleUnitSync(){
@@ -3980,7 +4006,7 @@ function kbSimpleBuildSubs(pool){
   kbSimpleSeg(seg,
     [{v:"all", t:"すべて"}].concat(subs.map(function(s2){ return {v:s2, t:s2}; })),
     kbSimpleFilter.sub,
-    function(v){ kbSimpleFilter.sub = v; kbSimpleUnitSync(); kbSimpleUnitToggle(false); kbSimpleApply(); });
+    function(v){ kbSimpleFilter.sub = v; kbSimpleUnitSync(); kbSimpleUnitToggle(false); kbSimpleApply(); kbSimpleSaveFilter(); });
 }
 /* 種別（共通／専門／実地）の判定は既存の qCat と qIsJicchi（v3.49）に合わせる。
    専門は実地問題を含み、実地は専門の部分集合。 */
