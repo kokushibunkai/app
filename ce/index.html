@@ -5100,7 +5100,7 @@ function kbRankingLoad(){
 function kbRenderRanking(data){
   var note = $("rank-note"), list = $("rank-list"), me = $("rank-me");
   if(!list) return;
-  var items = (data && Array.isArray(data.items)) ? data.items : [];
+  var items = (data && Array.isArray(data.items)) ? data.items.slice(0, 3) : [];
   if(note) note.textContent = "みんなの「解いた問題の種類数」ランキングです。同じ問題の解き直しは数えません。";
   if(me){
     if(!profile){
@@ -5399,7 +5399,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev43";
+var KB_APP_VERSION = "cev44";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
