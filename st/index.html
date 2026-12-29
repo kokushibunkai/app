@@ -924,8 +924,10 @@ setTimeout(window.kbSplashStuck, 15000);
           <button type="button" data-y="17">第17回</button>
         </div>
         </div>
-        <p class="chip-label">大分類（12科目）</p>
+        <button type="button" class="simple-unit-toggle" id="unit-toggle" aria-expanded="false"><span>大分類（12科目）：<span id="unit-current">すべて</span></span><span class="simple-unit-arrow" id="unit-arrow">▾</span></button>
+        <div id="unit-wrap" style="display:none">
         <div class="chips" id="unit-chips"></div>
+        </div>
         <p class="chip-label" id="sub-label" style="display:none">中分類</p>
         <div class="chips" id="sub-chips"></div>
         <p class="chip-label">出題数</p>
@@ -1172,6 +1174,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="sec-head"><h2>がんばったランキング</h2><span class="small">解いた問題の種類数（正解・不正解は問いません）</span></div>
       <div class="card">
         <p class="small" id="rank-counts" style="margin:0 0 8px;display:none"></p>
+        <p class="small" id="rank-visits" style="margin:0 0 8px;display:none"></p>
         <p class="small" id="rank-note" style="margin:0 0 8px">読み込み中…</p>
         <div id="rank-me" style="margin:0 0 6px"></div>
         <div id="rank-list"></div>
@@ -1590,6 +1593,7 @@ function kbLoadSettings(){
     if(d && typeof d.uid === "string" && d.uid) kbSettings.uid = d.uid;
     if(d && typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
     if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
+    if(d && d.visitSent === true) kbSettings.visitSent = true; /* v3.69: 訪問カウントの送信済みの印 */
   }catch(e){}
 }
 function kbSaveSettings(){ try{ localStorage.setItem(KB_SETTINGS_KEY, JSON.stringify(kbSettings)); }catch(e){} if(typeof kbDisplayWrite === "function" && kbDisplayUnified) kbDisplayWrite(); }
@@ -1885,6 +1889,31 @@ function sendProfileCountSignal(){
   });
 }
 
+/* v3.69: 匿名の訪問カウント。アプリを開いた端末を、版ごとに1回だけ数える。
+   登録の有無・見学かどうかは問わない（登録カウントとは別の指標）。
+   送るのは匿名ID（uid）と版だけで、ニックネーム・学習記録は送らない。
+   送信に失敗したら印を付けず、次回起動時に再送する（登録カウントと同じ流儀）。 */
+var kbVisitSending = false;
+function kbVisitSend(){
+  if(kbSettings.visitSent || kbVisitSending) return;
+  if(typeof fetch !== "function") return;
+  kbVisitSending = true;
+  fetch(PROFILE_COUNT_URL, {
+    method:"POST",
+    mode:"no-cors",
+    keepalive:true,
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({type:"visit", uid:kbUid(), edition:KB_EDITION})
+  }).then(function(){
+    kbVisitSending = false;
+    kbSettings.visitSent = true;
+    kbSaveSettings();
+  }, function(){
+    kbVisitSending = false;
+    /* 印を付けないので次回起動時に再送される */
+  });
+}
+
 /* ===== がんばったランキング（ST版 v2 beta） =====
    数え方：解いた問題の「種類数」（ユニーク数）。同じ問題の解き直しは数えない。
    正解・不正解は問わない。○×ドリルは対象外（通常問題のみ）。
@@ -2012,6 +2041,11 @@ function kbCountsLoad(){
       var c = data.counts;
       el.textContent = "参加人数 PT " + (c.PT | 0) + "人・OT " + (c.OT | 0) + "人・CE " + (c.CE | 0) + "人・ST " + (c.ST | 0) + "人（合計" + (data.total | 0) + "人）";
       el.style.display = "";
+      var kbVel = $("rank-visits");
+      if(kbVel && typeof data.visitsTotal === "number"){ /* v3.69: 開いた端末数（旧受け口の間は visitsTotal が返らないので出さない） */
+        kbVel.textContent = "開いた端末 " + (data.visitsTotal | 0) + "台";
+        kbVel.style.display = "";
+      }
     })
     .catch(function(){ /* 静かに表示しない */ });
 }
@@ -2341,7 +2375,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv41";
+var KB_APP_VERSION = "stv42";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -2597,6 +2631,7 @@ function closeProfile(){
   saveState();
   renderProfileBars();
   if(typeof kbGuestBarRender === "function") kbGuestBarRender();
+  if(window.__kbDeepPending && typeof kbDeepOpenQ === "function"){ var kbDeepPendingQ = window.__kbDeepPending; window.__kbDeepPending = null; kbDeepOpenQ(kbDeepPendingQ); } /* v3.69: 初回シートを閉じたら ?q= の問題を出す */
 }
 PROFILE_ICONS.forEach(function(ic, i){
   var b = document.createElement("button");
@@ -3030,6 +3065,23 @@ function kbYearToggle(force){
 }
 var kbYearToggleBtn = $("year-toggle");
 if(kbYearToggleBtn) kbYearToggleBtn.addEventListener("click", function(){ kbYearToggle(); });
+/* v3.69: 演習の大分類もアコーディオン式に（過去問の項目と同じ形）。
+   単一選択の仕様はそのまま。表示の同期は setFilter から呼ぶ */
+function kbUnitSync(){
+  var cur = $("unit-current");
+  if(!cur) return;
+  cur.textContent = filterUnit === "all" ? "すべて" : filterUnit;
+}
+function kbUnitToggle(force){
+  var wrap = $("unit-wrap"), btn = $("unit-toggle"), arrow = $("unit-arrow");
+  if(!wrap || !btn) return;
+  var open = typeof force === "boolean" ? force : wrap.style.display === "none";
+  wrap.style.display = open ? "" : "none";
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  if(arrow) arrow.textContent = open ? "▴" : "▾";
+}
+var kbUnitToggleBtn = $("unit-toggle");
+if(kbUnitToggleBtn) kbUnitToggleBtn.addEventListener("click", function(){ kbUnitToggle(); });
 var filterCat = "all";
 function qCat(q){
   if(q[0].indexOf("pt-")===0) return "pt";
@@ -3279,6 +3331,7 @@ function setFilter(year, unit, sub){
     b.classList.toggle("on", b.getAttribute("data-y")===year);
   });
   kbYearSync();
+  kbUnitSync();
   document.querySelectorAll("#unit-chips .tax-row").forEach(function(b){
     b.classList.toggle("on", b.getAttribute("data-unit")===unit);
   });
@@ -3484,6 +3537,7 @@ function kbShowResumeBanner(){
 }
 function kbHideResumeBanner(){ var card = $("resume-card"); if(card) card.style.display = "none"; if(window.kbApplyQuickStart) kbApplyQuickStart(); }
 function kbRefreshResumeCard(){
+  if(window.__kbDeepSuppressResume){ kbHideResumeBanner(); return; } /* v3.69: ?q= の問題を優先する起動では前回の続きを出さない */
   if(kbHasResume()) kbShowResumeBanner();
   else kbHideResumeBanner();
 }
@@ -5452,15 +5506,46 @@ document.querySelectorAll("[data-kb-home]").forEach(function(b){
   b.addEventListener("click", function(){ show("home"); });
 });
 
+/* v3.69: /q/ ページの「アプリでこの問題を解く」リンク（?q=<問題コード>）の受け口。
+   起動時に q を読み、自版の問題データにあるコードのときだけ、その問題を
+   「とりあえず1問」と同じ単問形式（答え合わせ＝記録あり）で直接開く。
+   存在しないコード・不正な値は無視して通常起動する。
+   再読み込みで繰り返し開かないよう、読み取り後に URL から q だけを取り除く
+   （stay=1 など他のパラメータは残す）。 */
+var kbDeepQ = null;
+function kbDeepOpenQ(q){
+  if(!q) return;
+  if(typeof kbHideResumeBanner === "function") kbHideResumeBanner(); /* ?q= が前回の続き表示より優先 */
+  window.__kbBypassScope = true; /* リンクで指定された問題は区分の範囲外でもそのまま開く（メモ・関連問題と同じ扱い） */
+  startQuiz([q], "問題 " + q[0], "one");
+}
+try{
+  var kbDeepRaw = new URLSearchParams(location.search).get("q");
+  if(kbDeepRaw){
+    var kbDeepCode = String(kbDeepRaw).trim();
+    var kbDeepMap = kbQmap();
+    if(kbDeepMap[kbDeepCode]) kbDeepQ = kbDeepMap[kbDeepCode];
+    else if(kbDeepMap[kbDeepCode.toLowerCase()]) kbDeepQ = kbDeepMap[kbDeepCode.toLowerCase()];
+    if(kbDeepQ) window.__kbDeepSuppressResume = true; /* この起動では前回の続き表示より ?q= を優先する */
+    try{
+      var kbDeepUrl = new URL(location.href);
+      kbDeepUrl.searchParams.delete("q");
+      history.replaceState(null, "", kbDeepUrl.toString());
+    }catch(kbDeepUrlErr){}
+  }
+}catch(kbDeepErr){ /* 読めなければ通常起動 */ }
+
 /* v3.42: 初期化の末尾を try/catch で包み、途中で例外が出ても必ずスプラッシュを消す（読み込み画面で止めない） */
 try{
 kbMarkVisitedToday(); /* v3.56: 開いた日も継続に数える */
 refreshHome();
 kbApplyShowOne();
-if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
+if(kbDeepQ){ /* v3.69: ?q= の問題を優先するので、レジューム表示・自動1問は出さない */ }
+else if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
 else if(kbSettings.showOne && profile && !studiedToday()) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
-sendProfileCountSignal(); kbRegisterSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
-if(!profile) openProfile(true); /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった） */
+sendProfileCountSignal(); kbRegisterSend(); kbVisitSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
+if(!profile){ window.__kbDeepPending = kbDeepQ; openProfile(true); } /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった）。v3.69: ?q= の問題はシートを閉じたあとに出す */
+else if(kbDeepQ) kbDeepOpenQ(kbDeepQ);
 }catch(kbInitErr){
 window.kbInitError = String((kbInitErr && kbInitErr.message) || kbInitErr);
 try{ localStorage.setItem("kb-init-error", window.kbInitError); }catch(kbLsErr){ }
