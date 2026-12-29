@@ -1,17 +1,18 @@
-/* 国試分解 Service Worker（CE版 cev46 / オフライン対応・読み込み高速化）
+/* 国試分解 Service Worker（CE版 cev47 / オフライン対応・読み込み高速化）
    役割は1つだけ：この版のページ（HTML）を「キャッシュ優先＋裏で更新」で返し、
    一度開いた端末では、次から電波が悪くても・オフラインでもすぐ開けるようにする。
    裏で取得した新しい版はキャッシュに入れ替わり、版数チェック（version.json照合）と
    更新バナーが従来どおり「新しいバージョン」を知らせる。
-   - 扱うのは自分のフォルダ配下へのナビゲーション（画面を開く通信）と、
-     図の画像ファイル（fig/ フォルダ）だけ。それ以外はすべて素通り。
+   - 扱うのは自分のアプリ本体ページへのナビゲーション（画面を開く通信）と、
+     図の画像ファイル（fig/ フォルダ）だけ。それ以外（/q/ 配下などの
+     静的ページを含む）はすべて素通り。
    - 図は「一度見たら端末に保存する」方式（kb-fig-v1）。版が上がっても消さない
      （図の中身は問題コードごとに変わらないため）。アプリ本体の更新で
      キャッシュを全消去したときは、見た図からまた保存し直す。
    - version.json は扱わない（版数チェックは従来どおりネットワークで判定され、更新バナーと競合しない）。
    - 受け口（script.google.com）など他ドメインの通信には一切干渉しない。
    - 他版のフォルダ（/ce/・/st/ など）には干渉しない。 */
-var CACHE_NAME = "kb-ce-cev46";
+var CACHE_NAME = "kb-ce-cev47";
 var FIG_CACHE_NAME = "kb-fig-v1"; /* 図の保存場所（全版共通・版が上がっても消さない） */
 var CACHE_PREFIX = "kb-ce-";
 var INDEX_KEY = self.registration.scope;
@@ -72,6 +73,11 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   if (req.mode !== "navigate") return;                          /* version.json 等は素通り（キャッシュしない） */
+  /* v3.70: 応答するのは、この版のアプリ本体ページへのナビゲーションだけ。
+     /q/ 配下などの静的ページは素通りさせ、キャッシュにも入れない
+     （全ナビゲーションを傍受すると、裏で取得した静的ページのHTMLが
+       アプリ本体のキャッシュに混入し、表示が入れ替わる不具合があったため） */
+  if (url.pathname !== SCOPE_PATH && url.pathname !== SCOPE_PATH + "index.html") return;
   e.respondWith(
     caches.open(CACHE_NAME).then(function (c) {
       return c.match(INDEX_KEY, { ignoreSearch: true }).then(function (hit) {
