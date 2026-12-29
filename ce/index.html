@@ -171,7 +171,9 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 .q-count{margin-left:auto; font-weight:900; font-variant-numeric:tabular-nums}
 .progress{height:9px; background:var(--chip); border-radius:999px; overflow:hidden; margin-bottom:10px}
 .progress i{display:block; height:100%; background:var(--accent); border-radius:999px; transition:width .35s ease}
-.q-meta{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:4px}
+.q-meta{display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:4px}
+/* v3.66: 問題カードのタグチップをコンパクトにして横に並びやすくする */
+.q-meta .tag{font-size:.68rem; padding:1px 7px}
 .q-mystats{text-align:right; font-size:.74rem; color:var(--sub); margin:-4px 0 4px; font-variant-numeric:tabular-nums}
 .q-mystats.weak{color:var(--accent); font-weight:700}
 .q-text{font-size:1.16rem; font-weight:900; line-height:1.5; margin:0}
@@ -373,6 +375,11 @@ a.ce-card.subtle{box-shadow:none; background:var(--surface2)}
 #view-simple .simple-seg{padding:2px 3px; gap:3px}
 #view-simple .simple-seg button{padding:3px 9px; font-size:.82rem}
 #view-simple .simple-unit-toggle{margin-top:4px; font-size:.74rem}
+/* v3.66: 項目・中項目はチップ形式にして見やすくする（選択中は色を付ける） */
+#view-simple #simple-unit-seg, #view-simple #simple-sub-seg{background:none; border:0; padding:0; gap:6px}
+#view-simple #simple-unit-seg button, #view-simple #simple-sub-seg button{flex:0 0 auto; border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:999px; padding:4px 12px; font-size:.82rem}
+#view-simple #simple-unit-seg button.on, #view-simple #simple-sub-seg button.on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:none}
+@media (prefers-color-scheme: dark){ #view-simple #simple-unit-seg button.on, #view-simple #simple-sub-seg button.on{background:#1e5b8a; border-color:#1e5b8a} }
 /* v3.62: 種別は区分（左）と午前・午後（右）の横並び2グループに分け、間に仕切りを入れる */
 .simple-kind-row{display:flex; align-items:stretch; gap:8px}
 .simple-kind-group{flex:1 1 0; min-width:0}
@@ -1028,7 +1035,7 @@ setTimeout(window.kbSplashStuck, 15000);
           </div>
         </div>
       </div>
-      <button type="button" class="simple-unit-toggle" id="simple-unit-toggle" aria-expanded="false"><span>項目：<span id="simple-unit-current">すべて</span></span><span class="simple-unit-arrow" id="simple-unit-arrow">▾</span></button>
+      <button type="button" class="simple-unit-toggle" id="simple-unit-toggle" aria-expanded="false"><span>項目（複数選択可）：<span id="simple-unit-current">すべて</span></span><span class="simple-unit-arrow" id="simple-unit-arrow">▾</span></button>
       <div id="simple-unit-wrap" style="display:none">
         <div class="seg simple-seg" id="simple-unit-seg" role="group" aria-label="項目"></div>
         <div id="simple-sub-wrap" style="display:none">
@@ -5392,7 +5399,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev42";
+var KB_APP_VERSION = "cev43";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -6935,11 +6942,13 @@ if(kbTaFinishBtn) kbTaFinishBtn.addEventListener("click", finishTimeAttack);
    操作は不要で、スクロールすれば選んだ分は全部見られる。 */
 var kbSimpleList = [];
 var kbSimpleSig = null;
-var kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
+var kbSimpleFilter = { year:"all", kind:"all", ampm:"all", units:[], subs:[] };
 /* ===== 過去問タブの絞り込み条件を保存し、開き直しても前回の条件を復元する =====
    演習側の kbSaveFilter／kbRestoreFilter（KB_FILTER_KEY）と同じ考え方。
    保存が無いとき（初回）は従来どおり「すべて」がデフォルト。
-   復元が終わるまでは保存しない（初期化中のデフォルト値で前回の保存を上書きしないため）。 */
+   復元が終わるまでは保存しない（初期化中のデフォルト値で前回の保存を上書きしないため）。
+   v3.66: 項目・中項目の複数選択に合わせて保存形式を units / subs の配列にした。
+   v3.65までの形式（unit / sub の文字列）も、従来の読み替えを通して復元する。 */
 var KB_SIMPLE_FILTER_KEY = "kokushi-bunkai-ce-simple-filter-v1";
 var kbSimpleFilterLive = false;
 function kbSimpleSaveFilter(){
@@ -6947,18 +6956,29 @@ function kbSimpleSaveFilter(){
   try{
     localStorage.setItem(KB_SIMPLE_FILTER_KEY, JSON.stringify({
       year: kbSimpleFilter.year, kind: kbSimpleFilter.kind, ampm: kbSimpleFilter.ampm,
-      unit: kbSimpleFilter.unit, sub: kbSimpleFilter.sub
+      units: kbSimpleFilter.units, subs: kbSimpleFilter.subs
     }));
   }catch(e){}
 }
 function kbSimpleRestoreFilter(){
   var saved = null;
   try{ saved = JSON.parse(localStorage.getItem(KB_SIMPLE_FILTER_KEY) || "null"); }catch(e){}
-  kbSimpleFilter = { year:"all", kind:"all", ampm:"all", unit:"all", sub:"all" };
+  kbSimpleFilter = { year:"all", kind:"all", ampm:"all", units:[], subs:[] };
   if(saved && typeof saved === "object"){
-    ["year","kind","ampm","unit","sub"].forEach(function(k){
+    ["year","kind","ampm"].forEach(function(k){
       if(typeof saved[k] === "string") kbSimpleFilter[k] = saved[k];
     });
+    if(Array.isArray(saved.units)){
+      /* v3.66の保存形式（複数選択: units / subs は配列） */
+      kbSimpleFilter.units = saved.units.filter(function(u){ return typeof u === "string" && u !== "all"; });
+      if(kbSimpleFilter.units.length === 1 && Array.isArray(saved.subs)){
+        kbSimpleFilter.subs = saved.subs.filter(function(s){ return typeof s === "string" && s !== "all"; });
+      }
+    } else if(typeof saved.unit === "string" && saved.unit !== "all"){
+      /* v3.65までの保存形式（unit / sub は文字列） */
+      kbSimpleFilter.units = [saved.unit];
+      if(typeof saved.sub === "string" && saved.sub !== "all") kbSimpleFilter.subs = [saved.sub];
+    }
   }
   kbSimpleFilterLive = true;
 }
@@ -6990,6 +7010,23 @@ function kbSimpleSeg(seg, items, current, onPick){
       seg.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x === b); });
       onPick(it.v);
     });
+    seg.appendChild(b);
+  });
+}
+/* v3.66: 項目・中項目の複数選択用セグ。selected は選択中の値の配列で、
+   空のときは「すべて」が選択状態になる。「すべて」を押すと選択をすべて外す。 */
+function kbSimpleSegMulti(seg, items, selected, onToggle){
+  if(!seg) return;
+  seg.innerHTML = "";
+  items.forEach(function(it){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = it.t;
+    b.setAttribute("data-v", it.v);
+    var on = it.v === "all" ? selected.length === 0 : selected.indexOf(it.v) >= 0;
+    if(on) b.className = "on";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.addEventListener("click", function(){ onToggle(it.v); });
     seg.appendChild(b);
   });
 }
@@ -7041,18 +7078,33 @@ function kbSimpleBuildFilters(pool){
   }
   var units = [];
   pool.forEach(function(q){ var u = qMajor(q); if(u && units.indexOf(u) < 0) units.push(u); });
-  if(kbSimpleFilter.unit !== "all" && units.indexOf(kbSimpleFilter.unit) < 0){ kbSimpleFilter.unit = "all"; kbSimpleFilter.sub = "all"; }
-  kbSimpleSeg($("simple-unit-seg"),
+  kbSimpleFilter.units = kbSimpleFilter.units.filter(function(u){ return units.indexOf(u) >= 0; });
+  if(kbSimpleFilter.units.length !== 1) kbSimpleFilter.subs = [];
+  kbSimpleSegMulti($("simple-unit-seg"),
     [{v:"all", t:"すべて"}].concat(units.map(function(u){ return {v:u, t:u}; })),
-    kbSimpleFilter.unit,
-    function(v){ kbSimpleFilter.unit = v; kbSimpleFilter.sub = "all"; kbSimpleBuildSubs(pool); kbSimpleUnitSync(); if(v === "all") kbSimpleUnitToggle(false); kbSimpleApply(); kbSimpleSaveFilter(); });
+    kbSimpleFilter.units,
+    function(v){
+      if(v === "all"){
+        kbSimpleFilter.units = []; kbSimpleFilter.subs = [];
+        kbSimpleBuildFilters(pool); kbSimpleUnitSync(); kbSimpleUnitToggle(false);
+      } else {
+        var ix = kbSimpleFilter.units.indexOf(v);
+        if(ix >= 0) kbSimpleFilter.units.splice(ix, 1); else kbSimpleFilter.units.push(v);
+        if(kbSimpleFilter.units.length !== 1) kbSimpleFilter.subs = [];
+        kbSimpleBuildFilters(pool); kbSimpleUnitSync();
+      }
+      kbSimpleApply(); kbSimpleSaveFilter();
+    });
   kbSimpleBuildSubs(pool);
 }
 function kbSimpleUnitSync(){
   var cur = $("simple-unit-current");
   if(!cur) return;
   var f = kbSimpleFilter;
-  cur.textContent = f.unit === "all" ? "すべて" : (f.sub === "all" ? f.unit : f.unit + " › " + f.sub);
+  if(!f.units.length){ cur.textContent = "すべて"; return; }
+  if(f.units.length > 1){ cur.textContent = f.units[0] + "＋" + (f.units.length - 1); return; }
+  var u1 = f.units[0];
+  cur.textContent = !f.subs.length ? u1 : (f.subs.length === 1 ? u1 + " › " + f.subs[0] : u1 + " › " + f.subs[0] + "＋" + (f.subs.length - 1));
 }
 function kbSimpleYearSync(){
   var cur = $("simple-year-current");
@@ -7078,17 +7130,25 @@ function kbSimpleUnitToggle(force){
 function kbSimpleBuildSubs(pool){
   var wrap = $("simple-sub-wrap"), seg = $("simple-sub-seg");
   if(!wrap || !seg) return;
-  if(kbSimpleFilter.unit === "all"){ wrap.style.display = "none"; seg.innerHTML = ""; return; }
+  if(kbSimpleFilter.units.length !== 1){ wrap.style.display = "none"; seg.innerHTML = ""; return; }
+  var unit = kbSimpleFilter.units[0];
   var subs = [];
   pool.forEach(function(q){
-    if(qMajor(q) === kbSimpleFilter.unit){ var s2 = qSub(q); if(s2 && subs.indexOf(s2) < 0) subs.push(s2); }
+    if(qMajor(q) === unit){ var s2 = qSub(q); if(s2 && subs.indexOf(s2) < 0) subs.push(s2); }
   });
-  if(kbSimpleFilter.sub !== "all" && subs.indexOf(kbSimpleFilter.sub) < 0) kbSimpleFilter.sub = "all";
+  kbSimpleFilter.subs = kbSimpleFilter.subs.filter(function(s2){ return subs.indexOf(s2) >= 0; });
   wrap.style.display = "";
-  kbSimpleSeg(seg,
+  kbSimpleSegMulti(seg,
     [{v:"all", t:"すべて"}].concat(subs.map(function(s2){ return {v:s2, t:s2}; })),
-    kbSimpleFilter.sub,
-    function(v){ kbSimpleFilter.sub = v; kbSimpleUnitSync(); kbSimpleUnitToggle(false); kbSimpleApply(); kbSimpleSaveFilter(); });
+    kbSimpleFilter.subs,
+    function(v){
+      if(v === "all"){ kbSimpleFilter.subs = []; }
+      else {
+        var ix = kbSimpleFilter.subs.indexOf(v);
+        if(ix >= 0) kbSimpleFilter.subs.splice(ix, 1); else kbSimpleFilter.subs.push(v);
+      }
+      kbSimpleBuildSubs(pool); kbSimpleUnitSync(); kbSimpleApply(); kbSimpleSaveFilter();
+    });
 }
 /* 種別（共通／専門／実地）の判定は既存の qCat と qIsJicchi（v3.49）に合わせる。
    専門は実地問題を含み、実地は専門の部分集合。 */
@@ -7112,8 +7172,8 @@ function kbSimpleApply(pool){
     if(f.kind === "jicchi" && kbSimpleKind(q) !== "jicchi") return false;
     if(f.ampm === "am" && kbSimpleAmPm(q) !== "am") return false;
     if(f.ampm === "pm" && kbSimpleAmPm(q) !== "pm") return false;
-    if(f.unit !== "all" && qMajor(q) !== f.unit) return false;
-    if(f.sub !== "all" && qSub(q) !== f.sub) return false;
+    if(f.units.length && f.units.indexOf(qMajor(q)) < 0) return false;
+    if(f.units.length === 1 && f.subs.length && f.subs.indexOf(qSub(q)) < 0) return false;
     return true;
   });
   var list = $("simple-list"); if(!list) return;
@@ -7260,6 +7320,13 @@ function kbSimpleCard(q){
   viewBtn.textContent = "答え・解説を見る";
   viewBtn.addEventListener("click", function(){ kbSimpleView(state, q, card); });
   actions.appendChild(viewBtn);
+  var closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "btn ghost block simple-close";
+  closeBtn.textContent = "閉じる";
+  closeBtn.style.display = "none";
+  closeBtn.addEventListener("click", function(){ kbSimpleClose(state, q, card); });
+  actions.appendChild(closeBtn);
   card.appendChild(actions);
   return card;
 }
@@ -7308,6 +7375,34 @@ function kbSimpleHideActions(card){
   if(checkBtn) checkBtn.style.display = "none";
   var viewBtn = card.querySelector(".simple-view");
   if(viewBtn) viewBtn.style.display = "none";
+  var closeBtn = card.querySelector(".simple-close");
+  if(closeBtn) closeBtn.style.display = "";
+}
+/* v3.66: 閉じる。解説と判定を畳んで、元の問題だけの表示に戻す。
+   答え合わせで付けた学習記録は取り消さない（記録はそのまま残る）。 */
+function kbSimpleClose(state, q, card){
+  state.checked = false;
+  state.viewed = false;
+  state.selected = {};
+  card.querySelectorAll(".choice").forEach(function(el){
+    el.classList.remove("revealed", "correct", "wrongpick", "just-correct", "sel");
+    el.disabled = false;
+    el.setAttribute("aria-pressed", "false");
+    var mark = el.querySelector(".c-mark");
+    if(mark){ mark.textContent = ""; mark.style.color = ""; }
+  });
+  var v = card.querySelector(".verdict");
+  if(v){ v.className = "verdict"; v.innerHTML = ""; }
+  var own = card.querySelector(".simple-own");
+  if(own){ own.style.display = "none"; own.textContent = ""; }
+  var bunkai = card.querySelector(".bunkai");
+  if(bunkai) bunkai.classList.remove("on");
+  var checkBtn = card.querySelector(".simple-check");
+  if(checkBtn){ checkBtn.style.display = ""; checkBtn.disabled = true; }
+  var viewBtn = card.querySelector(".simple-view");
+  if(viewBtn) viewBtn.style.display = "";
+  var closeBtn = card.querySelector(".simple-close");
+  if(closeBtn) closeBtn.style.display = "none";
 }
 /* 閲覧モード: 解かなくても正解と解説が見られる。学習記録には数えない。 */
 function kbSimpleView(state, q, card){
