@@ -589,6 +589,13 @@ a.split-half p{line-height:1.45}
 .verdict{padding-top:6px; padding-bottom:6px}
 #kb-iab-main{line-height:1.42}
 #kb-iab-hint{line-height:1.42}
+/* v3.68: 初回（プロフィール未設定）の設定シートは簡略表示にし、追加設定は折りたたみから開く */
+#profile-sheet.kb-first #profile-more{display:none}
+#profile-sheet.kb-first #profile-more.open{display:block}
+#profile-sheet.kb-first .lead-note{display:none}
+/* v3.68: アコーディオン見出し（年度・項目・中項目）を枠つきボタン風にして、押せることが分かるようにする */
+.simple-unit-toggle{border:1px solid var(--line); border-radius:10px; padding:7px 10px; background:var(--surface)}
+#sub-label{border:1px solid var(--line); border-radius:10px; padding:7px 10px; background:var(--surface)}
 </style>
 
 <style>
@@ -896,6 +903,9 @@ setTimeout(window.kbSplashStuck, 15000);
 
     <div class="sec">
       <div class="sec-head"><h2>出題基準の項目・年度で絞る</h2><span class="small">令和8年版 ・ 全9科目</span></div>
+      <div class="filter-bar" style="margin:0 0 10px">
+        <button class="btn block" type="button" id="btn-filtered-top">この条件で解く</button>
+      </div>
       <div class="card kb-filter-card">
         <button type="button" class="simple-unit-toggle" id="year-toggle" aria-expanded="false" style="margin-top:0"><span>年度：<span id="year-current">すべて</span></span><span class="simple-unit-arrow" id="year-arrow">▾</span></button>
         <div id="year-wrap" style="display:none">
@@ -958,7 +968,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <p class="small" id="q-own-rate" style="display:none;margin:8px 2px 0"></p>
       <div class="bunkai" id="q-bunkai">
         <h3>選択肢分解</h3>
-        <div class="b-row"><div class="b-lab">戻る単元</div><div class="b-val" id="b-back"></div></div>
+        <div class="b-row"><div class="b-lab">復習する単元</div><div class="b-val" id="b-back"></div></div>
         <div class="b-row"><div class="b-lab">絞る範囲</div><div class="b-val" id="b-narrow"></div></div>
         <div class="b-row"><div class="b-lab">派生知識</div><div class="b-val" id="b-derive"></div></div>
         <div class="b-row"><div class="b-lab">キーワード</div><div class="b-val" id="b-keys"></div></div>
@@ -983,9 +993,9 @@ setTimeout(window.kbSplashStuck, 15000);
           <span class="cmt-count" id="cmt-count"></span>
           <button type="button" class="cmt-act cmt-toggle" id="cmt-hide">非表示にする</button>
         </div>
-        <p class="cmt-rule">問題についての質問・教え合い専用です。連絡先・SNS ID・個人情報は書けません。</p>
-        <p class="cmt-proto">試作のため、この端末だけに保存され、他の人にはまだ見えません。</p>
-        <div class="cmt-locked" id="cmt-locked">答え合わせのあとに見られます。<br>ネタバレ防止のため、回答前は開けません。</div>
+        <p class="cmt-rule" id="cmt-rule">問題についての質問・教え合い専用です。連絡先・SNS ID・個人情報は書けません。</p>
+        <p class="cmt-proto" id="cmt-proto">試作のため、この端末だけに保存され、他の人にはまだ見えません。</p>
+        <div class="cmt-locked" id="cmt-locked">質問・コメントは答え合わせのあとで見られます。</div>
         <div id="cmt-body" style="display:none">
           <div class="cmt-status" id="cmt-status" role="status" aria-live="polite"></div>
           <div class="cmt-list" id="cmt-list"></div>
@@ -1014,9 +1024,9 @@ setTimeout(window.kbSplashStuck, 15000);
   </section>
 
   <!-- ===== シンプル過去問 ===== -->
-  <section class="view" id="view-simple" aria-label="シンプル過去問">
-    <div class="sec-head"><h2>シンプル過去問</h2><span class="small" id="simple-count"></span></div>
-    <p class="small" style="margin:0 2px 8px">「答え・解説を見る」で正解と解説が見られます。</p>
+  <section class="view" id="view-simple" aria-label="過去問">
+    <div class="sec-head"><h2>過去問</h2><span class="small" id="simple-count"></span></div>
+    <p class="small" style="margin:0 2px 8px">「答え合わせ」は学習記録に残ります。「答え・解説を見る」は記録に残りません（正解と解説だけ見られます）。</p>
     <div class="card kb-filter-card" style="margin-bottom:10px">
       <button type="button" class="simple-unit-toggle" id="simple-year-toggle" aria-expanded="false" style="margin-top:0"><span>年度：<span id="simple-year-current">すべて</span></span><span class="simple-unit-arrow" id="simple-year-arrow">▾</span></button>
       <div id="simple-year-wrap" style="display:none">
@@ -1069,6 +1079,7 @@ setTimeout(window.kbSplashStuck, 15000);
   <!-- ===== 分解ドリル ===== -->
   <section class="view" id="view-drill" aria-label="分解ドリル（○×クイズ）">
     <div class="sec-head"><h2>分解ドリル（○×クイズ）</h2><span class="tag" id="drill-state-badge">無料お試し</span></div>
+    <p class="small" style="margin:0 2px 8px">過去問の選択肢を1つずつ文にして、○×で判定するクイズです。最初の100問は無料のお試しで、答えると残りが減ります。</p>
 
     <div id="drill-play">
       <div class="q-top">
@@ -1276,6 +1287,14 @@ setTimeout(window.kbSplashStuck, 15000);
         <p>出題基準の大分類（9科目）・中分類（節）ごとに絞って解けます。年度別では第39回〜第32回から選べます。</p>
       </div>
       <div class="card" style="margin-top:12px">
+        <h3>選択肢分解の見方</h3>
+        <p>答え合わせのあとに出る「選択肢分解」には、復習の手がかりが4つ並びます。</p>
+        <p style="margin-top:8px">・<b>復習する単元</b>：その問題の土台になる単元です。間違えたら、まずここを復習すると効率よく学べます。</p>
+        <p style="margin-top:8px">・<b>絞る範囲</b>：選択肢を絞り込むための考え方や覚え方です。</p>
+        <p style="margin-top:8px">・<b>派生知識</b>：その問題とあわせて覚えておきたい関連知識です。</p>
+        <p style="margin-top:8px">・<b>キーワード</b>：答えの手がかりになる言葉です。</p>
+      </div>
+      <div class="card" style="margin-top:12px">
         <h3>分解ドリル</h3>
         <p>過去問の選択肢を1つずつ○×問題にしたクイズです。CE版では全問を無料で解けます。</p>
       </div>
@@ -1360,7 +1379,8 @@ setTimeout(window.kbSplashStuck, 15000);
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題されます。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="small" style="margin:6px 0 0">ニックネームだけで始められます（メールアドレス・パスワードは不要です）。学習記録はこの端末に自動保存されます。</p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -1386,7 +1406,9 @@ setTimeout(window.kbSplashStuck, 15000);
       <button type="button" data-role="CE">CE学生<small>臨床工学技士</small></button>
       <button type="button" data-role="ST">ST学生<small>言語聴覚士</small></button>
     </div>
+    <p class="small" id="profile-role-note" style="display:none;margin:6px 0 0">区分を選んでください。</p>
 
+    <div id="profile-more">
     <p class="small" style="margin:14px 0 8px">現役の方は、下のボタンから現役PT・OT向けページへ移動できます（区分は変わりません）。問題を解く場合は、上のPT学生／OT学生を選んでください。</p>
     <div class="pro-seg" role="group" aria-label="現役の方はこちら">
       <button type="button" id="btn-role-pro-pt">現役PT<small>現役PT・OT向けページへ ›</small></button>
@@ -1427,7 +1449,8 @@ setTimeout(window.kbSplashStuck, 15000);
     <button class="btn ghost block" type="button" id="handover-load-btn" style="margin-top:8px">このコードで引き継ぐ</button>
     <p class="small" id="handover-load-msg" style="margin:8px 0 0"></p>
     <button class="btn ghost block" type="button" id="kb-reload-btn" style="margin-top:10px">アプリを再読み込み</button>
-
+    </div>
+    <button class="btn ghost block" type="button" id="profile-more-toggle" style="display:none;margin-bottom:10px" aria-expanded="false">引き継ぎコード・その他設定を開く</button>
     <div class="sheet-actions">
       <button class="btn accent block" type="button" id="profile-save">保存してはじめる</button>
       <button class="btn ghost block" type="button" id="profile-skip">あとで設定する</button>
@@ -4907,7 +4930,7 @@ function kbGuestBarRender(){
     }
     if(act){ act.textContent = "この職種に変更する"; act.style.display = ""; }
   }else{
-    if(txt) txt.textContent = "見学モード中（プロフィール未設定）｜ランキング・参加人数にはカウントされません";
+    if(txt) txt.textContent = "プロフィールを設定すると、がんばったランキングに参加できます";
     if(home) home.style.display = "none";
     if(act){ act.textContent = "プロフィールを設定する"; act.style.display = ""; }
   }
@@ -5399,7 +5422,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev44";
+var KB_APP_VERSION = "cev45";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5430,7 +5453,7 @@ function kbShowUpdateBanner(){
   var bar = document.createElement("div");
   bar.id = "kb-update-banner";
   bar.setAttribute("style", "position:fixed;top:0;left:0;right:0;z-index:9999;background:#e0653a;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(0,0,0,.25)");
-  bar.innerHTML = "<span style=\"flex:1;font-weight:700;font-size:.92rem\">新しいバージョンがあります</span>"
+  bar.innerHTML = "<span style=\"flex:1\"><span style=\"font-weight:700;font-size:.92rem\">新しいバージョンがあります</span><br><span style=\"font-size:.75rem;opacity:.92\">更新するとアプリが再読み込みされます。学習記録は消えません</span></span>"
     + "<button type=\"button\" id=\"kb-update-btn\" style=\"background:#fff;color:#c24e22;border:0;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer\">更新する</button>"
     + "<button type=\"button\" id=\"kb-update-close\" aria-label=\"閉じる\" style=\"background:transparent;color:#fff;border:0;font-size:1.1rem;cursor:pointer;padding:4px 6px\">×</button>";
   document.body.appendChild(bar);
@@ -5615,12 +5638,15 @@ function renderProfileDraft(){
   });
   var curIcon = $("profile-icon-current"); /* 本体 v3.18 と同じ: 現在アイコン表示も下書きに同期する */
   if(curIcon){ var dic = profileIcon(draftIcon); curIcon.innerHTML = dic.svg; curIcon.style.background = dic.color; }
-  $("profile-save").disabled = !$("profile-name").value.trim();
+  $("profile-save").disabled = !$("profile-name").value.trim() || !draftRole;
+  var kbRoleNote = $("profile-role-note"); if(kbRoleNote) kbRoleNote.style.display = draftRole ? "none" : "";
+  var kbNameNote = $("profile-name-note");
+  if(kbNameNote && !$("profile-name").value.trim()){ kbNameNote.textContent = "ニックネームを入力すると保存できます。"; kbNameNote.style.display = ""; }
 }
 function openProfile(firstRun){
   profileFirstRun = !!firstRun;
   var kbSharedRole = (kbSharedProfileRead() || {}).role;
-  draftRole = KB_PROFILE_ROLES.indexOf(kbSharedRole) !== -1 ? kbSharedRole : (profile ? profile.role : "CE");
+  draftRole = KB_PROFILE_ROLES.indexOf(kbSharedRole) !== -1 ? kbSharedRole : (profile ? profile.role : "");
   draftIcon = profile ? profile.icon : 0;
   $("profile-name").value = profile ? profile.name : "";
   $("profile-title").textContent = firstRun ? "プロフィール設定" : "設定";
@@ -5628,12 +5654,21 @@ function openProfile(firstRun){
   $("profile-skip").textContent = firstRun ? "あとで設定する" : "キャンセル";
   renderProfileDraft();
   kbSetIconPicker(!profile); /* プロフィール未設定（初回）は候補を最初から開き、設定済みは現在アイコンだけ表示する */
-  var nameNote = $("profile-name-note"); if(nameNote) nameNote.style.display = "none";
+  var nameNote = $("profile-name-note");
+  if(nameNote){
+    if($("profile-name").value.trim()){ nameNote.style.display = "none"; }
+    else { nameNote.textContent = "ニックネームを入力すると保存できます。"; nameNote.style.display = ""; }
+  }
   if(typeof kbApplyShowOne === "function") kbApplyShowOne();
   if(typeof kbApplyShowToday === "function") kbApplyShowToday();
   if(typeof kbApplyCommentsVisible === "function") kbApplyCommentsVisible();
   if(typeof kbApplyRankingJoin === "function") kbApplyRankingJoin();
   if(typeof kbApplyNews === "function") kbApplyNews();
+  var kbSheetEl = $("profile-sheet");
+  kbSheetEl.classList.toggle("kb-first", !profile);
+  var kbMoreEl = $("profile-more"); if(kbMoreEl) kbMoreEl.classList.remove("open");
+  var kbMoreBtn = $("profile-more-toggle");
+  if(kbMoreBtn){ kbMoreBtn.style.display = !profile ? "" : "none"; kbMoreBtn.setAttribute("aria-expanded", "false"); kbMoreBtn.textContent = "引き継ぎコード・その他設定を開く"; }
   $("profile-sheet").classList.add("on");
   if(!profile) $("profile-name").focus(); /* フォーカスはプロフィール未設定のときだけ（本体 v3.17 と同じ） */
 }
@@ -5815,6 +5850,14 @@ $("profile-save").addEventListener("click", function(){
   kbProfileSaveExec();
 });
 $("profile-skip").addEventListener("click", closeProfile);
+/* v3.68: 初回（簡略表示）のときだけ出す「その他設定」の開閉 */
+var kbMoreToggleEl = $("profile-more-toggle");
+if(kbMoreToggleEl) kbMoreToggleEl.addEventListener("click", function(){
+  var m = $("profile-more"); if(!m) return;
+  var open = m.classList.toggle("open");
+  kbMoreToggleEl.setAttribute("aria-expanded", open ? "true" : "false");
+  kbMoreToggleEl.textContent = open ? "引き継ぎコード・その他設定を閉じる" : "引き継ぎコード・その他設定を開く";
+});
 $("profile-sheet").addEventListener("click", function(e){ if(e.target === this) closeProfile(); });
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape" && $("profile-sheet").classList.contains("on")) closeProfile();
@@ -6281,8 +6324,7 @@ function renderUnitChips(){
     b.type = "button"; b.className = "tax-row" + (sel ? " on" : "");
     b.setAttribute("data-unit", u.name);
     b.setAttribute("aria-pressed", sel ? "true" : "false");
-    b.innerHTML = '<span class="t-num" style="background:' + u.color + '">' + esc(u.num) + '</span>' +
-      '<span class="t-main"><span class="t-name">' + esc(u.name) + '</span>' +
+    b.innerHTML = '<span class="t-main"><span class="t-name">' + esc(u.name) + '</span>' +
       '<span class="t-sub">節' + u.subs.length + ' ・ ' + (n ? n + "問収録" : "収録なし") + '</span>' +
       (n ? cardProgHTML(kbMenuUnitProgress(u.name), kbUnitRateLabel(u.name)) : '') + '</span>' +
       '<span class="t-check" aria-hidden="true">✓</span>';
@@ -6385,6 +6427,8 @@ $("set-one").addEventListener("click", startOne);
 $("btn-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-today").addEventListener("click", function(){ startQuiz(todaySet(), "今日の5問"); });
 $("set-timeattack").addEventListener("click", function(){ startQuiz(shuffle(profilePool()).slice(0,10), "タイムアタック10問", "timeattack"); });
+var kbFilteredTop = $("btn-filtered-top");
+if(kbFilteredTop) kbFilteredTop.addEventListener("click", function(){ $("btn-filtered").click(); });
 $("btn-filtered").addEventListener("click", function(){
   var pool = filteredQuestions();
   var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool));
@@ -7301,7 +7345,7 @@ function kbSimpleCard(q){
   var bunkai = document.createElement("div");
   bunkai.className = "bunkai";
   bunkai.innerHTML = '<h3>選択肢分解</h3>' +
-    '<div class="b-row"><div class="b-lab">戻る単元</div><div class="b-val kb-b-back"></div></div>' +
+    '<div class="b-row"><div class="b-lab">復習する単元</div><div class="b-val kb-b-back"></div></div>' +
     '<div class="b-row"><div class="b-lab">絞る範囲</div><div class="b-val kb-b-narrow"></div></div>' +
     '<div class="b-row"><div class="b-lab">派生知識</div><div class="b-val kb-b-derive"></div></div>' +
     '<div class="b-row"><div class="b-lab">キーワード</div><div class="b-val kb-b-keys"></div></div>';
@@ -7327,6 +7371,12 @@ function kbSimpleCard(q){
   closeBtn.style.display = "none";
   closeBtn.addEventListener("click", function(){ kbSimpleClose(state, q, card); });
   actions.appendChild(closeBtn);
+  var closeNote = document.createElement("p");
+  closeNote.className = "small simple-close-note";
+  closeNote.style.display = "none";
+  closeNote.style.margin = "8px 2px 0";
+  closeNote.textContent = "閉じると答え合わせもできます。";
+  actions.appendChild(closeNote);
   card.appendChild(actions);
   return card;
 }
@@ -7403,6 +7453,8 @@ function kbSimpleClose(state, q, card){
   if(viewBtn) viewBtn.style.display = "";
   var closeBtn = card.querySelector(".simple-close");
   if(closeBtn) closeBtn.style.display = "none";
+  var kbCloseNote2 = card.querySelector(".simple-close-note");
+  if(kbCloseNote2) kbCloseNote2.style.display = "none";
 }
 /* 閲覧モード: 解かなくても正解と解説が見られる。学習記録には数えない。 */
 function kbSimpleView(state, q, card){
@@ -7413,6 +7465,8 @@ function kbSimpleView(state, q, card){
   v.className = "verdict view";
   v.innerHTML = r.isExcluded ? '採点除外問題です<small>公式に正解が設定されていないため、どの選択肢でも正解として扱います</small>' : "正解は「" + esc(r.answers) + "」";
   kbSimpleHideActions(card);
+  var kbCloseNote = card.querySelector(".simple-close-note");
+  if(kbCloseNote) kbCloseNote.style.display = "";
 }
 function kbSimpleCheck(state, q, card){
   if(state.checked || state.viewed) return;
@@ -7562,6 +7616,8 @@ function renderComments(reset){
   if(!kbSettings.commentsVisible) return; /* 非表示設定ではコメント欄自体を出さない */
   $("cmt-locked").style.display = checked ? "none" : "";
   $("cmt-body").style.display = checked ? "" : "none";
+  var kbCmtRule = $("cmt-rule"); if(kbCmtRule) kbCmtRule.style.display = checked ? "" : "none";
+  var kbCmtProto = $("cmt-proto"); if(kbCmtProto) kbCmtProto.style.display = checked ? "" : "none";
   if(checked){
     renderCommentList();
     renderCommentForm();
@@ -7646,8 +7702,8 @@ function renderResult(){
   $("result-msg").textContent =
     pct===100 ? "全問正解。選択肢の「なぜ違うか」まで言えたら完璧です。" :
     pct>=70 ? "いいペースです。間違えた問題の分解を読み直してみましょう。" :
-    pct>=40 ? "間違えた選択肢こそ伸びしろです。戻る単元から復習を。" :
-              "まずは解説の「戻る単元」に戻って、土台から固めましょう。";
+    pct>=40 ? "間違えた選択肢こそ伸びしろです。「復習する単元」から復習してみましょう。" :
+              "まずは解説の「復習する単元」に戻って、土台から固めましょう。";
   var timeEl = $("result-time");
   var taPartial = (quizMode === "timeattack" && total < 10); /* v3.50: 途中終了は記録・自己ベストの対象外 */
   if(timedSet && (quizMode === "timeattack" ? total >= 1 : total >= 2)){
@@ -7832,7 +7888,7 @@ function renderReport(){
       if(!q || !profileAllowsQuestion(q)) return "";
       return '<div class="review-row"><span class="mark ng">×</span>' +
         '<span><span class="r-t">'+esc(q[4])+'</span><br>' +
-        '<span class="r-s">第'+q[1]+'回 '+esc(q[0].replace(/^ce-/,""))+' ・ '+esc(qMajor(q))+' / '+esc(qSub(q))+' ・ 戻る単元：'+esc(q[6])+'</span></span></div>';
+        '<span class="r-s">第'+q[1]+'回 '+esc(q[0].replace(/^ce-/,""))+' ・ '+esc(qMajor(q))+' / '+esc(qSub(q))+' ・ 復習する単元：'+esc(q[6])+'</span></span></div>';
     }).join("");
     $("rep-retry").style.display = "";
   } else {
@@ -8211,7 +8267,7 @@ if(window.matchMedia("(display-mode: standalone)").matches || window.navigator.s
   var head=report.querySelector(".sec-head");
   var customBtn=document.createElement("button");
   customBtn.type="button"; customBtn.className="p-btn"; customBtn.id="rep-custom-btn";
-  customBtn.textContent="表示カスタム";
+  customBtn.textContent="表示する項目";
   if(head) head.appendChild(customBtn);
   var panel=document.createElement("div");
   panel.className="card rep-custom-panel"; panel.id="rep-custom-panel"; panel.style.display="none";
