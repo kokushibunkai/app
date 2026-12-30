@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -85,34 +84,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">図のブロック線図における全体の伝達関数はどれか。</p>
 <figure class="qfig"><img src="/ce/fig/ce-34p-62.jpg" alt="図：ブロック線図と伝達関数" loading="lazy"></figure>
 <ol class="choices">
-<li><span class="lt">A</span><span>G1G2/(1 − G1 − G2)</span></li>
-<li><span class="lt">B</span><span>G1G2/(1 − G1 + G2)</span></li>
-<li><span class="lt">C</span><span>G1G2/(1 + G1 − G2)</span></li>
-<li class="correct"><span class="lt">D</span><span>G1G2/(1 + G1 + G2)</span></li>
-<li><span class="lt">E</span><span>G1G2/(1 − G1G2)</span></li>
+<li><span class="lt">1</span><span>G1G2/(1 − G1 − G2)</span></li>
+<li><span class="lt">2</span><span>G1G2/(1 − G1 + G2)</span></li>
+<li><span class="lt">3</span><span>G1G2/(1 + G1 − G2)</span></li>
+<li class="correct"><span class="lt">4</span><span>G1G2/(1 + G1 + G2)</span></li>
+<li><span class="lt">5</span><span>G1G2/(1 − G1G2)</span></li>
 </ol>
-<p class="answer">正解：D（G1G2/(1 + G1 + G2)）</p>
+<p class="answer">正解：4（G1G2/(1 + G1 + G2)）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>G1G2/(1 − G1 − G2)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>G1G2/(1 − G1 − G2)</span><span class="mark ng">×</span></div>
 <p>誤り。分母の符号の組合せが図の帰還の向きと一致しない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>G1G2/(1 − G1 + G2)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>G1G2/(1 − G1 + G2)</span><span class="mark ng">×</span></div>
 <p>誤り。分母の符号の組合せが図と一致しない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>G1G2/(1 + G1 − G2)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>G1G2/(1 + G1 − G2)</span><span class="mark ng">×</span></div>
 <p>誤り。分母の符号の組合せが図と一致しない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>G1G2/(1 + G1 + G2)</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>G1G2/(1 + G1 + G2)</span><span class="mark ok">○ 正解</span></div>
 <p>正しい（これが正答）。図は前向き経路G1・G2の直列結合に2つの負帰還ループをもつ構成で、全体の伝達関数は分子がG1G2、分母が1＋（各ループ利得の和）となる形に等価変換できる。ブロック線図の帰還の符号は公式問題PDFで確認すること。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>G1G2/(1 − G1G2)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>G1G2/(1 − G1G2)</span><span class="mark ng">×</span></div>
 <p>誤り。分母の形が図の構成と一致しない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

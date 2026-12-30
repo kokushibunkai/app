@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -84,34 +83,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <div class="q-note">計算問題（次元解析）</div>
 <p class="q-text">速度に比例する抵抗力を発揮する機械要素（ダンパ）がある。比例定数であるダンパ定数の次元はどれか。</p>
 <ol class="choices">
-<li><span class="lt">A</span><span>kg・s^-2</span></li>
-<li class="correct"><span class="lt">B</span><span>kg・s^-1</span></li>
-<li><span class="lt">C</span><span>kg・m・s^-2</span></li>
-<li><span class="lt">D</span><span>kg・m・s^-1</span></li>
-<li><span class="lt">E</span><span>kg・s</span></li>
+<li><span class="lt">1</span><span>kg・s^-2</span></li>
+<li class="correct"><span class="lt">2</span><span>kg・s^-1</span></li>
+<li><span class="lt">3</span><span>kg・m・s^-2</span></li>
+<li><span class="lt">4</span><span>kg・m・s^-1</span></li>
+<li><span class="lt">5</span><span>kg・s</span></li>
 </ol>
-<p class="answer">正解：B（kg・s^-1）</p>
+<p class="answer">正解：2（kg・s^-1）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>kg・s^-2</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>kg・s^-2</span><span class="mark ng">×</span></div>
 <p>kg・s^-2はバネ定数（力／長さ）の次元である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>kg・s^-1</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>kg・s^-1</span><span class="mark ok">○ 正解</span></div>
 <p>正しい（これが正答）。ダンパの力 F＝c・v より、c＝F/v＝(kg・m・s^-2)/(m・s^-1)＝kg・s^-1 である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>kg・m・s^-2</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>kg・m・s^-2</span><span class="mark ng">×</span></div>
 <p>kg・m・s^-2は力そのものの次元である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>kg・m・s^-1</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>kg・m・s^-1</span><span class="mark ng">×</span></div>
 <p>kg・m・s^-1は運動量の次元である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>kg・s</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>kg・s</span><span class="mark ng">×</span></div>
 <p>kg・sは該当しない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

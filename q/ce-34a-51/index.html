@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -85,34 +84,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">図は、電源として用いられるAC-DC コンバータの構成例を示したものである。（ア），（イ），（ウ），（エ），（オ），（カ）内に入れるべき語句の正しい順番はどれか。</p>
 <figure class="qfig"><img src="/ce/fig/ce-34a-51.jpg" alt="図：スイッチング電源の構成" loading="lazy"></figure>
 <ol class="choices">
-<li><span class="lt">A</span><span>変圧器→平滑回路→整流回路→インバータ→平滑回路→整流回路</span></li>
-<li><span class="lt">B</span><span>インバータ→整流回路→平滑回路→変圧器→整流回路→平滑回路</span></li>
-<li><span class="lt">C</span><span>インバータ→平滑回路→整流回路→変圧器→平滑回路→整流回路</span></li>
-<li class="correct"><span class="lt">D</span><span>整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路</span></li>
-<li><span class="lt">E</span><span>平滑回路→整流回路→インバータ→変圧器→平滑回路→整流回路</span></li>
+<li><span class="lt">1</span><span>変圧器→平滑回路→整流回路→インバータ→平滑回路→整流回路</span></li>
+<li><span class="lt">2</span><span>インバータ→整流回路→平滑回路→変圧器→整流回路→平滑回路</span></li>
+<li><span class="lt">3</span><span>インバータ→平滑回路→整流回路→変圧器→平滑回路→整流回路</span></li>
+<li class="correct"><span class="lt">4</span><span>整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路</span></li>
+<li><span class="lt">5</span><span>平滑回路→整流回路→インバータ→変圧器→平滑回路→整流回路</span></li>
 </ol>
-<p class="answer">正解：D（整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路）</p>
+<p class="answer">正解：4（整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>変圧器→平滑回路→整流回路→インバータ→平滑回路→整流回路</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>変圧器→平滑回路→整流回路→インバータ→平滑回路→整流回路</span><span class="mark ng">×</span></div>
 <p>誤り。入力直後に変圧器を置くのはトランス式（シリーズレギュレータ等）の構成で、本図のスイッチング方式の順序ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>インバータ→整流回路→平滑回路→変圧器→整流回路→平滑回路</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>インバータ→整流回路→平滑回路→変圧器→整流回路→平滑回路</span><span class="mark ng">×</span></div>
 <p>誤り。交流入力をそのままインバータには入れない（先に整流・平滑が必要）。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>インバータ→平滑回路→整流回路→変圧器→平滑回路→整流回路</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>インバータ→平滑回路→整流回路→変圧器→平滑回路→整流回路</span><span class="mark ng">×</span></div>
 <p>誤り。整流と平滑の順序が逆である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>整流回路→平滑回路→インバータ→変圧器→整流回路→平滑回路</span><span class="mark ok">○ 正解</span></div>
 <p>正しい（これが正答）。スイッチング電源では、AC入力を整流→平滑して直流化し、インバータで高周波交流に変換、変圧器で絶縁・変圧し、再び整流→平滑してDC出力を得る。図の（ア）〜（カ）の位置は公式問題PDFで確認すること。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>平滑回路→整流回路→インバータ→変圧器→平滑回路→整流回路</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>平滑回路→整流回路→インバータ→変圧器→平滑回路→整流回路</span><span class="mark ng">×</span></div>
 <p>誤り。平滑回路が整流回路より先には来ない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

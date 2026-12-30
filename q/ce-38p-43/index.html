@@ -64,12 +64,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -88,34 +87,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">電気メス使用時に対極板コードが断線すると電気メスの出力が自動的に遮
 断される。このような安全機構はどれか。</p>
 <ol class="choices">
-<li><span class="lt">A</span><span>多重系</span></li>
-<li><span class="lt">B</span><span>警報システム</span></li>
-<li><span class="lt">C</span><span>デッドマンシステム</span></li>
-<li><span class="lt">D</span><span>フールプルーフ</span></li>
-<li class="correct"><span class="lt">E</span><span>フェイルセーフ</span></li>
+<li><span class="lt">1</span><span>多重系</span></li>
+<li><span class="lt">2</span><span>警報システム</span></li>
+<li><span class="lt">3</span><span>デッドマンシステム</span></li>
+<li><span class="lt">4</span><span>フールプルーフ</span></li>
+<li class="correct"><span class="lt">5</span><span>フェイルセーフ</span></li>
 </ol>
-<p class="answer">正解：E（フェイルセーフ）</p>
+<p class="answer">正解：5（フェイルセーフ）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>多重系</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>多重系</span><span class="mark ng">×</span></div>
 <p>誤り。多重系（冗長系）は、同じ機能を持つ系を複数用意し、一つが故障しても他で機能を維持する考え方であり、本問の「故障時に安全側へ倒して停止する」機構とは異なる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>警報システム</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>警報システム</span><span class="mark ng">×</span></div>
 <p>誤り。警報システムは異常を知らせる仕組みであり、出力そのものを自動的に遮断する機構ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>デッドマンシステム</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>デッドマンシステム</span><span class="mark ng">×</span></div>
 <p>誤り。デッドマンシステムは、操作者がスイッチを押し続けている間だけ動作し、手を離すと停止する仕組みであり、断線検出による自動遮断とは異なる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>フールプルーフ</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>フールプルーフ</span><span class="mark ng">×</span></div>
 <p>誤り。フールプルーフは、誤った操作をしても危険な状態にならない（そもそも誤操作できない）ようにする設計であり、故障時の安全確保を指すフェイルセーフとは区別される。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>フェイルセーフ</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>フェイルセーフ</span><span class="mark ok">○ 正解</span></div>
 <p>正答。フェイルセーフは、故障や異常が発生したときに、装置が安全な側の状態（ここでは出力遮断）に移行するよう設計する考え方である。対極板コードの断線を検出して電気メスの出力を自動的に遮断するのは、その具体例である。</p>
 </div>
 <h2 class="sec">まとめ</h2>

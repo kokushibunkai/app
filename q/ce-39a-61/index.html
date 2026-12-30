@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -84,34 +83,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <div class="q-note">計算問題</div>
 <p class="q-text">IPv6は以下のように16bitのフィールド8個から構成されている。表現できるIPアドレスの数はどれか。2026：0301：abcd：ef01：2345：6789：abcd：ef01（IPv6の表記の例）</p>
 <ol class="choices">
-<li><span class="lt">A</span><span>28</span></li>
-<li><span class="lt">B</span><span>216</span></li>
-<li><span class="lt">C</span><span>232</span></li>
-<li><span class="lt">D</span><span>264</span></li>
-<li class="correct"><span class="lt">E</span><span>2128</span></li>
+<li><span class="lt">1</span><span>28</span></li>
+<li><span class="lt">2</span><span>216</span></li>
+<li><span class="lt">3</span><span>232</span></li>
+<li><span class="lt">4</span><span>264</span></li>
+<li class="correct"><span class="lt">5</span><span>2128</span></li>
 </ol>
-<p class="answer">正解：E（2128）</p>
+<p class="answer">正解：5（2128）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>28</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>28</span><span class="mark ng">×</span></div>
 <p>誤り。2^8はフィールドの個数（8個）を指数にしたもので、アドレス総数ではない。なお選択肢は指数表記（2の累乗）である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>216</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>216</span><span class="mark ng">×</span></div>
 <p>誤り。2^16は1フィールド（16bit）で表現できる数であり、全体のアドレス数ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>232</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>232</span><span class="mark ng">×</span></div>
 <p>誤り。2^32はIPv4（32bit）のアドレス総数であり、IPv6の数ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>264</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>264</span><span class="mark ng">×</span></div>
 <p>誤り。2^64はフィールド4個分（64bit）に相当し、8個分にはならない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>2128</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>2128</span><span class="mark ok">○ 正解</span></div>
 <p>正答。IPv6は16bit×8フィールド=128bitで構成されるため、表現できるアドレス数は2^128通りである。</p>
 </div>
 <h2 class="sec">まとめ</h2>

@@ -62,12 +62,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -88,34 +87,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 ただし、ツェナーダイオードの特性は理想とする。</p>
 <figure class="qfig"><img src="/ce/fig/ce-38p-54.jpg" alt="図：ツェナーダイオードによる電圧制限回路" loading="lazy"></figure>
 <ol class="choices">
-<li><span class="lt">A</span><span>VoはVi＝3 Vまで0 Vで、3 Vで3 Vに跳ね上がり以後一定のグラフ</span></li>
-<li><span class="lt">B</span><span>VoはViとともに3 Vまで上昇し、その後0 Vまで下降するグラフ</span></li>
-<li class="correct"><span class="lt">C</span><span>VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ</span></li>
-<li><span class="lt">D</span><span>VoはVi＝3 Vまで3 V一定で、その後Viとともに上昇するグラフ</span></li>
-<li><span class="lt">E</span><span>VoはViとともに3 Vまで上昇し、Vi＝3 Vで0 Vに落ちるグラフ</span></li>
+<li><span class="lt">1</span><span>VoはVi＝3 Vまで0 Vで、3 Vで3 Vに跳ね上がり以後一定のグラフ</span></li>
+<li><span class="lt">2</span><span>VoはViとともに3 Vまで上昇し、その後0 Vまで下降するグラフ</span></li>
+<li class="correct"><span class="lt">3</span><span>VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ</span></li>
+<li><span class="lt">4</span><span>VoはVi＝3 Vまで3 V一定で、その後Viとともに上昇するグラフ</span></li>
+<li><span class="lt">5</span><span>VoはViとともに3 Vまで上昇し、Vi＝3 Vで0 Vに落ちるグラフ</span></li>
 </ol>
-<p class="answer">正解：C（VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ）</p>
+<p class="answer">正解：3（VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>VoはVi＝3 Vまで0 Vで、3 Vで3 Vに跳ね上がり以後一定のグラフ</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>VoはVi＝3 Vまで0 Vで、3 Vで3 Vに跳ね上がり以後一定のグラフ</span><span class="mark ng">×</span></div>
 <p>誤り。ツェナーダイオードをシャント接続した回路では、入力がツェナー電圧（3 V）に達した後は出力が3 Vに制限（クランプ）される波形になる。この選択肢のグラフはその関係を示していない（グラフの形状は公式問題PDFで確認すること）。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>VoはViとともに3 Vまで上昇し、その後0 Vまで下降するグラフ</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>VoはViとともに3 Vまで上昇し、その後0 Vまで下降するグラフ</span><span class="mark ng">×</span></div>
 <p>誤り。入力に比例して出力が増え続ける、あるいは制限のかかり方が異なるグラフであり、ツェナー電圧3 Vでのクランプを示していない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>VoはViとともに上昇し、3 Vで頭打ちになって以後一定のグラフ</span><span class="mark ok">○ 正解</span></div>
 <p>正答。入力Viが3 V未満では出力VoはほぼViに追随し、Viが3 Vを超えるとツェナーダイオードが降伏してVoが3 Vに保たれる（それ以上の電圧は直列の1 kΩ抵抗が負担する）。この「3 Vで折れて水平になる」入出力特性を示すグラフが正しい。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>VoはVi＝3 Vまで3 V一定で、その後Viとともに上昇するグラフ</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>VoはVi＝3 Vまで3 V一定で、その後Viとともに上昇するグラフ</span><span class="mark ng">×</span></div>
 <p>誤り。クランプされる電圧の値や折れ点の位置が3 Vと一致しないグラフであり、本問の回路の特性ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>VoはViとともに3 Vまで上昇し、Vi＝3 Vで0 Vに落ちるグラフ</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>VoはViとともに3 Vまで上昇し、Vi＝3 Vで0 Vに落ちるグラフ</span><span class="mark ng">×</span></div>
 <p>誤り。入力と出力の関係が本問の制限回路の特性（3 Vでのクランプ）を示していない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

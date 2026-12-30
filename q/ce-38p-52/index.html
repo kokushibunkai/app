@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -85,34 +84,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">図の回路で遮断周波数［Hz］に最も近いのはどれか。ただし、Aは理想演算増幅器とする。</p>
 <figure class="qfig"><img src="/ce/fig/ce-38p-52.jpg" alt="図：アクティブフィルタの遮断周波数の計算" loading="lazy"></figure>
 <ol class="choices">
-<li class="correct"><span class="lt">A</span><span>160</span></li>
-<li><span class="lt">B</span><span>320</span></li>
-<li><span class="lt">C</span><span>1000</span></li>
-<li><span class="lt">D</span><span>1600</span></li>
-<li><span class="lt">E</span><span>3200</span></li>
+<li class="correct"><span class="lt">1</span><span>160</span></li>
+<li><span class="lt">2</span><span>320</span></li>
+<li><span class="lt">3</span><span>1000</span></li>
+<li><span class="lt">4</span><span>1600</span></li>
+<li><span class="lt">5</span><span>3200</span></li>
 </ol>
-<p class="answer">正解：A（160）</p>
+<p class="answer">正解：1（160）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>160</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>160</span><span class="mark ok">○ 正解</span></div>
 <p>正答。遮断周波数は fc＝1/(2πCR) で求める。図のCR（抵抗1 kΩと容量の組合せ）から fc＝1/(2π×10³×C)≒160 Hzが得られる前提の問題である（容量の値・単位は公式問題PDFの図で確認すること。要確認メモ参照）。遮断周波数では利得が最大値の1/√2（−3 dB）になる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>320</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>320</span><span class="mark ng">×</span></div>
 <p>誤り（計算結果と異なる）。320 Hzは計算結果の約2倍であり、2πの扱いやCRの値の読み取りを誤った場合の値である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>1000</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>1000</span><span class="mark ng">×</span></div>
 <p>誤り（計算結果と異なる）。1000 Hzは、2πを落として fc＝1/(CR) と計算した場合に近い値であり、正しい式では160 Hz程度になる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>1600</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>1600</span><span class="mark ng">×</span></div>
 <p>誤り（計算結果と異なる）。1600 Hzは計算結果の10倍であり、単位換算を誤った場合の値である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>3200</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>3200</span><span class="mark ng">×</span></div>
 <p>誤り（計算結果と異なる）。3200 Hzは本問のCRの組合せからは得られない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

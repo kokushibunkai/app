@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -85,34 +84,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">図1の回路に図2の矩形パルスを入力する。可変抵抗Rの抵抗値を大、小の2通りとしたときの出力波形Voutはどれか。</p>
 <figure class="qfig"><img src="/ce/fig/ce-39p-49.jpg" alt="図：CR回路（ハイパス回路）の出力波形" loading="lazy"></figure>
 <ol class="choices">
-<li><span class="lt">A</span><span>波形図（選択肢1）</span></li>
-<li class="correct"><span class="lt">B</span><span>波形図（選択肢2）</span></li>
-<li><span class="lt">C</span><span>波形図（選択肢3）</span></li>
-<li><span class="lt">D</span><span>波形図（選択肢4）</span></li>
-<li><span class="lt">E</span><span>波形図（選択肢5）</span></li>
+<li><span class="lt">1</span><span>波形図（選択肢1）</span></li>
+<li class="correct"><span class="lt">2</span><span>波形図（選択肢2）</span></li>
+<li><span class="lt">3</span><span>波形図（選択肢3）</span></li>
+<li><span class="lt">4</span><span>波形図（選択肢4）</span></li>
+<li><span class="lt">5</span><span>波形図（選択肢5）</span></li>
 </ol>
-<p class="answer">正解：B（波形図（選択肢2））</p>
+<p class="answer">正解：2（波形図（選択肢2））</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>波形図（選択肢1）</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>波形図（選択肢1）</span><span class="mark ng">×</span></div>
 <p>誤り。図1はコンデンサと抵抗によるCR回路で、時定数τ＝CRが波形を決める。R大ではτが大きく入力波形に近い波形が残り、R小ではτが小さく微分波形（鋭いスパイク状）になる組合せでなければならない（図は公式問題PDFで確認）。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>波形図（選択肢2）</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>波形図（選択肢2）</span><span class="mark ok">○ 正解</span></div>
 <p>正答。R大（τ＝CR大）ではコンデンサの充放電が緩やかで出力は入力矩形波に近い形を保ち、R小（τ小）では立ち上がり・立ち下がり時だけ電流が流れてスパイク状の微分波形になる。この大・小の組合せを示す波形である（図は公式問題PDFで確認）。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>波形図（選択肢3）</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>波形図（選択肢3）</span><span class="mark ng">×</span></div>
 <p>誤り。R大とR小で波形の現れ方が逆、または微分波形の極性・形が図1の回路と一致しない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>波形図（選択肢4）</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>波形図（選択肢4）</span><span class="mark ng">×</span></div>
 <p>誤り。時定数の違いによる波形の違い（入力に近い波形とスパイク状波形の対比）が正しく示されていない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>波形図（選択肢5）</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>波形図（選択肢5）</span><span class="mark ng">×</span></div>
 <p>誤り。Rの大小に対する出力波形の対応が図1のCR回路の過渡現象と一致しない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

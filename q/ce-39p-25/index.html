@@ -60,12 +60,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -84,34 +83,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <div class="q-note">計算問題</div>
 <p class="q-text">不規則雑音に埋もれた信号を225 回の加算回数で同期加算平均処理した。 正しいのはどれか。</p>
 <ol class="choices">
-<li><span class="lt">A</span><span>信号成分は15 倍になる。</span></li>
-<li><span class="lt">B</span><span>信号成分は1/15 倍になる。</span></li>
-<li><span class="lt">C</span><span>雑音成分は1/225 倍になる。</span></li>
-<li class="correct"><span class="lt">D</span><span>S/N は15 倍になる。</span></li>
-<li><span class="lt">E</span><span>S/N は225 倍になる。</span></li>
+<li><span class="lt">1</span><span>信号成分は15 倍になる。</span></li>
+<li><span class="lt">2</span><span>信号成分は1/15 倍になる。</span></li>
+<li><span class="lt">3</span><span>雑音成分は1/225 倍になる。</span></li>
+<li class="correct"><span class="lt">4</span><span>S/N は15 倍になる。</span></li>
+<li><span class="lt">5</span><span>S/N は225 倍になる。</span></li>
 </ol>
-<p class="answer">正解：D（S/N は15 倍になる。）</p>
+<p class="answer">正解：4（S/N は15 倍になる。）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>信号成分は15 倍になる。</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>信号成分は15 倍になる。</span><span class="mark ng">×</span></div>
 <p>誤り。トリガに同期した信号成分は加算平均しても大きさは変わらない（加算後に回数で割るため元の大きさに戻る）。15倍にはならない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>信号成分は1/15 倍になる。</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>信号成分は1/15 倍になる。</span><span class="mark ng">×</span></div>
 <p>誤り。信号成分は加算平均によって小さくはならず、元の大きさのまま保たれる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>雑音成分は1/225 倍になる。</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>雑音成分は1/225 倍になる。</span><span class="mark ng">×</span></div>
 <p>誤り。不規則雑音は加算回数Nに対して1/√N倍になる。N＝225では1/√225＝1/15倍であり、1/225倍ではない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>S/N は15 倍になる。</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>S/N は15 倍になる。</span><span class="mark ok">○ 正解</span></div>
 <p>正答。信号成分は変わらず雑音成分が1/√N倍になるため、S/Nは√N倍に改善する。√225＝15なので、S/Nは15倍になる。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>S/N は225 倍になる。</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>S/N は225 倍になる。</span><span class="mark ng">×</span></div>
 <p>誤り。S/Nの改善は加算回数そのものではなく、その平方根√Nに比例する。225倍にはならない。</p>
 </div>
 <h2 class="sec">まとめ</h2>

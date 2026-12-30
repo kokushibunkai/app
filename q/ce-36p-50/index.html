@@ -64,12 +64,11 @@ nav.pn span{flex:1}
 nav.pn.pn-top{margin:2px 0 16px}
 .list-link{text-align:center;margin:10px 0}
 footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;color:var(--mut)}
-.idx-group{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px}
-.idx-group h2{font-size:16px;color:var(--navy);margin:4px 0 10px}
-.idx-group ol{margin:0;padding-left:22px}
-.idx-group li{margin:5px 0;font-size:14px}
-.idx-group a{text-decoration:none}
-.idx-group a:hover{text-decoration:underline}
+h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);padding-left:9px;margin:20px 0 8px}
+ol.qlist{margin:0;padding-left:27px}
+ol.qlist li{border-bottom:1px solid var(--line)}
+ol.qlist a{display:block;padding:8px 4px;color:var(--ink);text-decoration:none;font-size:14.5px}
+ol.qlist a b{color:var(--navy);margin-right:8px}
 </style>
 </head>
 <body>
@@ -89,34 +88,34 @@ footer.site{max-width:760px;margin:0 auto;padding:0 14px 34px;font-size:12px;col
 <p class="q-text">共振周波数がf であるRLC 直列回路がある。
 C を求める式はどれか。</p>
 <ol class="choices">
-<li><span class="lt">A</span><span>1/(2πfL)</span></li>
-<li><span class="lt">B</span><span>1/(4πfL)</span></li>
-<li><span class="lt">C</span><span>L/(2πf)</span></li>
-<li><span class="lt">D</span><span>L/(4πf^2)</span></li>
-<li class="correct"><span class="lt">E</span><span>1/(4π^2 f^2 L)</span></li>
+<li><span class="lt">1</span><span>1/(2πfL)</span></li>
+<li><span class="lt">2</span><span>1/(4πfL)</span></li>
+<li><span class="lt">3</span><span>L/(2πf)</span></li>
+<li><span class="lt">4</span><span>L/(4πf^2)</span></li>
+<li class="correct"><span class="lt">5</span><span>1/(4π^2 f^2 L)</span></li>
 </ol>
-<p class="answer">正解：E（1/(4π^2 f^2 L)）</p>
+<p class="answer">正解：5（1/(4π^2 f^2 L)）</p>
 </div>
 <div class="card">
 <h2 class="sec">選択肢の分解解説</h2>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">A</span><span>1/(2πfL)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">1</span><span>1/(2πfL)</span><span class="mark ng">×</span></div>
 <p>誤り。共振条件ωL=1/(ωC)をCについて解いた形になっていない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">B</span><span>1/(4πfL)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">2</span><span>1/(4πfL)</span><span class="mark ng">×</span></div>
 <p>誤り。2πの冪の扱いが合わない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">C</span><span>L/(2πf)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">3</span><span>L/(2πf)</span><span class="mark ng">×</span></div>
 <p>誤り。次元（単位）が合わない形である。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">D</span><span>L/(4πf^2)</span><span class="mark ng">×</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">4</span><span>L/(4πf^2)</span><span class="mark ng">×</span></div>
 <p>誤り。係数の構成が合わない。</p>
 </div>
 <div class="bunkai">
-<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">E</span><span>1/(4π^2 f^2 L)</span><span class="mark ok">○ 正解</span></div>
+<div class="head"><span class="lt" style="flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#e8eef7;color:#12325e;font-weight:700;text-align:center;line-height:26px;font-size:14px">5</span><span>1/(4π^2 f^2 L)</span><span class="mark ok">○ 正解</span></div>
 <p>正しい。f=1/(2π√LC)を変形すると、C=1/(4π²f²L)となり、公式正答の式と一致する（数式表記は公式問題PDFで確認）。</p>
 </div>
 <h2 class="sec">まとめ</h2>
