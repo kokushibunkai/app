@@ -42,6 +42,7 @@ details.ans li{padding:2px 6px}
 .prepnote{font-size:13.5px;color:var(--mut);margin-top:8px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;font-size:14px}
 .pn a{color:var(--navy);text-decoration:none;font-weight:600}
+.pn.pn-top{margin-top:8px;margin-bottom:6px}
 .backlist{display:block;text-align:center;margin-top:22px;color:var(--navy);font-weight:600;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:18px 16px;font-size:12.5px;color:var(--mut);text-align:center}
 footer a{color:var(--mut)}
@@ -66,6 +67,7 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 </header>
 <main>
 <p class="crumb"><a href="../cw-36/">第36回介護福祉士国家試験 問題一覧</a> ＞ 午後 問108</p>
+<div class="pn pn-top"><a rel="prev" href="../cw-36p-107/">← 前の問題（問107）</a><a rel="next" href="../cw-36p-109/">次の問題（問109）→</a></div>
 <h1>第36回介護福祉士国家試験 午後 問108</h1>
 <span class="subj">介護過程</span><span class="qcode">問題コード：cw-36p-108</span>
 <div class="prep">このページでは問題と正答のみを公開しています。<b>分解解説は準備中です。</b></div>
@@ -79,12 +81,43 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 <ol><li class="correct">利用者の生活状況の変化に関する情報を提供する。</li><li>総合的な支援の方向性を決める。</li><li>サービス担当者会議を開催する。</li><li>必要な検査を指示する。</li><li>ほかの職種が担う貢献度を評価する。次の事例を読んで、問題109、問題110について答えなさい。〔事例〕Ａさん（75歳、女性）は、一人暮らしで、身体機能に問題はない。70歳まで地域の子どもたちに大正琴を教えていた。認知症（dementia）の進行が疑われて、心配した友人が地域包括支援センターに相談した結果、Ａさんは介護老人福祉施設に入所することになった。入所時のＡさんの要介護度は3であった。入所後、短期目標を、「施設に慣れ、安心して生活する（3か月）」と設定し、計画は順調に進んでいた。Ａさんは施設の大正琴クラブに自ら進んで参加し、演奏したり、ほかの利用者に大正琴を笑顔で教えたりしていた。ある日、クラブの終了後に、Ａさんは部屋に戻らずに、エレベーターの前で立ち止まっていた。介護職員が声をかけると、Ａさんが、「あの子たちが待っているの」と強い口調で言った。</li></ol>
 <p class="prepnote">この問題の分解解説は準備中です。準備が整い次第、このページに追加します。</p>
 </details>
-<div class="pn"><a href="../cw-36p-107/">← 前の問題（問107）</a><a href="../cw-36p-109/">次の問題（問109）→</a></div>
+<div class="pn"><a rel="prev" href="../cw-36p-107/">← 前の問題（問107）</a><a rel="next" href="../cw-36p-109/">次の問題（問109）→</a></div>
 <a class="backlist" href="../cw-36/">第36回介護福祉士国家試験の問題一覧へ</a>
 </main>
 <footer>
 <p>問題・正答の出典：公益財団法人 社会福祉振興・試験センター「第36回介護福祉士国家試験問題」（<a href="https://www.sssc.or.jp/kaigo/past_exam/index.html" rel="noopener">社会福祉振興・試験センターのページ</a>）</p>
 <p>国試分解はPT・OT国家試験対策アプリです。介護福祉士国家試験の過去問は、問題と正答のみを公開しています。</p>
 </footer>
+<script>
+(function(){
+"use strict";
+var fired=false;
+function hrefOf(rel){var a=document.querySelector('a[rel="'+rel+'"]');return a?a.getAttribute('href'):null;}
+var prevUrl=hrefOf('prev'),nextUrl=hrefOf('next');
+if(!prevUrl&&!nextUrl)return;
+function go(u){if(u&&!fired){fired=true;location.href=u;}}
+function atTop(){return window.scrollY<=0;}
+function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
+var acc=0,lastT=0;
+window.addEventListener('wheel',function(e){
+var now=Date.now();if(now-lastT>1000)acc=0;lastT=now;
+if(e.deltaY>0&&atBottom()){acc+=e.deltaY;if(acc>=200)go(nextUrl);}
+else if(e.deltaY<0&&atTop()){acc+=e.deltaY;if(acc<=-200)go(prevUrl);}
+else acc=0;
+},{passive:true});
+var startY=null,startBottom=false,startTop=false;
+window.addEventListener('touchstart',function(e){
+if(e.touches.length!==1){startY=null;return;}
+startY=e.touches[0].clientY;startBottom=atBottom();startTop=atTop();
+},{passive:true});
+window.addEventListener('touchend',function(e){
+if(startY===null)return;
+var dy=startY-e.changedTouches[0].clientY;
+var sb=startBottom,st=startTop;startY=null;
+if(dy>=72&&sb)go(nextUrl);
+else if(dy<=-72&&st)go(prevUrl);
+},{passive:true});
+})();
+</script>
 </body>
 </html>

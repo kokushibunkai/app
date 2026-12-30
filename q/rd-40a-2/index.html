@@ -44,6 +44,7 @@ details.ans li{padding:2px 6px}
 .prepnote{font-size:13.5px;color:var(--mut);margin-top:8px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;font-size:14px}
 .pn a{color:var(--navy);text-decoration:none;font-weight:600}
+.pn.pn-top{margin-top:8px;margin-bottom:6px}
 .backlist{display:block;text-align:center;margin-top:22px;color:var(--navy);font-weight:600;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:18px 16px;font-size:12.5px;color:var(--mut);text-align:center}
 footer a{color:var(--mut)}
@@ -63,6 +64,7 @@ ul.qlist a span{color:var(--mut);font-size:13px}
 </header>
 <main>
 <p class="crumb"><a href="../rd-40/">第40回管理栄養士国家試験 問題一覧</a> ＞ 午前 問2</p>
+<div class="pn pn-top"><a rel="prev" href="../rd-40a-1/">← 前の問題（問1）</a><a rel="next" href="../rd-40a-3/">次の問題（問3）→</a></div>
 <h1>第40回管理栄養士国家試験 午前 問2</h1>
 <span class="subj">社会・環境と健康</span>
 <div class="prep">このページでは問題と正答のみを公開しています。<b>分解解説は準備中です。</b></div>
@@ -78,12 +80,43 @@ ul.qlist a span{color:var(--mut);font-size:13px}
 <ol><li>熱輻射のことである。</li><li>湿球黒球温度の算出式において、黒球温度の影響は湿球温度より大きい。</li><li>屋外の湿球黒球温度は、乾球温度に係数を乗じた値を屋内の値から減じて算出する。</li><li class="correct">31℃ では、運動は原則中止である。</li><li>21～25℃ で運動する場合、適宜水分と塩分の補給が必要である。</li></ol>
 <p class="prepnote">この問題の分解解説は準備中です。準備が整い次第、このページに追加します。</p>
 </details>
-<div class="pn"><a href="../rd-40a-1/">← 前の問題（問1）</a><a href="../rd-40a-3/">次の問題（問3）→</a></div>
+<div class="pn"><a rel="prev" href="../rd-40a-1/">← 前の問題（問1）</a><a rel="next" href="../rd-40a-3/">次の問題（問3）→</a></div>
 <a class="backlist" href="../rd-40/">第40回管理栄養士国家試験の問題一覧へ</a>
 </main>
 <footer>
 <p>問題・正答の出典：厚生労働省「第40回管理栄養士国家試験問題」（<a href="https://www.mhlw.go.jp/stf/newpage_17056.html" rel="noopener">厚生労働省のページ</a>）</p>
 <p>国試分解はPT・OT国家試験対策アプリです。管理栄養士国家試験の過去問は、問題と正答のみを公開しています。</p>
 </footer>
+<script>
+(function(){
+"use strict";
+var fired=false;
+function hrefOf(rel){var a=document.querySelector('a[rel="'+rel+'"]');return a?a.getAttribute('href'):null;}
+var prevUrl=hrefOf('prev'),nextUrl=hrefOf('next');
+if(!prevUrl&&!nextUrl)return;
+function go(u){if(u&&!fired){fired=true;location.href=u;}}
+function atTop(){return window.scrollY<=0;}
+function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
+var acc=0,lastT=0;
+window.addEventListener('wheel',function(e){
+var now=Date.now();if(now-lastT>1000)acc=0;lastT=now;
+if(e.deltaY>0&&atBottom()){acc+=e.deltaY;if(acc>=200)go(nextUrl);}
+else if(e.deltaY<0&&atTop()){acc+=e.deltaY;if(acc<=-200)go(prevUrl);}
+else acc=0;
+},{passive:true});
+var startY=null,startBottom=false,startTop=false;
+window.addEventListener('touchstart',function(e){
+if(e.touches.length!==1){startY=null;return;}
+startY=e.touches[0].clientY;startBottom=atBottom();startTop=atTop();
+},{passive:true});
+window.addEventListener('touchend',function(e){
+if(startY===null)return;
+var dy=startY-e.changedTouches[0].clientY;
+var sb=startBottom,st=startTop;startY=null;
+if(dy>=72&&sb)go(nextUrl);
+else if(dy<=-72&&st)go(prevUrl);
+},{passive:true});
+})();
+</script>
 </body>
 </html>

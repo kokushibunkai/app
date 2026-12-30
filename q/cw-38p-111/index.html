@@ -42,6 +42,7 @@ details.ans li{padding:2px 6px}
 .prepnote{font-size:13.5px;color:var(--mut);margin-top:8px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;font-size:14px}
 .pn a{color:var(--navy);text-decoration:none;font-weight:600}
+.pn.pn-top{margin-top:8px;margin-bottom:6px}
 .backlist{display:block;text-align:center;margin-top:22px;color:var(--navy);font-weight:600;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:18px 16px;font-size:12.5px;color:var(--mut);text-align:center}
 footer a{color:var(--mut)}
@@ -66,6 +67,7 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 </header>
 <main>
 <p class="crumb"><a href="../cw-38/">第38回介護福祉士国家試験 問題一覧</a> ＞ 午後 問111</p>
+<div class="pn pn-top"><a rel="prev" href="../cw-38p-110/">← 前の問題（問110）</a><a rel="next" href="../cw-38p-112/">次の問題（問112）→</a></div>
 <h1>第38回介護福祉士国家試験 午後 問111</h1>
 <span class="subj">介護過程</span><span class="qcode">問題コード：cw-38p-111</span>
 <div class="prep">このページでは問題と正答のみを公開しています。<b>分解解説は準備中です。</b></div>
@@ -79,12 +81,43 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 <ol><li>通所介護（デイサービス）を利用しない日の過ごし方</li><li class="correct">通所介護（デイサービス）での様子</li><li>通所介護（デイサービス）の利用継続に関する娘の意見</li><li>通所介護（デイサービス）の迎えを担当した介護福祉職の印象</li><li>通所介護（デイサービス）以外のサービスを利用することへの意向次の事例を読んで、問題112、問題113について答えなさい。〔事例〕Ａさん（50歳、男性、障害支援区分3）は、中度の知的障害がある。身体機能に問題はないが、遂行機能に障害がある。短い言葉での意思表示はできる。両親は亡くなっている。姉が近くに住んでいるが、同居は難しく、共同生活援助（グループホーム）へ入居した。入居時に短期目標を「生活のリズムを整える」と設定し、順調に進んでいた。日中は就労継続支援Ｂ型事業所に通っている。共同生活援助（グループホーム）の生活に慣れてきた頃、Ａさんは日中活動を休むようになった。心配した生活支援員が居室を訪ねると、Ａさんが、「昨日も、遊びに来た隣室の友人が、散らかっている部屋を見て笑った。前はきれいにできていたのに」と自信をなくしている様子であった。生活支援員がＡさんの居室を確認すると、趣味で集めているアニメグッズや衣服が増えていて、きれいにしていた自室内に散乱していた。</li></ol>
 <p class="prepnote">この問題の分解解説は準備中です。準備が整い次第、このページに追加します。</p>
 </details>
-<div class="pn"><a href="../cw-38p-110/">← 前の問題（問110）</a><a href="../cw-38p-112/">次の問題（問112）→</a></div>
+<div class="pn"><a rel="prev" href="../cw-38p-110/">← 前の問題（問110）</a><a rel="next" href="../cw-38p-112/">次の問題（問112）→</a></div>
 <a class="backlist" href="../cw-38/">第38回介護福祉士国家試験の問題一覧へ</a>
 </main>
 <footer>
 <p>問題・正答の出典：公益財団法人 社会福祉振興・試験センター「第38回介護福祉士国家試験問題」（<a href="https://www.sssc.or.jp/kaigo/past_exam/index.html" rel="noopener">社会福祉振興・試験センターのページ</a>）</p>
 <p>国試分解はPT・OT国家試験対策アプリです。介護福祉士国家試験の過去問は、問題と正答のみを公開しています。</p>
 </footer>
+<script>
+(function(){
+"use strict";
+var fired=false;
+function hrefOf(rel){var a=document.querySelector('a[rel="'+rel+'"]');return a?a.getAttribute('href'):null;}
+var prevUrl=hrefOf('prev'),nextUrl=hrefOf('next');
+if(!prevUrl&&!nextUrl)return;
+function go(u){if(u&&!fired){fired=true;location.href=u;}}
+function atTop(){return window.scrollY<=0;}
+function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
+var acc=0,lastT=0;
+window.addEventListener('wheel',function(e){
+var now=Date.now();if(now-lastT>1000)acc=0;lastT=now;
+if(e.deltaY>0&&atBottom()){acc+=e.deltaY;if(acc>=200)go(nextUrl);}
+else if(e.deltaY<0&&atTop()){acc+=e.deltaY;if(acc<=-200)go(prevUrl);}
+else acc=0;
+},{passive:true});
+var startY=null,startBottom=false,startTop=false;
+window.addEventListener('touchstart',function(e){
+if(e.touches.length!==1){startY=null;return;}
+startY=e.touches[0].clientY;startBottom=atBottom();startTop=atTop();
+},{passive:true});
+window.addEventListener('touchend',function(e){
+if(startY===null)return;
+var dy=startY-e.changedTouches[0].clientY;
+var sb=startBottom,st=startTop;startY=null;
+if(dy>=72&&sb)go(nextUrl);
+else if(dy<=-72&&st)go(prevUrl);
+},{passive:true});
+})();
+</script>
 </body>
 </html>

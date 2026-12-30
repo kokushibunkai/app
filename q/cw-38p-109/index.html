@@ -42,6 +42,7 @@ details.ans li{padding:2px 6px}
 .prepnote{font-size:13.5px;color:var(--mut);margin-top:8px}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:28px;font-size:14px}
 .pn a{color:var(--navy);text-decoration:none;font-weight:600}
+.pn.pn-top{margin-top:8px;margin-bottom:6px}
 .backlist{display:block;text-align:center;margin-top:22px;color:var(--navy);font-weight:600;text-decoration:none}
 footer{border-top:1px solid var(--line);padding:18px 16px;font-size:12.5px;color:var(--mut);text-align:center}
 footer a{color:var(--mut)}
@@ -66,6 +67,7 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 </header>
 <main>
 <p class="crumb"><a href="../cw-38/">第38回介護福祉士国家試験 問題一覧</a> ＞ 午後 問109</p>
+<div class="pn pn-top"><a rel="prev" href="../cw-38p-108/">← 前の問題（問108）</a><a rel="next" href="../cw-38p-110/">次の問題（問110）→</a></div>
 <h1>第38回介護福祉士国家試験 午後 問109</h1>
 <span class="subj">介護過程</span><span class="qcode">問題コード：cw-38p-109</span>
 <div class="prep">このページでは問題と正答のみを公開しています。<b>分解解説は準備中です。</b></div>
@@ -79,12 +81,43 @@ ul.qlist a span,ol.qlist a span{color:var(--mut);font-size:13px}
 <ol><li class="correct">個別支援計画の取り組みの報告</li><li>障害支援区分の判定</li><li>支給が必要かどうかの決定</li><li>サービス等利用計画の説明</li><li>相談支援専門員への個別支援計画作成の指示次の事例を読んで、問題110、問題111について答えなさい。〔事例〕Ａさん（78歳、女性、要介護1）は、軽度の認知症（dementia）があり、通所介護（デイサービス）を利用しながら一人暮らしをしている。一人娘が近くに住んでいる。最近、近所の人から娘に、「決められた日以外にごみを出しているので、そっと片付けているの」と連絡があった。翌日、娘がＡさんの自宅に行くと、部屋の中に弁当の空の容器がそのまま残されていた。心配した娘が同居を勧めたが、Ａさんは、「これからもこの家からデイサービスに通いたい」と強い口調で言った。話し合いの結果、娘が夕方に様子を見に行くことになった。Ａさんは、通所介護（デイサービス）を休むことなく利用していたが、ある日の迎えのとき、担当の介護福祉職に、「今日は行きたくない」と言って利用を拒否した。娘が理由を聞くと、「クイズの時間になると利用者のＢさんに、あなたの答えはいつも間違えていると何度も注意される。情けない・・・」と話した。娘はＡさんの様子を介護福祉職に伝えた。</li></ol>
 <p class="prepnote">この問題の分解解説は準備中です。準備が整い次第、このページに追加します。</p>
 </details>
-<div class="pn"><a href="../cw-38p-108/">← 前の問題（問108）</a><a href="../cw-38p-110/">次の問題（問110）→</a></div>
+<div class="pn"><a rel="prev" href="../cw-38p-108/">← 前の問題（問108）</a><a rel="next" href="../cw-38p-110/">次の問題（問110）→</a></div>
 <a class="backlist" href="../cw-38/">第38回介護福祉士国家試験の問題一覧へ</a>
 </main>
 <footer>
 <p>問題・正答の出典：公益財団法人 社会福祉振興・試験センター「第38回介護福祉士国家試験問題」（<a href="https://www.sssc.or.jp/kaigo/past_exam/index.html" rel="noopener">社会福祉振興・試験センターのページ</a>）</p>
 <p>国試分解はPT・OT国家試験対策アプリです。介護福祉士国家試験の過去問は、問題と正答のみを公開しています。</p>
 </footer>
+<script>
+(function(){
+"use strict";
+var fired=false;
+function hrefOf(rel){var a=document.querySelector('a[rel="'+rel+'"]');return a?a.getAttribute('href'):null;}
+var prevUrl=hrefOf('prev'),nextUrl=hrefOf('next');
+if(!prevUrl&&!nextUrl)return;
+function go(u){if(u&&!fired){fired=true;location.href=u;}}
+function atTop(){return window.scrollY<=0;}
+function atBottom(){return window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;}
+var acc=0,lastT=0;
+window.addEventListener('wheel',function(e){
+var now=Date.now();if(now-lastT>1000)acc=0;lastT=now;
+if(e.deltaY>0&&atBottom()){acc+=e.deltaY;if(acc>=200)go(nextUrl);}
+else if(e.deltaY<0&&atTop()){acc+=e.deltaY;if(acc<=-200)go(prevUrl);}
+else acc=0;
+},{passive:true});
+var startY=null,startBottom=false,startTop=false;
+window.addEventListener('touchstart',function(e){
+if(e.touches.length!==1){startY=null;return;}
+startY=e.touches[0].clientY;startBottom=atBottom();startTop=atTop();
+},{passive:true});
+window.addEventListener('touchend',function(e){
+if(startY===null)return;
+var dy=startY-e.changedTouches[0].clientY;
+var sb=startBottom,st=startTop;startY=null;
+if(dy>=72&&sb)go(nextUrl);
+else if(dy<=-72&&st)go(prevUrl);
+},{passive:true});
+})();
+</script>
 </body>
 </html>
