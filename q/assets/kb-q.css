@@ -59,3 +59,37 @@ h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);p
 .qmeta{margin:0 0 2px}
 .cta{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;font-size:16.5px;text-decoration:none;border-radius:10px;padding:13px 12px;margin:22px 0 6px}
 .cta-sub{text-align:center;font-size:13px;color:var(--mut);margin:0 0 6px}
+
+/* 絞り込みUI（一覧ページ）…アプリの過去問タブの形式に合わせた */
+.filter{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:14px 0 4px;background:#fbfcfe}
+.fyear{display:block;width:100%;font-family:inherit;font-size:13.5px;font-weight:900;color:var(--mut);background:none;border:0;padding:2px 0;cursor:pointer}
+.fkindrow{display:flex;align-items:stretch;gap:8px;margin-top:8px}
+.fkind{min-width:0}
+.fkind-type{flex:4 1 0}
+.fkind-ap{flex:3 1 0}
+.fkindsep{flex:0 0 1px;background:var(--line);margin:5px 0 3px}
+.flabel{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 4px}
+.fseg{display:flex;flex-wrap:nowrap;background:#edf1f6;border:1px solid var(--line);border-radius:14px;padding:2px 4px;gap:3px}
+.fchip{flex:1 1 0;min-width:0;text-align:center;border:0;background:transparent;border-radius:10px;padding:4px 4px;font-weight:700;color:var(--mut);font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.fchip.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.10)}
+@media (max-width:480px){.fkindrow{flex-direction:column;gap:10px}.fkind-type,.fkind-ap{flex:none}.fkindsep{flex:0 0 1px;margin:0}}
+.funit-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:0;padding:0;margin-top:10px;font-size:13px;font-weight:900;color:var(--mut);text-align:left;cursor:pointer;font-family:inherit}
+.funit-arrow{font-size:14px}
+.funit-panel{margin-top:8px}
+.fcats{display:flex;flex-wrap:wrap;gap:6px}
+.fcat{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;color:var(--ink);cursor:pointer}
+.fcat input{margin:0 4px 0 0}
+.fcat:has(input:checked){background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.fcount{font-size:13.5px;color:var(--mut);margin:10px 0 0}
+.fcount b{color:var(--navy)}
+.freset{margin-left:10px;border:none;background:none;color:var(--navy);font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:0;font-family:inherit}
+.fnone{font-size:14px;color:var(--mut);margin:16px 0}
+.fhide{display:none!important}
+
+/* 回の移動チップ列（横スクロール）…全回分を並べ、現在の回を中央付近に初期表示する。
+   上の .roundnav の基本ルールを、ここで横スクロール用に上書きする */
+.roundnav{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+.roundnav::-webkit-scrollbar{display:none}
+.roundtrack{display:flex;gap:8px;width:max-content;margin:0 auto;padding:0 2px}
+.roundnav a,.roundnav .cur{flex:0 0 auto}
+@media (max-width:480px){.roundnav a,.roundnav .cur{padding:2px 10px;font-size:13.5px}}
