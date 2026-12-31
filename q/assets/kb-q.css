@@ -93,3 +93,7 @@ h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);p
 .roundtrack{display:flex;gap:8px;width:max-content;margin:0 auto;padding:0 2px}
 .roundnav a,.roundnav .cur{flex:0 0 auto}
 @media (max-width:480px){.roundnav a,.roundnav .cur{padding:2px 10px;font-size:13.5px}}
+/* 「答えを見る」の中にある正解選択肢の再掲リスト（正解行の直後の ol）は隠す。
+   正解は「正解：〜」の行で分かり、選択肢ごとの説明は下の「選択肢の分解」にあるため再掲は不要。
+   問題文側の選択肢リスト（.choices）は details の外にあるので影響しない */
+.ans .ansline+ol{display:none}
