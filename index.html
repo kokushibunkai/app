@@ -1588,7 +1588,6 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="sec-head"><h2>がんばったランキング</h2><span class="small">解いた問題の種類数（正解・不正解は問いません）</span></div>
       <div class="card">
         <p class="small" id="rank-counts" style="margin:0 0 8px;display:none"></p>
-        <p class="small" id="rank-visits" style="margin:0 0 8px;display:none"></p>
         <p class="small" id="rank-note" style="margin:0 0 8px">読み込み中…</p>
         <div id="rank-me" style="margin:0 0 6px"></div>
         <div class="rank-frame"><div id="rank-list" class="rank-scroll"></div><div class="rank-fade" aria-hidden="true"></div></div>
@@ -18975,11 +18974,6 @@ function kbCountsLoad(){
       var c = data.counts;
       el.textContent = "参加人数 PT " + (c.PT | 0) + "人・OT " + (c.OT | 0) + "人・CE " + (c.CE | 0) + "人・ST " + (c.ST | 0) + "人（合計" + (data.total | 0) + "人）";
       el.style.display = "";
-      var kbVel = $("rank-visits");
-      if(kbVel && typeof data.visitsTotal === "number"){ /* v3.69: 開いた端末数（旧受け口の間は visitsTotal が返らないので出さない） */
-        kbVel.textContent = "開いた端末 " + (data.visitsTotal | 0) + "台";
-        kbVel.style.display = "";
-      }
     })
     .catch(function(){ /* 静かに表示しない */ });
 }
@@ -19085,7 +19079,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.72";
+var KB_APP_VERSION = "v3.73";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
