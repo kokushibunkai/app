@@ -21,7 +21,8 @@ pre.tbl{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.
 .stem{font-size:16.5px;margin:16px 0 8px}
 .stem p{margin:8px 0}
 figure{margin:14px 0}
-figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+/* 図はコンテンツ幅いっぱいに広げず、最大480px・中央寄せにする（2026-12-31 オーナー指摘「画像デカすぎ」対応） */
+figure img{display:block;margin:0 auto;max-width:min(480px,100%);height:auto;border:1px solid var(--line);border-radius:8px}
 figcaption{font-size:12.5px;color:var(--mut);margin-top:4px}
 ol.choices{margin:6px 0 0;padding-left:26px}
 ol.choices li{margin:7px 0;font-size:15.5px}
