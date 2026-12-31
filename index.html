@@ -424,7 +424,9 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 #cat-seg button:disabled::after{content:"対象外"; display:block; font-size:.62rem; font-weight:700; letter-spacing:.08em; margin-top:1px}
 #sub-chips{display:block}
 /* v3.11: 演習の開始バー（該当数＋「この条件で解く」）を画面下部・下部タブバーの上に吸着表示する */
-.filter-bar{position:sticky; bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; background:var(--sel-bg); border:2px solid var(--line); border-radius:16px; box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:6px 12px; margin-top:8px} /* v3.19: 保存バーと同じく色付き背景＋太枠＋濃い影で浮かせ、本体との境界を一目で分かるようにした（stickyの仕組み・文言・動作は従来どおり） */
+.filter-bar{position:sticky; bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; background:var(--sel-bg); border:2px solid var(--line); border-radius:16px; box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:6px 12px; margin-top:8px}
+/* v3.72: 演習の開始バー（下部）の下端に同じ色の帯を伸ばし、背面のテキストがチラ見えしないようにする */
+.filter-bar.kb-bar-tail::after{content:""; position:absolute; left:0; right:0; top:0; bottom:-16px; background:var(--sel-bg); border-radius:16px; z-index:-1} /* v3.19: 保存バーと同じく色付き背景＋太枠＋濃い影で浮かせ、本体との境界を一目で分かるようにした（stickyの仕組み・文言・動作は従来どおり） */
 /* v3.11: 中項目の見出しを折り畳みトグルにする（選択中は件数バッジを出す） */
 .sub-head{display:flex; align-items:center; gap:8px; width:100%; background:none; border:0; padding:0; text-align:left}
 .sub-badge{background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:800}
@@ -562,6 +564,8 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .profile-bar .p-sub{font-size:.78rem; color:var(--sub); margin-top:1px}
 .profile-bar .p-btn{flex:0 0 auto; white-space:nowrap; border:1px solid var(--line); background:var(--surface2);
   color:var(--ink); border-radius:999px; padding:5px 15px; font-weight:900; font-size:.84rem}
+/* v3.72: レポートの「表示する項目」ボタンも同じ丸ピルに揃える（.p-btn の装飾は .profile-bar 内だけに効いていた） */
+#rep-custom-btn{flex:0 0 auto; white-space:nowrap; border:1px solid var(--line); background:var(--surface2); color:var(--ink); border-radius:999px; padding:5px 15px; font-weight:900; font-size:.84rem; cursor:pointer}
 /* v3.37: ホーム整理（プロフィールバーの使い方ボタン／リンク集のボタン／フッターの使い方リンク） */
 @media(max-width:380px){ .profile-bar{gap:9px; padding:8px} .profile-bar .p-btn{padding:5px 10px; font-size:.8rem} .profile-bar .avatar{width:42px; height:42px} }
 button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cursor:pointer}
@@ -623,7 +627,9 @@ button.ext-link{width:100%; text-align:left; font:inherit; color:var(--ink); cur
 .name-limit-note{color:var(--accent); font-weight:700}
 .sheet-actions{display:grid; gap:10px; margin-top:16px; position:sticky; bottom:0; z-index:5;
   background:var(--sel-bg); border:2px solid var(--line); border-radius:16px;
-  box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:8px} /* v3.19: 保存バーを色付き背景＋太枠＋濃い影（特に上側）で浮かせ、シート本体との境界と「下に内容が続く」ことが一目で分かるようにした。stickyの仕組み・文言・動作はv3.18のまま */
+  box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:8px}
+/* v3.72: 保存バーの下に同じ色の帯を伸ばし、背面の内容がバーの下端からチラ見えしないようにする */
+.sheet-actions::after{content:""; position:absolute; left:0; right:0; top:0; bottom:calc(-20px - max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); background:var(--sel-bg); border-radius:16px; z-index:-1} /* v3.19: 保存バーを色付き背景＋太枠＋濃い影（特に上側）で浮かせ、シート本体との境界と「下に内容が続く」ことが一目で分かるようにした。stickyの仕組み・文言・動作はv3.18のまま */
 @media (prefers-color-scheme: dark){
   .sheet-actions,.filter-bar{box-shadow:0 -14px 30px rgba(0,0,0,.55), 0 12px 28px rgba(0,0,0,.5)}
 }
@@ -1347,7 +1353,7 @@ setTimeout(window.kbSplashStuck, 15000);
           <button type="button" data-o="sequential">番号順</button>
         </div>
       </div>
-      <div class="filter-bar">
+      <div class="filter-bar kb-bar-tail">
         <p class="small" id="filter-count" style="margin:0 0 8px"></p>
         <button class="btn block" type="button" id="btn-filtered">この条件で解く</button>
       </div>
@@ -1583,7 +1589,6 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="card">
         <p class="small" id="rank-counts" style="margin:0 0 8px;display:none"></p>
         <p class="small" id="rank-visits" style="margin:0 0 8px;display:none"></p>
-        <p class="small" style="margin:0 0 8px;font-size:.78rem">登録人数を数えるためだけに、名前や学習記録を含まない信号を送ります。</p>
         <p class="small" id="rank-note" style="margin:0 0 8px">読み込み中…</p>
         <div id="rank-me" style="margin:0 0 6px"></div>
         <div class="rank-frame"><div id="rank-list" class="rank-scroll"></div><div class="rank-fade" aria-hidden="true"></div></div>
@@ -2771,8 +2776,7 @@ setTimeout(window.kbSplashStuck, 15000);
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
-    <p class="small" style="margin:6px 0 0">ニックネームだけで始められます（メールアドレス・パスワードは不要です）。学習記録はこの端末に自動保存されます。</p>
+    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。ニックネームだけで始められます（メールアドレス・パスワードは不要です）。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -2806,6 +2810,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <button type="button" id="btn-role-pro-pt">現役PT<small>現役PT・OT向けページへ ›</small></button>
       <button type="button" id="btn-role-pro-ot">現役OT<small>現役PT・OT向けページへ ›</small></button>
     </div>
+    <p class="small" style="margin:10px 0 2px"><a href="https://kokushibunkai.com/q/rd-40/" target="_blank" rel="noopener">管理栄養士</a>・<a href="https://kokushibunkai.com/q/cw-38/" target="_blank" rel="noopener">介護福祉士</a>の過去問はWeb問題ページで公開中です。</p>
 
 
     <span class="field-lab">表示設定</span>
@@ -18488,6 +18493,7 @@ loadState();
 /* ===== v12: 表示設定（とりあえず1問の表示ON/OFF。端末に保存） ===== */
 var KB_SETTINGS_KEY = "kokushi-bunkai-settings-v1";
 var kbSettings = {showOne:true, showToday:true, commentsVisible:true, rankingJoin:true, newsSeen:""};
+var KB_USAGE_MILESTONES = [1, 10, 30, 50, 100, 200, 500]; /* v3.72: 匿名の利用計測で送信する「解いた問題数」の節目 */
 function kbLoadSettings(){
   try{ var d = JSON.parse(localStorage.getItem(KB_SETTINGS_KEY));
     if(d && typeof d.showOne === "boolean") kbSettings.showOne = d.showOne;
@@ -18498,6 +18504,7 @@ function kbLoadSettings(){
     if(d && typeof d.newsSeen === "string") kbSettings.newsSeen = d.newsSeen;
     if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
     if(d && d.visitSent === true) kbSettings.visitSent = true; /* v3.69: 訪問カウントの送信済みの印 */
+    if(d && Array.isArray(d.usageSent)) kbSettings.usageSent = d.usageSent.filter(function(m){ return KB_USAGE_MILESTONES.indexOf(m) >= 0; }); /* v3.72: 利用計測の送信済みの節目 */
     if(d && (d.proRole === "pt" || d.proRole === "ot")) kbSettings.proRole = d.proRole;
   }catch(e){}
 }
@@ -18826,6 +18833,40 @@ function kbVisitSend(){
   });
 }
 
+/* v3.72: 匿名の利用計測。解いた問題数（ユニーク数）が節目（KB_USAGE_MILESTONES）に
+   初めて達したとき、その時点の解いた数を受け口へ送る（訪問カウントと同じ受け口）。
+   登録の有無は問わない。送るのは匿名ID（uid）と版と解いた数だけで、
+   ニックネーム・学習記録は送らない。画面には何も表示しない。
+   送信に成功した節目だけを設定に記録し、失敗したら記録せず次回に再送する。 */
+var kbUsageSending = false;
+function kbUsageCheck(){
+  if(kbUsageSending || typeof fetch !== "function") return;
+  var n = kbUniqueSolved();
+  var sent = Array.isArray(kbSettings.usageSent) ? kbSettings.usageSent : [];
+  var pending = [];
+  for(var i = 0; i < KB_USAGE_MILESTONES.length; i++){
+    if(n >= KB_USAGE_MILESTONES[i] && sent.indexOf(KB_USAGE_MILESTONES[i]) < 0) pending.push(KB_USAGE_MILESTONES[i]);
+  }
+  if(!pending.length) return;
+  kbUsageSending = true;
+  fetch(PROFILE_COUNT_URL, {
+    method:"POST",
+    mode:"no-cors",
+    keepalive:true,
+    headers:{"Content-Type":"text/plain;charset=UTF-8"},
+    body:JSON.stringify({type:"usage", uid:kbUid(), edition:KB_EDITION, solved:n})
+  }).then(function(){
+    kbUsageSending = false;
+    var s = Array.isArray(kbSettings.usageSent) ? kbSettings.usageSent.slice() : [];
+    for(var j = 0; j < pending.length; j++){ if(s.indexOf(pending[j]) < 0) s.push(pending[j]); }
+    kbSettings.usageSent = s;
+    kbSaveSettings();
+  }, function(){
+    kbUsageSending = false;
+    /* 印を付けないので次回起動時・次に解いたときに再送される */
+  });
+}
+
 /* ===== がんばったランキング（v18 beta） =====
    数え方：解いた問題の「種類数」（ユニーク数）。同じ問題の解き直しは数えない。
    正解・不正解は問わない。○×ドリルは対象外（通常問題のみ）。
@@ -18976,6 +19017,7 @@ var kbRankListEl = $("rank-list");
 if(kbRankListEl) kbRankListEl.addEventListener("scroll", kbRankFrameUpdate, {passive:true});
 function kbRankingOnAnswer(uniqueIncreased){
   if(uniqueIncreased) kbRankingSendScore(false);
+  kbUsageCheck(); /* v3.72: 解いた数の節目で匿名の利用計測を送る */
 }
 function kbRoleLabel(role){
   return role === "PT" ? "PT学生" : (role === "OT" ? "OT学生" : (role === "CE" ? "CE学生" : (role === "ST" ? "ST学生" : "その他")));
@@ -18995,7 +19037,7 @@ function kbRankingLoad(){
     return;
   }
   kbRankLoading = true;
-  if(note) note.textContent = "読み込み中…";
+  if(note && (!list || !list.innerHTML)) note.textContent = "読み込み中…"; /* v3.72: 既に一覧が出ているときは「読み込み中…」に戻さない */
   fetch(PROFILE_COUNT_URL + "?type=ranking" + (joined ? "&uid=" + encodeURIComponent(kbUid()) : ""))
     .then(function(r){ return r.json(); })
     .then(function(data){ kbRankLoading = false; kbRenderRanking(data); })
@@ -19043,7 +19085,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.71";
+var KB_APP_VERSION = "v3.72";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -23406,7 +23448,7 @@ kbApplyShowOne();
 if(kbDeepQ){ /* v3.69: ?q= の問題を優先するので、レジューム表示・自動1問は出さない */ }
 else if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
 else if(kbSettings.showOne && profile && !studiedToday()) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
-sendProfileCountSignal(); kbRegisterSend(); kbVisitSend(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
+sendProfileCountSignal(); kbRegisterSend(); kbVisitSend(); kbUsageCheck(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
 if(!profile){ window.__kbDeepPending = kbDeepQ; openProfile(true); } /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった）。v3.69: ?q= の問題はシートを閉じたあとに出す */
 else if(kbDeepQ) kbDeepOpenQ(kbDeepQ);
 }catch(kbInitErr){
