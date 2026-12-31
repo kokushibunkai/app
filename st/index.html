@@ -969,6 +969,7 @@ setTimeout(window.kbSplashStuck, 15000);
       <p class="q-note" id="q-note" style="display:none"></p>
       <p class="q-hint" id="q-hint"></p>
       <div class="choices" id="q-choices"></div>
+      <p class="small" id="q-label-note" style="margin:8px 2px 0">※選択肢をシャッフルするためA〜E表記です</p>
       <div class="verdict" id="q-verdict" role="status"></div>
       <p class="small" id="q-own-rate" style="display:none;margin:8px 2px 0"></p>
       <div class="bunkai" id="q-bunkai">
@@ -2376,7 +2377,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv43";
+var KB_APP_VERSION = "stv44";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -3797,7 +3798,9 @@ function renderQuestion(){
     : (correctCount(q)>1 ? "当てはまるものを2つ選んでください。" : "当てはまるものを1つ選んでください。");
   var box = $("q-choices");
   box.innerHTML = "";
-  var letters = ["A","B","C","D","E"];
+  var letters = NO_SHUFFLE[q[0]] ? ["1","2","3","4","5"] : ["A","B","C","D","E"];
+  var kbLabelNote = $("q-label-note");
+  if(kbLabelNote) kbLabelNote.style.display = NO_SHUFFLE[q[0]] ? "none" : "";
   currentChoices.forEach(function(c, i){
     var b = document.createElement("button");
     b.type = "button"; b.className = "choice"; b.setAttribute("aria-pressed","false");
@@ -4295,7 +4298,7 @@ function kbSimpleCard(q){
   card.appendChild(hint);
   var box = document.createElement("div");
   box.className = "choices";
-  var letters = ["A","B","C","D","E"];
+  var letters = ["1","2","3","4","5"];
   var checkBtn = document.createElement("button");
   state.choices.forEach(function(c, i){
     var b = document.createElement("button");
