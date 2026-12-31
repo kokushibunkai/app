@@ -3,6 +3,13 @@
    以前あった「ページ端のオーバースクロールで前後の問題へ自動で移る処理」は廃止しました。
    今後、動きの追加・変更はこのファイル1つの差し替えで行います。 */
 (function () {
+  // ヘッダーの「国試分解アプリ」リンク：ボタン用の文言に差し替える（スタイルは kb-q.css 側。
+  // リンク先は変えない。絞り込みUIのないページでも効くよう、冒頭で実行する）
+  document.querySelectorAll('header nav a[href="https://kokushibunkai.com/"], header nav a[href="https://kokushibunkai.com/ce/"]').forEach(function (a) {
+    a.classList.add('appbtn');
+    a.textContent = 'アプリで解く（無料）';
+  });
+
   // 回の移動チップ列：現在の回が中央付近に来るよう初期スクロール位置を調整
   document.querySelectorAll('.roundnav').forEach(function (nav) {
     var cur = nav.querySelector('.cur');

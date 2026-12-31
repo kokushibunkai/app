@@ -98,3 +98,23 @@ h2.subsec{font-size:14.5px;color:var(--navy);border-left:5px solid var(--navy);p
    正解は「正解：〜」の行で分かり、選択肢ごとの説明は下の「選択肢の分解」にあるため再掲は不要。
    問題文側の選択肢リスト（.choices）は details の外にあるので影響しない */
 .ans .ansline+ol{display:none}
+
+/* ヘッダーの「アプリ」リンクをオレンジの角丸ボタンにする（2026-12-31 Gemini提案・オーナー承認）
+   対象は header nav 内のアプリへの絶対リンク（本体＝サイト直下、CE＝/ce/）。
+   文言「アプリで解く（無料）」への差し替えは kb-q.js 側で行う（JSが効かない環境でも、
+   このスタイルだけは元の文言のままボタンとして表示される） */
+header nav{align-items:center}
+header nav a[href="https://kokushibunkai.com/"],
+header nav a[href="https://kokushibunkai.com/ce/"],
+header nav a.appbtn{background:var(--orange);color:#fff;border-radius:999px;padding:5px 14px;font-weight:700;white-space:nowrap;line-height:1.4}
+header nav a[href="https://kokushibunkai.com/"]:hover,
+header nav a[href="https://kokushibunkai.com/ce/"]:hover,
+header nav a.appbtn:hover{background:#e85d04;color:#fff}
+@media (max-width:480px){
+  header{flex-wrap:wrap;gap:10px;padding:10px 12px}
+  header .logo{font-size:18px}
+  header nav{gap:8px;font-size:13px}
+  header nav a[href="https://kokushibunkai.com/"],
+  header nav a[href="https://kokushibunkai.com/ce/"],
+  header nav a.appbtn{padding:4px 10px}
+}
