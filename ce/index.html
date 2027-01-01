@@ -49,6 +49,7 @@ a{color:inherit}
 h1,h2,h3{margin:0; line-height:1.3}
 p{line-height:1.55}
 .small{font-size:.82rem; color:var(--sub)}
+.kb-total-line{text-align:center; font-size:.84rem; color:var(--sub); margin:10px 2px 0; font-variant-numeric:tabular-nums} /* v3.75: ホームの通算学習日数と試験までの日数の1行 */
 .tag{display:inline-block; font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--navy); vertical-align:middle}
 .tag.accent{background:var(--accent); color:#fff}
 
@@ -824,6 +825,7 @@ setTimeout(window.kbSplashStuck, 15000);
         </div>
       </div>
     </div>
+    <p class="kb-total-line" id="kb-total-line" style="display:none"></p>
 
     <div class="sec" id="home-quick-sec" style="display:none">
       <button class="btn accent block" type="button" id="btn-quick-start">演習をはじめる<span class="quick-sub">項目別・年度別で解く。</span></button>
@@ -1169,6 +1171,11 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="stat"><div class="v" id="rep-answered">0</div><div class="l">解いた問題</div></div>
       <div class="stat"><div class="v" id="rep-accuracy">–</div><div class="l">正答率</div></div>
       <div class="stat"><div class="v" id="rep-streak">0</div><div class="l">継続日数（日目）</div></div>
+    </div>
+    <div class="card" id="kb-install-guide" style="display:none">
+      <p style="margin:0 0 4px"><b>ホーム画面に追加すると、1タップで開けて記録も安心です。</b></p>
+      <p class="small" style="margin:0">iPhoneは共有ボタンから「ホーム画面に追加」、Androidはメニューから「アプリをインストール」を選んでください。</p>
+      <button class="btn ghost block" type="button" id="kb-install-close" style="margin-top:10px">閉じる（今後表示しない）</button>
     </div>
 
 
@@ -4667,7 +4674,7 @@ function saveState(){
 loadState();
 /* ===== v12: 表示設定（とりあえず1問の表示ON/OFF。端末に保存） ===== */
 var KB_SETTINGS_KEY = "kokushi-bunkai-ce-settings-v1";
-var kbSettings = {showOne:true, showToday:true, commentsVisible:true, rankingJoin:true, newsSeen:""};
+var kbSettings = {showOne:true, showToday:true, commentsVisible:true, rankingJoin:true, newsSeen:"", installGuideClosed:false};
 var KB_USAGE_MILESTONES = [1, 10, 30, 50, 100, 200, 500]; /* v3.72: 匿名の利用計測で送信する「解いた問題数」の節目 */
 function kbLoadSettings(){
   try{ var d = JSON.parse(localStorage.getItem(KB_SETTINGS_KEY));
@@ -4675,6 +4682,7 @@ function kbLoadSettings(){
     if(d && typeof d.showToday === "boolean") kbSettings.showToday = d.showToday;
     if(d && typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
     if(d && typeof d.newsSeen === "string") kbSettings.newsSeen = d.newsSeen;
+    if(d && d.installGuideClosed === true) kbSettings.installGuideClosed = true; /* v3.75: レポートのホーム画面追加案内を閉じた印 */
     if(d && typeof d.uid === "string" && d.uid) kbSettings.uid = d.uid;
     if(d && typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
     if(d && typeof d.regRole === "string") kbSettings.regRole = d.regRole;
@@ -5495,7 +5503,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev51";
+var KB_APP_VERSION = "cev52";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5938,8 +5946,58 @@ document.addEventListener("keydown", function(e){
 });
 $("btn-profile-home").addEventListener("click", function(){ openProfile(false); });
 $("btn-profile-report").addEventListener("click", function(){ openProfile(false); });
+/* ===== v3.75: ホームの1行（通算学習日数＋試験までの日数）と、レポートのホーム画面追加案内 ===== */
+var KB_EXAM_DEFAULT = [2027, 3, 7]; /* その版の試験日（未設定・その他のときに使う） */
+function kbTotalStudyDays(){
+  var set = {};
+  studyDates.forEach(function(k){ set[k] = true; });
+  visitDates.forEach(function(k){ set[k] = true; }); /* 開いた日も数える（継続日数と同じ土台） */
+  studyHistory.forEach(function(h){ if(h.date) set[h.date] = true; });
+  return Object.keys(set).length;
+}
+function kbExamDate(){
+  var role = profile ? (profile.role || "") : "";
+  if(role.indexOf("現役") !== -1) return null; /* 現役区分にはカウントダウンを出さない */
+  if(role === "PT" || role === "OT") return [2027, 2, 21];
+  if(role === "CE") return [2027, 3, 7];
+  if(role === "ST") return [2027, 2, 20];
+  return KB_EXAM_DEFAULT;
+}
+function kbRenderTotalLine(){
+  var el = document.getElementById("kb-total-line");
+  if(!el) return;
+  var total = kbTotalStudyDays();
+  if(total <= 0){ el.style.display = "none"; return; }
+  var text = "通算" + total + "日学習";
+  var ex = kbExamDate();
+  if(ex){
+    var now = new Date();
+    var left = Math.ceil((new Date(ex[0], ex[1] - 1, ex[2]) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    if(left > 0) text += " ・ 試験まであと" + left + "日";
+  }
+  el.textContent = text;
+  el.style.display = "";
+}
+function kbIsStandalone(){
+  try{
+    if(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    if(window.navigator && window.navigator.standalone === true) return true;
+  }catch(e){}
+  return false;
+}
+function kbRenderInstallGuide(){
+  var card = document.getElementById("kb-install-guide");
+  if(!card) return;
+  card.style.display = (!kbIsStandalone() && !kbSettings.installGuideClosed) ? "" : "none";
+}
+var kbInstallCloseEl = document.getElementById("kb-install-close");
+if(kbInstallCloseEl) kbInstallCloseEl.addEventListener("click", function(){
+  kbSettings.installGuideClosed = true; kbSaveSettings();
+  var c = document.getElementById("kb-install-guide"); if(c) c.style.display = "none";
+});
 
 function refreshHome(){
+  kbRenderTotalLine(); /* v3.75: ホームの1行（通算学習日数・試験までの日数）を更新する */
   kbRefreshResumeCard(); /* v3.56: ホーム表示のたびに「前回の続き」を再判定する */
   var target = new Date(2027,2,7);
   var now = new Date();
@@ -6149,7 +6207,7 @@ function buildUnitPanel(u, panel){
   });
   startBtn.addEventListener("click", function(){
     var pool = unitScopedPool(u.name, selSub);
-    var list = (selMode === "sequential" ? pool.slice() : shuffle(pool)).slice(0, selCount);
+    var list = (selMode === "sequential" ? pool.slice(0, selCount) : kbPickPriority(pool, selCount)); /* v3.75: ランダムは未解答を優先 */
     if(!list.length) return;
     startQuiz(list, u.name + (selSub !== "all" ? " " + selSub : ""), "random");
   });
@@ -6502,6 +6560,20 @@ function todaySet(){
   return idx.slice(0,5).map(function(i){ return pool[i]; });
 }
 var lastOneCode = null;
+/* v3.75: 条件指定ランダム出題の抽選。未解答を優先し、足りない分は
+   最後の結果が間違いの問題→残りの解答済みの順で補充する（とりあえず1問と同じ考え方）。
+   未解答が1問も無いプールでは従来どおり全体からランダムに出す */
+function kbPickPriority(pool, n){
+  var unanswered = pool.filter(function(q){ return !(q[0] in lastResult); });
+  if(!unanswered.length){
+    var all = shuffle(pool);
+    return (typeof n === "number") ? all.slice(0, n) : all;
+  }
+  var wrong = pool.filter(function(q){ return lastResult[q[0]] === false; });
+  var rest = pool.filter(function(q){ return (q[0] in lastResult) && lastResult[q[0]] !== false; });
+  var list = shuffle(unanswered).concat(shuffle(wrong), shuffle(rest));
+  return (typeof n === "number") ? list.slice(0, n) : list;
+}
 function oneQuestion(){
   var allowed = profilePool();
   var unanswered = allowed.filter(function(q){ return !(q[0] in lastResult); });
@@ -6523,7 +6595,7 @@ var kbFilteredTop = $("btn-filtered-top");
 if(kbFilteredTop) kbFilteredTop.addEventListener("click", function(){ $("btn-filtered").click(); });
 $("btn-filtered").addEventListener("click", function(){
   var pool = filteredQuestions();
-  var list = (orderMode === "sequential" ? pool.slice() : shuffle(pool));
+  var list = (orderMode === "sequential" ? pool.slice() : kbPickPriority(pool)); /* v3.75: ランダムは未解答を優先 */
   if(!randomAll) list = list.slice(0, randomCount);
   var label = (filterYear==="all" ? "" : "第"+filterYear+"回 ") +
     (filterSub!=="all" ? filterSub : (filterUnit==="all" ? "演習" : filterUnit));
@@ -7866,6 +7938,7 @@ function barRows(groups){
   }).join("");
 }
 function renderReport(){
+  kbRenderInstallGuide(); /* v3.75: ホーム画面追加の案内の表示判定 */
   var qByCodeAll = {};
   QUESTIONS.forEach(function(q){ qByCodeAll[q[0]] = q; });
   var scopedHistory = studyHistory.filter(function(h){
