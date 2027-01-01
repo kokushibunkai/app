@@ -1389,7 +1389,7 @@ setTimeout(window.kbSplashStuck, 15000);
 <div class="sheet" id="profile-sheet" role="dialog" aria-modal="true" aria-labelledby="profile-title">
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
-    <p class="lead" id="profile-lead">ニックネームと区分は、この端末にだけ保存されます。区分に合わせて問題が出題されます。ニックネームだけで始められます（メールアドレス・パスワードは不要です）。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+    <p class="lead" id="profile-lead">設定はこの端末に保存されます。ランキングに参加すると、ニックネーム・区分・解いた問題数がランキングに表示されます。区分に合わせて問題が出題されます。ニックネームだけで始められます（メールアドレス・パスワードは不要です）。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -1868,6 +1868,8 @@ function kbGuestBarRender(){
 }
 var kbGuestActEl = $("kb-guest-bar-act");
 if(kbGuestActEl) kbGuestActEl.addEventListener("click", function(){ openProfile(false); });
+var kbGuestBarEl = $("kb-guest-bar");
+if(kbGuestBarEl) kbGuestBarEl.addEventListener("click", function(e){ if(!profile && e.target && typeof e.target.closest === "function" && !e.target.closest("a,button")) openProfile(false); }); /* v3.74: 未設定のときは誘導バーの文言部分をタップしてもプロフィール設定を開く */
 kbGuestBarRender();
 
 /* 登録人数カウント: プロフィール登録時に匿名の合図だけを1回送る。
@@ -2412,7 +2414,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "stv46";
+var KB_APP_VERSION = "stv47";
 var KB_VERSION_URL = "https://kokushibunkai.com/st/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -2643,7 +2645,7 @@ function openProfile(firstRun){
   $("profile-save").textContent = firstRun ? "保存して始める" : "保存する";
   $("profile-skip").textContent = firstRun ? "あとで設定する" : "キャンセル";
   renderProfileDraft();
-  kbSetIconPicker(!profile); /* プロフィール未設定（初回）は候補を最初から開き、設定済みは現在アイコンだけ表示する */
+  kbSetIconPicker(false); /* v3.74: アイコン候補は常に閉じた状態で開く。「アイコンを変更する」を押したときだけ展開する（ニックネーム・アイコン・区分が下部固定ボタンの後ろに隠れないように） */
   var nameNote = $("profile-name-note");
   if(nameNote){
     if($("profile-name").value.trim()){ nameNote.style.display = "none"; }
@@ -2920,7 +2922,7 @@ function show(view){
   if(view==="menu" && typeof updateBookmarkMenuRow === "function") updateBookmarkMenuRow();
   if(view==="menu" && typeof updateReviewMenuRows === "function") updateReviewMenuRows();
   if(view==="bookmark") renderBookmarkList();
-  if(view==="report"){ renderReport(); kbRankingLoad(); }
+  if(view==="report"){ renderReport(); kbRankingLoad(); if(!profile) openProfile(false); } /* v3.74: 未設定でレポート（ランキング）を見ようとしたらプロフィール設定を開く */
   if(view==="drill") enterDrill();
   if(view==="simple") kbSimpleEnter();
   if(view==="news"){ kbRenderNews(); kbMarkNewsSeen(); }
@@ -5583,8 +5585,7 @@ if(kbDeepQ){ /* v3.69: ?q= の問題を優先するので、レジューム表�
 else if(kbHasResume()){ if(!kbResumeShownToday()) kbShowResumeBanner(); }
 else if(kbSettings.showOne && profile && !studiedToday()) startOne(); /* v3.38: 初回（プロフィール未設定）は自動で1問を始めず、ホームから始める */
 sendProfileCountSignal(); kbRegisterSend(); kbVisitSend(); kbUsageCheck(); /* 既存プロフィールの初回起動・前回送信失敗時の再送 */
-if(!profile){ window.__kbDeepPending = kbDeepQ; openProfile(true); } /* v3.35: プロフィール未設定の間は起動時に毎回プロフィール設定を開く（旧 profileSeen 式だと「あとで設定する」を押した端末で二度と開かなかった）。v3.69: ?q= の問題はシートを閉じたあとに出す */
-else if(kbDeepQ) kbDeepOpenQ(kbDeepQ);
+if(kbDeepQ) kbDeepOpenQ(kbDeepQ); /* v3.74: 初回でもプロフィール設定を自動で開かない（まずホームをそのまま見せる）。開くきっかけは誘導バー／レポートのランキング表示／設定の編集導線のみ。?q= の問題は未設定でも直接開く */
 }catch(kbInitErr){
 window.kbInitError = String((kbInitErr && kbInitErr.message) || kbInitErr);
 try{ localStorage.setItem("kb-init-error", window.kbInitError); }catch(kbLsErr){ }
