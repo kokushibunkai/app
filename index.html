@@ -75,6 +75,11 @@ p{line-height:1.55}
 @keyframes kb-vui-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes kb-vui-hop{0%{transform:translateY(0)}40%{transform:translateY(-7px)}100%{transform:translateY(0)}}
 @media (prefers-reduced-motion: reduce){ .kb-vui .kb-vui-face{animation:none} .kb-vui-main:active .kb-vui-face{animation:none} }
+/* v3.78: レポート経由で開いたプロフィール設定シートの中のブイ（シート内では静止させる） */
+.kb-vui-sheet{margin-top:0; margin-bottom:14px}
+.kb-vui-sheet .kb-vui-face{animation:none}
+.kb-vui-sheet .kb-vui-main{cursor:default}
+.kb-vui-sheet .kb-vui-main:active .kb-vui-face{animation:none}
 .tag{display:inline-block; font-size:.72rem; font-weight:700; padding:2px 9px; border-radius:999px; background:var(--chip); color:var(--navy); vertical-align:middle}
 .tag.accent{background:var(--accent); color:#fff}
 
@@ -125,6 +130,7 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 .sec{margin-top:18px}
 .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:4px}
 .sec-head h2{font-size:1.12rem; font-weight:900}
+#rank-sec .sec-head h2{white-space:nowrap; flex:0 0 auto} /* v3.78: 「がんばったランキング」が途中で改行されないように */
 .sec-head button{white-space:nowrap; flex:0 0 auto}
 .sec-head.unit-head{flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:2px}
 .sec-head.unit-head .small{white-space:nowrap}
@@ -437,9 +443,11 @@ a.split-half .ce-go{font-weight:900; color:var(--teal); display:inline-block; ma
 #cat-seg button:disabled::after{content:"対象外"; display:block; font-size:.62rem; font-weight:700; letter-spacing:.08em; margin-top:1px}
 #sub-chips{display:block}
 /* v3.11: 演習の開始バー（該当数＋「この条件で解く」）を画面下部・下部タブバーの上に吸着表示する */
-.filter-bar{position:sticky; bottom:calc(84px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); z-index:40; background:var(--sel-bg); border:2px solid var(--line); border-radius:16px; box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:6px 12px; margin-top:8px}
+.filter-bar{position:relative; z-index:40; background:var(--sel-bg); border:2px solid var(--line); border-radius:16px; box-shadow:0 -14px 30px rgba(18,44,70,.20), 0 12px 28px rgba(18,44,70,.16); padding:6px 12px; margin-top:8px}
 /* v3.72: 演習の開始バー（下部）の下端に同じ色の帯を伸ばし、背面のテキストがチラ見えしないようにする */
-.filter-bar.kb-bar-tail::after{content:""; position:absolute; left:0; right:0; top:0; bottom:-16px; background:var(--sel-bg); border-radius:16px; z-index:-1} /* v3.19: 保存バーと同じく色付き背景＋太枠＋濃い影で浮かせ、本体との境界を一目で分かるようにした（stickyの仕組み・文言・動作は従来どおり） */
+.filter-bar.kb-bar-tail::after{content:""; position:absolute; left:0; right:0; top:0; bottom:-16px; background:var(--sel-bg); border-radius:16px; z-index:-1}
+/* v3.78: 吸着は下部のバー（kb-bar-tail）だけにし、上部の同名バーが重なって吸着しないようにする。吸着位置は下部タブバー（約57px）の少し上 */
+.filter-bar.kb-bar-tail{position:sticky; bottom:calc(64px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))} /* v3.19: 保存バーと同じく色付き背景＋太枠＋濃い影で浮かせ、本体との境界を一目で分かるようにした（stickyの仕組み・文言・動作は従来どおり） */
 /* v3.11: 中項目の見出しを折り畳みトグルにする（選択中は件数バッジを出す） */
 .sub-head{display:flex; align-items:center; gap:8px; width:100%; background:none; border:0; padding:0; text-align:left}
 .sub-badge{background:var(--accent); color:var(--accent-ink); border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:800}
@@ -2807,6 +2815,13 @@ setTimeout(window.kbSplashStuck, 15000);
   <div class="sheet-card">
     <h2 id="profile-title">設定</h2>
     <p class="lead" id="profile-lead">設定はこの端末に保存されます。ランキングに参加すると、ニックネーム・区分・解いた問題数がランキングに表示されます。区分に合わせて問題が出題され、CE・STは専用ページに移動します。他の職種も見学可能です。ニックネームだけで始められます（メールアドレス・パスワードは不要です）。<span class="lead-note">※端末を移動する際は、下記の引き継ぎコードをご利用ください。</span></p>
+
+    <div class="kb-vui kb-vui-sheet" id="kb-vui-sheet" style="display:none">
+      <div class="kb-vui-main">
+        <span class="kb-vui-face avatar" id="kb-vui-sheet-face" aria-hidden="true"></span>
+        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-sheet-text">レポートはプロフィールを設定すると見れるよ。</span></span>
+      </div>
+    </div>
 
     <div class="name-icon-row">
       <div class="name-field">
@@ -19123,7 +19138,8 @@ function kbRenderRanking(data){
     return "<div style=\"display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;" + bg + "\">"
       + "<span style=\"flex:0 0 2.4em;text-align:right;font-weight:800\">" + (i + 1) + "位</span>"
       + "<span class=\"avatar\" style=\"width:38px;height:38px;background:" + ic.color + "\">" + ic.svg + "</span>"
-      + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + esc(String(it.nickname || "")) + " <span class=\"small\">（" + kbRoleLabel(it.role) + "）</span></span>"
+      + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + esc(String(it.nickname || "")) + "</span>"
+      + "<span class=\"small\" style=\"flex:0 0 auto;white-space:nowrap\">（" + kbRoleLabel(it.role) + "）</span>"
       + "<span style=\"font-weight:800\">" + kbRankText(it.solved | 0, (it.q != null ? (it.q | 0) : (it.solved | 0)), it.role) + "</span>"
       + "</div>";
   }).join("");
@@ -19134,7 +19150,7 @@ function kbRenderRanking(data){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "v3.77";
+var KB_APP_VERSION = "v3.78";
 var KB_VERSION_URL = "https://kokushibunkai.com/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -19368,10 +19384,12 @@ function openProfile(firstRun){
   var kbMoreBtn = $("profile-more-toggle");
   if(kbMoreBtn){ kbMoreBtn.style.display = !profile ? "" : "none"; kbMoreBtn.setAttribute("aria-expanded", "false"); kbMoreBtn.textContent = "引き継ぎコード・その他設定を開く"; }
   $("profile-sheet").classList.add("on");
+  if(typeof kbPaintVuiSheet === "function") kbPaintVuiSheet(); /* v3.78: シート内ブイの表示判定 */
   if(!profile) $("profile-name").focus(); /* v3.17: フォーカスはプロフィール未設定のときだけ（設定済みで開いたときに変更を促されるように見えないように） */
 }
 function closeProfile(){
   $("profile-sheet").classList.remove("on");
+  kbVuiSheetFromReport = false; if(typeof kbPaintVuiSheet === "function") kbPaintVuiSheet(); /* v3.78: レポート経由フラグを戻す */
   profileSeen = true;
   saveState();
   renderProfileBars();
@@ -19666,7 +19684,7 @@ function show(view){
   if(view==="menu" && typeof updateBookmarkMenuRow === "function") updateBookmarkMenuRow();
   if(view==="menu" && typeof updateReviewMenuRows === "function") updateReviewMenuRows();
   if(view==="bookmark"){ renderBookmarkList(); renderMemoList(); }
-  if(view==="report"){ renderReport(); kbRankingLoad(); if(!profile) openProfile(false); } /* v3.74: 未設定でレポート（ランキング）を見ようとしたらプロフィール設定を開く */
+  if(view==="report"){ renderReport(); kbRankingLoad(); if(!profile){ kbVuiSheetFromReport = true; openProfile(false); } } /* v3.78: レポート経由で開いた時だけ、シート内にブイを出す */ /* v3.74: 未設定でレポート（ランキング）を見ようとしたらプロフィール設定を開く */
   if(view==="drill") enterDrill();
   if(view==="simple") kbSimpleEnter();
   if(view==="word") renderWords();
@@ -20864,6 +20882,7 @@ if(kbSetWrongBtn) kbSetWrongBtn.addEventListener("click", function(){
 /* ブイの表示ON/OFF（showOne・showToday と同じ仕組み・同じ保存先） */
 function kbApplyShowVui(){
   var cb = $("set-show-vui"); if(cb) cb.checked = kbSettings.showVui !== false;
+  if(typeof kbPaintVuiSheet === "function") kbPaintVuiSheet(); /* v3.78: シート内ブイも表示ON/OFFに連動させる */
   if(typeof kbRenderVui === "function") kbRenderVui();
   if(typeof kbRenderVuiReport === "function") kbRenderVuiReport();
 }
@@ -20871,6 +20890,10 @@ var kbSetVuiEl = $("set-show-vui");
 if(kbSetVuiEl) kbSetVuiEl.addEventListener("change", function(){
   kbSettings.showVui = !!this.checked; kbSaveSettings(); kbApplyShowVui();
 });
+/* v3.78: ブイ専用キャラクター（プロフィールの動物アイコンは流用しない）。
+   丸い体＋ネイビーのV字とさか（V＝ビクトリー）。画風は動物アイコン群にそろえたフラットなSVG */
+var KB_VUI_FACE = {label:"ブイ", color:"#eef3f8", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='24' cy='28.5' rx='14.5' ry='12.5' fill='#ff8a3d'/><ellipse cx='24' cy='35.5' rx='6.8' ry='4.2' fill='#fff3e2'/><path d='M16.5 8 L24 17 L31.5 8' stroke='#123c5e' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='17.8' cy='26.5' r='1.9' fill='#33302b'/><circle cx='30.2' cy='26.5' r='1.9' fill='#33302b'/><circle cx='18.5' cy='25.8' r='.65' fill='#fff'/><circle cx='30.9' cy='25.8' r='.65' fill='#fff'/><ellipse cx='24' cy='30.4' rx='1.7' ry='1.3' fill='#a35a2a'/><ellipse cx='12.6' cy='30' rx='2.9' ry='1.8' fill='#f6a6a6' opacity='.65'/><ellipse cx='35.4' cy='30' rx='2.9' ry='1.8' fill='#f6a6a6' opacity='.65'/></svg>"};
+function kbVuiFace(){ return KB_VUI_FACE; }
 function kbVuiWeakField(){
   /* レポートの「苦手な分野」と完全に同じ算出（renderReport の集計の複製）：
      TAXONOMY の項目ごとに、プロフィールの範囲に絞った履歴を数え、3問以上
@@ -20931,7 +20954,14 @@ function kbVuiPickReport(){
   var weak = kbVuiWeakField();
   if(weak) return {act:"weak", weak:weak, text:weak.sub + "が苦手みたい。ここを潰すと伸びるよ。"};
   var wrong = kbWrongQuestions();
-  if(wrong.length) return {act:"wrong", text:"間違えた問題が" + wrong.length + "問あるよ。いま解き直すと定着するよ。"};
+  if(wrong.length){
+    /* v3.78: レポート最下部の「今日の1アクション」も同じ解き直しを案内する
+       （renderReport の actionWrong は kbWrongQuestions と同じ式で同値）ため、
+       ブイは譲って次の優先（ねぎらい／記録なし）に切り替える。1アクション側は無変更 */
+    var n1 = kbUniqueSolved();
+    if(n1 > 0) return {act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n1 + "問解いたよ。この調子でいこう。"};
+    return {act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"};
+  }
   var n = kbUniqueSolved();
   if(n > 0) return {act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n + "問解いたよ。この調子でいこう。"};
   return {act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"};
@@ -20940,7 +20970,7 @@ function kbVuiPaint(boxId, faceId, textId, plan){
   var box = $(boxId); if(!box) return;
   if(kbSettings.showVui === false || !plan){ box.style.display = "none"; return; }
   var face = $(faceId);
-  if(face){ var ic = profileIcon(profile ? profile.icon : 0); face.innerHTML = ic.svg; face.style.background = ic.color; }
+  if(face){ var ic = kbVuiFace(); face.innerHTML = ic.svg; face.style.background = ic.color; } /* v3.78: 顔はブイ専用キャラ */
   var tx = $(textId); if(tx) tx.textContent = plan.text;
   box.style.display = "";
 }
@@ -20975,6 +21005,19 @@ if(kbVuiRepBtn) kbVuiRepBtn.addEventListener("click", function(){
   startQuiz(todaySet(), "今日の5問");
 });
 kbApplyShowVui();
+
+/* ===== v3.78: レポート経由でプロフィール設定シートが開いた時だけ、シート内にブイを出す =====
+   show("report") の自動オープン経路でのみ kbVuiSheetFromReport が立つ。
+   他の入口（誘導バー・ブイ自身のタップ・設定ボタン）では出さない。
+   表示OFF（showVui）の時は出さない。シートを閉じたらフラグは戻る。 */
+var kbVuiSheetFromReport = false;
+function kbPaintVuiSheet(){
+  var box = $("kb-vui-sheet"); if(!box) return;
+  if(!kbVuiSheetFromReport || kbSettings.showVui === false){ box.style.display = "none"; return; }
+  var face = $("kb-vui-sheet-face");
+  if(face){ var ic = kbVuiFace(); face.innerHTML = ic.svg; face.style.background = ic.color; } /* v3.78: 顔はブイ専用キャラ */
+  box.style.display = "";
+}
 function renderBookmarkList(){
   var box = $("bm-list");
   if(!box) return;
