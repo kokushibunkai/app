@@ -54,6 +54,7 @@ p{line-height:1.55}
 .kb-vui{margin-top:14px}
 .kb-vui-main{display:flex; align-items:flex-end; gap:10px; width:100%; background:none; border:0; padding:2px 4px 0; font:inherit; color:var(--ink); text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent}
 .kb-vui .kb-vui-face{width:64px; height:64px; animation:kb-vui-bob 3.4s ease-in-out infinite}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .kb-vui-main:active .kb-vui-face{animation:kb-vui-hop .38s ease}
 .kb-vui-bubble{position:relative; flex:1; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:8px 12px 9px; box-shadow:var(--shadow)}
 .kb-vui-bubble::before{content:""; position:absolute; left:-6px; bottom:16px; width:11px; height:11px; background:var(--surface); border-left:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg)}
@@ -61,6 +62,13 @@ p{line-height:1.55}
 .kb-vui-text{display:block; font-size:.92rem; font-weight:700; line-height:1.5; margin-top:1px}
 @keyframes kb-vui-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes kb-vui-hop{0%{transform:translateY(0)}40%{transform:translateY(-7px)}100%{transform:translateY(0)}}
+/* v3.79: ↻ボタン（別の提案へ）・キャラ本体タップの跳ね・解説画面の小さなブイ */
+.kb-vui-cycle{position:absolute; top:5px; right:7px; width:22px; height:22px; line-height:21px; text-align:center; font-size:.85rem; font-weight:900; color:var(--teal); background:var(--surface); border:1px solid var(--line); border-radius:50%; cursor:pointer; z-index:1}
+.kb-vui-has-cycle .kb-vui-bubble{padding-right:34px}
+.kb-vui .kb-vui-face.kb-vui-hop-once{animation:kb-vui-hop .38s ease}
+.kb-vui-mini{margin-top:10px}
+.kb-vui.kb-vui-mini .kb-vui-face{width:40px; height:40px}
+.kb-vui-mini .kb-vui-text{font-size:.85rem}
 @media (prefers-reduced-motion: reduce){ .kb-vui .kb-vui-face{animation:none} .kb-vui-main:active .kb-vui-face{animation:none} }
 /* v3.78: レポート経由で開いたプロフィール設定シートの中のブイ（シート内では静止させる） */
 .kb-vui-sheet{margin-top:0; margin-bottom:14px}
@@ -843,10 +851,10 @@ setTimeout(window.kbSplashStuck, 15000);
         </div>
       </div>
     </div>
-    <div class="kb-vui" id="kb-vui-home" style="display:none">
+    <div class="kb-vui kb-vui-has-cycle" id="kb-vui-home" style="display:none">
       <button class="kb-vui-main" type="button" id="kb-vui-home-btn" aria-label="ブイからの提案を開く">
         <span class="kb-vui-face avatar" id="kb-vui-home-face" aria-hidden="true"></span>
-        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-home-text"></span></span>
+        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-home-text"></span><span class="kb-vui-cycle" id="kb-vui-home-cycle" role="button" aria-label="別の提案を見る">↻</span></span>
       </button>
     </div>
 
@@ -1012,6 +1020,12 @@ setTimeout(window.kbSplashStuck, 15000);
         <button class="btn ghost block" type="button" id="q-more" style="display:none">もう1問解く</button>
       </div>
       <p style="text-align:right;margin:12px 2px 0"><button class="chip" type="button" id="q-bookmark" aria-pressed="false">☆ 後で見返す</button></p>
+      <div class="kb-vui kb-vui-mini" id="kb-vui-explain" style="display:none">
+        <button class="kb-vui-main" type="button" id="kb-vui-explain-btn" aria-label="この問題を後で見返すリストに入れる">
+          <span class="kb-vui-face avatar" id="kb-vui-explain-face" aria-hidden="true"></span>
+          <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-explain-text">この問題、前にも引っかかったやつだよ。「後で見返す」に入れとく？</span></span>
+        </button>
+      </div>
       <div class="q-memo">
         <label for="q-memo-text">📝 自分用メモ</label>
         <textarea id="q-memo-text" rows="3" placeholder="この問題のメモ（自分用・端末に保存）"></textarea>
@@ -1097,6 +1111,12 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="of" id="result-of"></div>
       <p id="result-msg" style="margin:10px 0 0"></p>
       <p id="result-time" style="margin:10px 0 0;display:none"></p>
+    </div>
+    <div class="kb-vui kb-vui-has-cycle" id="kb-vui-result" style="display:none">
+      <button class="kb-vui-main" type="button" id="kb-vui-result-btn" aria-label="ブイからの提案を開く">
+        <span class="kb-vui-face avatar" id="kb-vui-result-face" aria-hidden="true"></span>
+        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-result-text"></span><span class="kb-vui-cycle" id="kb-vui-result-cycle" role="button" aria-label="別の提案を見る">↻</span></span>
+      </button>
     </div>
     <div class="sec">
       <div class="sec-head"><h2>解いた問題</h2></div>
@@ -1195,10 +1215,10 @@ setTimeout(window.kbSplashStuck, 15000);
       <div class="stat"><div class="v" id="rep-accuracy">–</div><div class="l">正答率</div></div>
       <div class="stat"><div class="v" id="rep-streak">0</div><div class="l">通算学習日数</div></div>
     </div>
-    <div class="kb-vui" id="kb-vui-rep" style="display:none">
+    <div class="kb-vui kb-vui-has-cycle" id="kb-vui-rep" style="display:none">
       <button class="kb-vui-main" type="button" id="kb-vui-rep-btn" aria-label="ブイからの提案を開く">
         <span class="kb-vui-face avatar" id="kb-vui-rep-face" aria-hidden="true"></span>
-        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-rep-text"></span></span>
+        <span class="kb-vui-bubble"><span class="kb-vui-name">ブイ</span><span class="kb-vui-text" id="kb-vui-rep-text"></span><span class="kb-vui-cycle" id="kb-vui-rep-cycle" role="button" aria-label="別の提案を見る">↻</span></span>
       </button>
     </div>
 
@@ -1475,9 +1495,28 @@ setTimeout(window.kbSplashStuck, 15000);
       <input type="checkbox" id="set-show-today" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="今日の5問を表示する">
     </label>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
-      <span style="font-weight:700">ブイを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ホームとレポートのブイが表示されなくなります。</small></span>
+      <span style="font-weight:700">ブイを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、ブイはすべての場所で表示されなくなります。</small></span>
       <input type="checkbox" id="set-show-vui" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="ブイを表示する">
     </label>
+    <div id="set-vui-places" style="border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px">
+      <p class="small" style="margin:0 0 6px">ブイを出す場所は、場所ごとに切り替えられます。</p>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:5px 0">
+        <span style="font-weight:700">ホーム</span>
+        <input type="checkbox" id="set-show-vui-home" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="ブイをホームに表示する">
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:5px 0">
+        <span style="font-weight:700">レポート</span>
+        <input type="checkbox" id="set-show-vui-report" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="ブイをレポートに表示する">
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:5px 0">
+        <span style="font-weight:700">結果画面</span>
+        <input type="checkbox" id="set-show-vui-result" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="ブイを結果画面に表示する">
+      </label>
+      <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:5px 0">
+        <span style="font-weight:700">解説画面</span>
+        <input type="checkbox" id="set-show-vui-explain" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="ブイを解説画面に表示する">
+      </label>
+    </div>
     <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;margin-top:10px">
       <span style="font-weight:700">みんなの質問・コメントを表示する<small style="display:block;color:var(--sub);font-weight:400;margin-top:2px">オフにすると、問題画面で答え合わせのあとに出る「みんなの質問・コメント」欄が表示されなくなります。</small></span>
       <input type="checkbox" id="set-show-comments" checked style="width:22px;height:22px;flex:0 0 auto" aria-label="みんなの質問・コメントを表示する">
@@ -4717,13 +4756,19 @@ function saveState(){
 loadState();
 /* ===== v12: 表示設定（とりあえず1問の表示ON/OFF。端末に保存） ===== */
 var KB_SETTINGS_KEY = "kokushi-bunkai-ce-settings-v1";
-var kbSettings = {showOne:true, showToday:true, showVui:true, commentsVisible:true, rankingJoin:true, newsSeen:"", installGuideClosed:false};
+var kbSettings = {showOne:true, showToday:true, showVui:true, showVuiHome:true, showVuiReport:true, showVuiResult:true, showVuiExplain:true, commentsVisible:true, rankingJoin:true, newsSeen:"", installGuideClosed:false, vuiDaily:null, vuiWeakSnap:null};
 var KB_USAGE_MILESTONES = [1, 10, 30, 50, 100, 200, 500]; /* v3.72: 匿名の利用計測で送信する「解いた問題数」の節目 */
 function kbLoadSettings(){
   try{ var d = JSON.parse(localStorage.getItem(KB_SETTINGS_KEY));
     if(d && typeof d.showOne === "boolean") kbSettings.showOne = d.showOne;
     if(d && typeof d.showToday === "boolean") kbSettings.showToday = d.showToday;
     if(d && typeof d.showVui === "boolean") kbSettings.showVui = d.showVui; /* v3.77: ブイの表示ON/OFF */
+    if(d && typeof d.showVuiHome === "boolean") kbSettings.showVuiHome = d.showVuiHome; /* v3.79: ブイを出す場所ごとのON/OFF */
+    if(d && typeof d.showVuiReport === "boolean") kbSettings.showVuiReport = d.showVuiReport;
+    if(d && typeof d.showVuiResult === "boolean") kbSettings.showVuiResult = d.showVuiResult;
+    if(d && typeof d.showVuiExplain === "boolean") kbSettings.showVuiExplain = d.showVuiExplain;
+    if(d && d.vuiDaily && typeof d.vuiDaily === "object") kbSettings.vuiDaily = d.vuiDaily; /* v3.79: 1日1回表示の記録 */
+    if(d && d.vuiWeakSnap && typeof d.vuiWeakSnap === "object") kbSettings.vuiWeakSnap = d.vuiWeakSnap; /* v3.79: レポートの前回正答率スナップショット */
     if(d && typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
     if(d && typeof d.newsSeen === "string") kbSettings.newsSeen = d.newsSeen;
     if(d && d.installGuideClosed === true) kbSettings.installGuideClosed = true; /* v3.75: レポートのホーム画面追加案内を閉じた印 */
@@ -4764,6 +4809,7 @@ var kbDisplayUnified = false;
 function kbDisplayWrite(){
   try{ localStorage.setItem(KB_DISPLAY_KEY, JSON.stringify({
     showOne:!!kbSettings.showOne, showToday:!!kbSettings.showToday, showVui:!!kbSettings.showVui,
+    showVuiHome:!!kbSettings.showVuiHome, showVuiReport:!!kbSettings.showVuiReport, showVuiResult:!!kbSettings.showVuiResult, showVuiExplain:!!kbSettings.showVuiExplain, /* v3.79: 場所ごとの表示も3版共通にする */
     commentsVisible:!!kbSettings.commentsVisible,
     rankingJoin:(typeof kbSettings.rankingJoin === "boolean" ? kbSettings.rankingJoin : true)
   })); }catch(e){}
@@ -4775,6 +4821,10 @@ function kbDisplayWrite(){
     if(typeof d.showOne === "boolean") kbSettings.showOne = d.showOne;
     if(typeof d.showToday === "boolean") kbSettings.showToday = d.showToday;
     if(typeof d.showVui === "boolean") kbSettings.showVui = d.showVui;
+    if(typeof d.showVuiHome === "boolean") kbSettings.showVuiHome = d.showVuiHome;
+    if(typeof d.showVuiReport === "boolean") kbSettings.showVuiReport = d.showVuiReport;
+    if(typeof d.showVuiResult === "boolean") kbSettings.showVuiResult = d.showVuiResult;
+    if(typeof d.showVuiExplain === "boolean") kbSettings.showVuiExplain = d.showVuiExplain;
     if(typeof d.commentsVisible === "boolean") kbSettings.commentsVisible = d.commentsVisible;
     if(typeof d.rankingJoin === "boolean") kbSettings.rankingJoin = d.rankingJoin;
   }else{
@@ -5285,7 +5335,7 @@ function kbRenderRanking(data){
     var bg = it.mine ? "background:var(--mine-bg);" : "";
     return "<div style=\"display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:12px;" + bg + "\">"
       + "<span style=\"flex:0 0 2.4em;text-align:right;font-weight:800\">" + (i + 1) + "位</span>"
-      + "<span class=\"avatar\" style=\"width:38px;height:38px;background:" + ic.color + "\">" + ic.svg + "</span>"
+      + "<span class=\"avatar\" style=\"width:38px;height:38px;background:" + ic.color + "\">" + kbIconImgHTML(ic) + "</span>"
       + "<span style=\"flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap\">" + esc(String(it.nickname || "")) + "</span>"
       + "<span class=\"small\" style=\"flex:0 0 auto;white-space:nowrap\">（" + kbRoleLabel(it.role) + "）</span>"
       + "<span style=\"font-weight:800\">" + kbRankText(it.solved | 0, (it.q != null ? (it.q | 0) : (it.solved | 0)), it.role) + "</span>"
@@ -5570,7 +5620,7 @@ if(kbHoInput) kbHoInput.addEventListener("keydown", function(e){
 /* ===== バージョンチェック（ホーム画面に追加したPWAの更新対策） =====
    起動時と、アプリが前面に戻ったときに version.json をキャッシュなしで取得し、
    版が違えば上部にバナーを出す。取得失敗・同一版なら何もしない。 */
-var KB_APP_VERSION = "cev55";
+var KB_APP_VERSION = "cev56";
 var KB_VERSION_URL = "https://kokushibunkai.com/ce/version.json";
 /* v3.40: 更新・再読み込みは、SWのキャッシュを消してから再読み込みする。
    キャッシュ優先方式のままだと「更新する」を押しても古い版が返ってくることがあり、
@@ -5740,18 +5790,23 @@ function todayCount(){
 function studiedToday(){ return studyDates.indexOf(dateKey(new Date())) !== -1; }
 
 /* プロフィール: ニックネーム＋職種（PT/OT/その他）＋プリセットアイコン（かわいい動物の顔） */
+/* v3.79: キャラ画像（characters/ フォルダ）の場所。版ごとに異なる */
+var KB_CHAR_BASE = "../characters/";
 var PROFILE_ICONS = [
-  {label:"ねこ", color:"#ffe3c2", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M13 17 L10.5 5.5 L21 11 Z' fill='#f29b3c'/><path d='M35 17 L37.5 5.5 L27 11 Z' fill='#f29b3c'/><path d='M13.8 13.8 L12.6 8.8 L17.5 11.4 Z' fill='#ffc4c4'/><path d='M34.2 13.8 L35.4 8.8 L30.5 11.4 Z' fill='#ffc4c4'/><ellipse cx='24' cy='27' rx='15' ry='13.5' fill='#f7ad55'/><path d='M24 13.8v4M18.2 14.8l1 3.6M29.8 14.8l-1 3.6' stroke='#d97e26' stroke-width='2' stroke-linecap='round'/><ellipse cx='24' cy='32.5' rx='7' ry='5' fill='#fff3e2'/><circle cx='17.5' cy='26' r='1.9' fill='#33302b'/><circle cx='30.5' cy='26' r='1.9' fill='#33302b'/><circle cx='18.2' cy='25.3' r='.65' fill='#fff'/><circle cx='31.2' cy='25.3' r='.65' fill='#fff'/><path d='M22.3 30.3h3.4l-1.7 2.1z' fill='#e56b7f'/><path d='M24 32.4q0 2-2.6 2M24 32.4q0 2 2.6 2' stroke='#a35a2a' stroke-width='1.4' fill='none' stroke-linecap='round'/><path d='M6 29l6 1M6.5 34l5.8-1.2M42 29l-6 1M41.5 34l-5.8-1.2' stroke='#c97b2d' stroke-width='1.3' stroke-linecap='round'/><ellipse cx='13' cy='31' rx='3' ry='1.9' fill='#f6a6a6' opacity='.65'/><ellipse cx='35' cy='31' rx='3' ry='1.9' fill='#f6a6a6' opacity='.65'/></svg>"},
-  {label:"いぬ", color:"#d9ecff", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='10.5' cy='24' rx='5.2' ry='10.5' fill='#a9713f' transform='rotate(14 10.5 24)'/><ellipse cx='37.5' cy='24' rx='5.2' ry='10.5' fill='#a9713f' transform='rotate(-14 37.5 24)'/><ellipse cx='24' cy='26' rx='14.5' ry='13.5' fill='#f6e3c5'/><ellipse cx='31.5' cy='20.5' rx='6' ry='5' fill='#d9a05f' opacity='.75'/><ellipse cx='24' cy='32.5' rx='7.5' ry='5.5' fill='#fff8ec'/><circle cx='17.5' cy='25' r='1.9' fill='#33302b'/><circle cx='30.5' cy='25' r='1.9' fill='#33302b'/><circle cx='18.2' cy='24.3' r='.65' fill='#fff'/><circle cx='31.2' cy='24.3' r='.65' fill='#fff'/><ellipse cx='24' cy='29.8' rx='3.1' ry='2.3' fill='#4a3a32'/><path d='M24 32v1.6M24 33.6q-2.6.2-3.4-1.4M24 33.6q2.6.2 3.4-1.4' stroke='#8a6a4a' stroke-width='1.4' fill='none' stroke-linecap='round'/><path d='M21.6 35.4q2.4 4.2 4.8 0z' fill='#f28ba0'/><ellipse cx='13.5' cy='30.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.6'/><ellipse cx='34.5' cy='30.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.6'/></svg>"},
-  {label:"うさぎ", color:"#ffe0ec", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='16.5' cy='12' rx='4.6' ry='10.5' fill='#ffffff' transform='rotate(-9 16.5 12)'/><ellipse cx='31.5' cy='12' rx='4.6' ry='10.5' fill='#ffffff' transform='rotate(9 31.5 12)'/><ellipse cx='16.5' cy='13' rx='2.2' ry='7' fill='#ffb7cd' transform='rotate(-9 16.5 13)'/><ellipse cx='31.5' cy='13' rx='2.2' ry='7' fill='#ffb7cd' transform='rotate(9 31.5 13)'/><ellipse cx='24' cy='30.5' rx='14' ry='11.8' fill='#ffffff'/><circle cx='18' cy='29' r='1.9' fill='#33302b'/><circle cx='30' cy='29' r='1.9' fill='#33302b'/><circle cx='18.7' cy='28.3' r='.65' fill='#fff'/><circle cx='30.7' cy='28.3' r='.65' fill='#fff'/><ellipse cx='24' cy='32.6' rx='1.9' ry='1.4' fill='#f27d9b'/><path d='M24 34q0 1.8-2.4 1.8M24 34q0 1.8 2.4 1.8' stroke='#c98a9b' stroke-width='1.3' fill='none' stroke-linecap='round'/><rect x='22.7' y='35.6' width='2.6' height='3.2' rx='.8' fill='#ffffff' stroke='#e5b8c4' stroke-width='1'/><ellipse cx='13.5' cy='33' rx='3.2' ry='2' fill='#f6a6bb' opacity='.75'/><ellipse cx='34.5' cy='33' rx='3.2' ry='2' fill='#f6a6bb' opacity='.75'/></svg>"},
-  {label:"くま", color:"#e8dcc8", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='13' cy='14' r='6.2' fill='#9c6b3f'/><circle cx='35' cy='14' r='6.2' fill='#9c6b3f'/><circle cx='13' cy='14' r='3' fill='#e6c79a'/><circle cx='35' cy='14' r='3' fill='#e6c79a'/><ellipse cx='24' cy='27' rx='15' ry='13.5' fill='#b07a45'/><ellipse cx='24' cy='32.5' rx='7.5' ry='5.5' fill='#ecd3ac'/><circle cx='17.5' cy='25' r='1.9' fill='#33302b'/><circle cx='30.5' cy='25' r='1.9' fill='#33302b'/><circle cx='18.2' cy='24.3' r='.65' fill='#fff'/><circle cx='31.2' cy='24.3' r='.65' fill='#fff'/><ellipse cx='24' cy='30' rx='3.3' ry='2.4' fill='#4a3325'/><path d='M24 32.4v1.4M24 33.8q-2.6.2-3.4-1.4M24 33.8q2.6.2 3.4-1.4' stroke='#7a5636' stroke-width='1.4' fill='none' stroke-linecap='round'/><ellipse cx='13' cy='30.5' rx='3' ry='1.9' fill='#e89a7a' opacity='.65'/><ellipse cx='35' cy='30.5' rx='3' ry='1.9' fill='#e89a7a' opacity='.65'/></svg>"},
-  {label:"とり", color:"#d7f2ee", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M24 14.5q-1-5.5-5.5-6.5M24 14.5q1-5.5 5.5-6.5' stroke='#2f8fa3' stroke-width='2.6' fill='none' stroke-linecap='round'/><ellipse cx='24' cy='27.5' rx='14' ry='13.5' fill='#4fb3c9'/><ellipse cx='11.5' cy='30' rx='3.6' ry='6.5' fill='#3598ad' transform='rotate(18 11.5 30)'/><ellipse cx='36.5' cy='30' rx='3.6' ry='6.5' fill='#3598ad' transform='rotate(-18 36.5 30)'/><ellipse cx='24' cy='35' rx='8' ry='6.5' fill='#eafaf7'/><circle cx='18' cy='24' r='1.9' fill='#33302b'/><circle cx='30' cy='24' r='1.9' fill='#33302b'/><circle cx='18.7' cy='23.3' r='.65' fill='#fff'/><circle cx='30.7' cy='23.3' r='.65' fill='#fff'/><path d='M20.4 27.4h7.2l-3.6 4.8z' fill='#f59b23'/><ellipse cx='13.8' cy='28.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.7'/><ellipse cx='34.2' cy='28.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.7'/></svg>"},
-  {label:"さかな", color:"#dbeafe", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='10' cy='10' r='2.4' fill='#ffffff' opacity='.85'/><circle cx='16' cy='6.5' r='1.6' fill='#ffffff' opacity='.85'/><path d='M32 24 L43 14.5 Q45.5 24 43 33.5 Z' fill='#e56b33'/><path d='M18 15.5 Q24 9 30 14.5 Q24 16.5 18 15.5Z' fill='#e56b33'/><ellipse cx='20.5' cy='24.5' rx='15' ry='10.5' fill='#f28c4b'/><path d='M24 14.8q4 9.7 0 19.4M30 16.8q3.2 7.7 0 15.4' stroke='#ffffff' stroke-width='2.4' fill='none' opacity='.55' stroke-linecap='round'/><ellipse cx='21' cy='30' rx='4.6' ry='2.8' fill='#e56b33' transform='rotate(-24 21 30)'/><circle cx='13.5' cy='22.5' r='2.1' fill='#33302b'/><circle cx='14.3' cy='21.7' r='.7' fill='#fff'/><path d='M6.8 27q2 1.8 4.2.6' stroke='#b34d1e' stroke-width='1.5' fill='none' stroke-linecap='round'/><ellipse cx='11' cy='27.5' rx='2.8' ry='1.8' fill='#f6a6a6' opacity='.7'/></svg>"},
-  {label:"かめ", color:"#dcf2dc", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='10' cy='39' rx='4.5' ry='3' fill='#8fce7d'/><ellipse cx='38' cy='39' rx='4.5' ry='3' fill='#8fce7d'/><circle cx='24' cy='26.5' r='16.5' fill='#5da85f'/><circle cx='24' cy='26.5' r='13' fill='#7fbf6a'/><circle cx='15' cy='17' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='33' cy='17' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='13.5' cy='31' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='34.5' cy='31' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><ellipse cx='24' cy='27' rx='10.5' ry='9.8' fill='#b5e39b'/><circle cx='19.8' cy='25.5' r='1.8' fill='#33302b'/><circle cx='28.2' cy='25.5' r='1.8' fill='#33302b'/><circle cx='20.5' cy='24.8' r='.6' fill='#fff'/><circle cx='28.9' cy='24.8' r='.6' fill='#fff'/><path d='M20.8 30q3.2 2.8 6.4 0' stroke='#4c7a3a' stroke-width='1.6' fill='none' stroke-linecap='round'/><ellipse cx='16.8' cy='29.5' rx='2.7' ry='1.7' fill='#f6a6a6' opacity='.7'/><ellipse cx='31.2' cy='29.5' rx='2.7' ry='1.7' fill='#f6a6a6' opacity='.7'/></svg>"},
-  {label:"かえる", color:"#e3f4d7", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='15' cy='15' r='6.2' fill='#6fbf4a'/><circle cx='33' cy='15' r='6.2' fill='#6fbf4a'/><circle cx='15' cy='15' r='4.3' fill='#ffffff'/><circle cx='33' cy='15' r='4.3' fill='#ffffff'/><circle cx='15' cy='15.6' r='2.1' fill='#33302b'/><circle cx='33' cy='15.6' r='2.1' fill='#33302b'/><circle cx='15.8' cy='14.8' r='.7' fill='#fff'/><circle cx='33.8' cy='14.8' r='.7' fill='#fff'/><ellipse cx='24' cy='29.5' rx='15.5' ry='12' fill='#7cc653'/><ellipse cx='24' cy='35' rx='8.5' ry='5' fill='#eaf7d8'/><circle cx='21' cy='26.5' r='.9' fill='#4c7a3a'/><circle cx='27' cy='26.5' r='.9' fill='#4c7a3a'/><path d='M15.5 30.5Q24 37 32.5 30.5' stroke='#3f7a2e' stroke-width='2' fill='none' stroke-linecap='round'/><ellipse cx='12.8' cy='32' rx='3.4' ry='2.1' fill='#f6a6a6' opacity='.75'/><ellipse cx='35.2' cy='32' rx='3.4' ry='2.1' fill='#f6a6a6' opacity='.75'/></svg>"}
+  {label:"ねこ", color:"#ffe3c2", img:"neko", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M13 17 L10.5 5.5 L21 11 Z' fill='#f29b3c'/><path d='M35 17 L37.5 5.5 L27 11 Z' fill='#f29b3c'/><path d='M13.8 13.8 L12.6 8.8 L17.5 11.4 Z' fill='#ffc4c4'/><path d='M34.2 13.8 L35.4 8.8 L30.5 11.4 Z' fill='#ffc4c4'/><ellipse cx='24' cy='27' rx='15' ry='13.5' fill='#f7ad55'/><path d='M24 13.8v4M18.2 14.8l1 3.6M29.8 14.8l-1 3.6' stroke='#d97e26' stroke-width='2' stroke-linecap='round'/><ellipse cx='24' cy='32.5' rx='7' ry='5' fill='#fff3e2'/><circle cx='17.5' cy='26' r='1.9' fill='#33302b'/><circle cx='30.5' cy='26' r='1.9' fill='#33302b'/><circle cx='18.2' cy='25.3' r='.65' fill='#fff'/><circle cx='31.2' cy='25.3' r='.65' fill='#fff'/><path d='M22.3 30.3h3.4l-1.7 2.1z' fill='#e56b7f'/><path d='M24 32.4q0 2-2.6 2M24 32.4q0 2 2.6 2' stroke='#a35a2a' stroke-width='1.4' fill='none' stroke-linecap='round'/><path d='M6 29l6 1M6.5 34l5.8-1.2M42 29l-6 1M41.5 34l-5.8-1.2' stroke='#c97b2d' stroke-width='1.3' stroke-linecap='round'/><ellipse cx='13' cy='31' rx='3' ry='1.9' fill='#f6a6a6' opacity='.65'/><ellipse cx='35' cy='31' rx='3' ry='1.9' fill='#f6a6a6' opacity='.65'/></svg>"},
+  {label:"いぬ", color:"#d9ecff", img:"inu", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='10.5' cy='24' rx='5.2' ry='10.5' fill='#a9713f' transform='rotate(14 10.5 24)'/><ellipse cx='37.5' cy='24' rx='5.2' ry='10.5' fill='#a9713f' transform='rotate(-14 37.5 24)'/><ellipse cx='24' cy='26' rx='14.5' ry='13.5' fill='#f6e3c5'/><ellipse cx='31.5' cy='20.5' rx='6' ry='5' fill='#d9a05f' opacity='.75'/><ellipse cx='24' cy='32.5' rx='7.5' ry='5.5' fill='#fff8ec'/><circle cx='17.5' cy='25' r='1.9' fill='#33302b'/><circle cx='30.5' cy='25' r='1.9' fill='#33302b'/><circle cx='18.2' cy='24.3' r='.65' fill='#fff'/><circle cx='31.2' cy='24.3' r='.65' fill='#fff'/><ellipse cx='24' cy='29.8' rx='3.1' ry='2.3' fill='#4a3a32'/><path d='M24 32v1.6M24 33.6q-2.6.2-3.4-1.4M24 33.6q2.6.2 3.4-1.4' stroke='#8a6a4a' stroke-width='1.4' fill='none' stroke-linecap='round'/><path d='M21.6 35.4q2.4 4.2 4.8 0z' fill='#f28ba0'/><ellipse cx='13.5' cy='30.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.6'/><ellipse cx='34.5' cy='30.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.6'/></svg>"},
+  {label:"うさぎ", color:"#ffe0ec", img:"usagi", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='16.5' cy='12' rx='4.6' ry='10.5' fill='#ffffff' transform='rotate(-9 16.5 12)'/><ellipse cx='31.5' cy='12' rx='4.6' ry='10.5' fill='#ffffff' transform='rotate(9 31.5 12)'/><ellipse cx='16.5' cy='13' rx='2.2' ry='7' fill='#ffb7cd' transform='rotate(-9 16.5 13)'/><ellipse cx='31.5' cy='13' rx='2.2' ry='7' fill='#ffb7cd' transform='rotate(9 31.5 13)'/><ellipse cx='24' cy='30.5' rx='14' ry='11.8' fill='#ffffff'/><circle cx='18' cy='29' r='1.9' fill='#33302b'/><circle cx='30' cy='29' r='1.9' fill='#33302b'/><circle cx='18.7' cy='28.3' r='.65' fill='#fff'/><circle cx='30.7' cy='28.3' r='.65' fill='#fff'/><ellipse cx='24' cy='32.6' rx='1.9' ry='1.4' fill='#f27d9b'/><path d='M24 34q0 1.8-2.4 1.8M24 34q0 1.8 2.4 1.8' stroke='#c98a9b' stroke-width='1.3' fill='none' stroke-linecap='round'/><rect x='22.7' y='35.6' width='2.6' height='3.2' rx='.8' fill='#ffffff' stroke='#e5b8c4' stroke-width='1'/><ellipse cx='13.5' cy='33' rx='3.2' ry='2' fill='#f6a6bb' opacity='.75'/><ellipse cx='34.5' cy='33' rx='3.2' ry='2' fill='#f6a6bb' opacity='.75'/></svg>"},
+  {label:"くま", color:"#e8dcc8", img:"kuma", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='13' cy='14' r='6.2' fill='#9c6b3f'/><circle cx='35' cy='14' r='6.2' fill='#9c6b3f'/><circle cx='13' cy='14' r='3' fill='#e6c79a'/><circle cx='35' cy='14' r='3' fill='#e6c79a'/><ellipse cx='24' cy='27' rx='15' ry='13.5' fill='#b07a45'/><ellipse cx='24' cy='32.5' rx='7.5' ry='5.5' fill='#ecd3ac'/><circle cx='17.5' cy='25' r='1.9' fill='#33302b'/><circle cx='30.5' cy='25' r='1.9' fill='#33302b'/><circle cx='18.2' cy='24.3' r='.65' fill='#fff'/><circle cx='31.2' cy='24.3' r='.65' fill='#fff'/><ellipse cx='24' cy='30' rx='3.3' ry='2.4' fill='#4a3325'/><path d='M24 32.4v1.4M24 33.8q-2.6.2-3.4-1.4M24 33.8q2.6.2 3.4-1.4' stroke='#7a5636' stroke-width='1.4' fill='none' stroke-linecap='round'/><ellipse cx='13' cy='30.5' rx='3' ry='1.9' fill='#e89a7a' opacity='.65'/><ellipse cx='35' cy='30.5' rx='3' ry='1.9' fill='#e89a7a' opacity='.65'/></svg>"},
+  {label:"とり", color:"#d7f2ee", img:"tori", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><path d='M24 14.5q-1-5.5-5.5-6.5M24 14.5q1-5.5 5.5-6.5' stroke='#2f8fa3' stroke-width='2.6' fill='none' stroke-linecap='round'/><ellipse cx='24' cy='27.5' rx='14' ry='13.5' fill='#4fb3c9'/><ellipse cx='11.5' cy='30' rx='3.6' ry='6.5' fill='#3598ad' transform='rotate(18 11.5 30)'/><ellipse cx='36.5' cy='30' rx='3.6' ry='6.5' fill='#3598ad' transform='rotate(-18 36.5 30)'/><ellipse cx='24' cy='35' rx='8' ry='6.5' fill='#eafaf7'/><circle cx='18' cy='24' r='1.9' fill='#33302b'/><circle cx='30' cy='24' r='1.9' fill='#33302b'/><circle cx='18.7' cy='23.3' r='.65' fill='#fff'/><circle cx='30.7' cy='23.3' r='.65' fill='#fff'/><path d='M20.4 27.4h7.2l-3.6 4.8z' fill='#f59b23'/><ellipse cx='13.8' cy='28.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.7'/><ellipse cx='34.2' cy='28.5' rx='3' ry='1.9' fill='#f6a6a6' opacity='.7'/></svg>"},
+  {label:"さかな", color:"#dbeafe", img:"sakana", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='10' cy='10' r='2.4' fill='#ffffff' opacity='.85'/><circle cx='16' cy='6.5' r='1.6' fill='#ffffff' opacity='.85'/><path d='M32 24 L43 14.5 Q45.5 24 43 33.5 Z' fill='#e56b33'/><path d='M18 15.5 Q24 9 30 14.5 Q24 16.5 18 15.5Z' fill='#e56b33'/><ellipse cx='20.5' cy='24.5' rx='15' ry='10.5' fill='#f28c4b'/><path d='M24 14.8q4 9.7 0 19.4M30 16.8q3.2 7.7 0 15.4' stroke='#ffffff' stroke-width='2.4' fill='none' opacity='.55' stroke-linecap='round'/><ellipse cx='21' cy='30' rx='4.6' ry='2.8' fill='#e56b33' transform='rotate(-24 21 30)'/><circle cx='13.5' cy='22.5' r='2.1' fill='#33302b'/><circle cx='14.3' cy='21.7' r='.7' fill='#fff'/><path d='M6.8 27q2 1.8 4.2.6' stroke='#b34d1e' stroke-width='1.5' fill='none' stroke-linecap='round'/><ellipse cx='11' cy='27.5' rx='2.8' ry='1.8' fill='#f6a6a6' opacity='.7'/></svg>"},
+  {label:"かめ", color:"#dcf2dc", img:"kame", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='10' cy='39' rx='4.5' ry='3' fill='#8fce7d'/><ellipse cx='38' cy='39' rx='4.5' ry='3' fill='#8fce7d'/><circle cx='24' cy='26.5' r='16.5' fill='#5da85f'/><circle cx='24' cy='26.5' r='13' fill='#7fbf6a'/><circle cx='15' cy='17' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='33' cy='17' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='13.5' cy='31' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><circle cx='34.5' cy='31' r='3.4' fill='none' stroke='#5da85f' stroke-width='1.8'/><ellipse cx='24' cy='27' rx='10.5' ry='9.8' fill='#b5e39b'/><circle cx='19.8' cy='25.5' r='1.8' fill='#33302b'/><circle cx='28.2' cy='25.5' r='1.8' fill='#33302b'/><circle cx='20.5' cy='24.8' r='.6' fill='#fff'/><circle cx='28.9' cy='24.8' r='.6' fill='#fff'/><path d='M20.8 30q3.2 2.8 6.4 0' stroke='#4c7a3a' stroke-width='1.6' fill='none' stroke-linecap='round'/><ellipse cx='16.8' cy='29.5' rx='2.7' ry='1.7' fill='#f6a6a6' opacity='.7'/><ellipse cx='31.2' cy='29.5' rx='2.7' ry='1.7' fill='#f6a6a6' opacity='.7'/></svg>"},
+  {label:"かえる", color:"#e3f4d7", img:"kaeru", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><circle cx='15' cy='15' r='6.2' fill='#6fbf4a'/><circle cx='33' cy='15' r='6.2' fill='#6fbf4a'/><circle cx='15' cy='15' r='4.3' fill='#ffffff'/><circle cx='33' cy='15' r='4.3' fill='#ffffff'/><circle cx='15' cy='15.6' r='2.1' fill='#33302b'/><circle cx='33' cy='15.6' r='2.1' fill='#33302b'/><circle cx='15.8' cy='14.8' r='.7' fill='#fff'/><circle cx='33.8' cy='14.8' r='.7' fill='#fff'/><ellipse cx='24' cy='29.5' rx='15.5' ry='12' fill='#7cc653'/><ellipse cx='24' cy='35' rx='8.5' ry='5' fill='#eaf7d8'/><circle cx='21' cy='26.5' r='.9' fill='#4c7a3a'/><circle cx='27' cy='26.5' r='.9' fill='#4c7a3a'/><path d='M15.5 30.5Q24 37 32.5 30.5' stroke='#3f7a2e' stroke-width='2' fill='none' stroke-linecap='round'/><ellipse cx='12.8' cy='32' rx='3.4' ry='2.1' fill='#f6a6a6' opacity='.75'/><ellipse cx='35.2' cy='32' rx='3.4' ry='2.1' fill='#f6a6a6' opacity='.75'/></svg>"}
 ];
 function profileIcon(i){
   return PROFILE_ICONS[Math.max(0, Math.min(PROFILE_ICONS.length-1, i|0))];
+}
+function kbIconImgHTML(ic){ /* v3.79: プロフィールキャラの画像（characters/ フォルダ） */
+  return '<img src="' + KB_CHAR_BASE + ic.img + '.jpg" alt="" draggable="false">';
 }
 var KB_GEAR_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
 function renderProfileBars(){
@@ -5760,7 +5815,7 @@ function renderProfileBars(){
     var av = $(ids[0]), nm = $(ids[1]), sub = $(ids[2]), btn = $(ids[3]);
     if(profile){
       var ic = profileIcon(profile.icon);
-      av.innerHTML = ic.svg; av.className = "avatar"; av.style.background = ic.color;
+      av.innerHTML = kbIconImgHTML(ic); av.className = "avatar"; av.style.background = ic.color;
       nm.textContent = profile.name + "（" + profile.role + "）";
       sub.textContent = "出題・集計は" + profileScopeLabel() + "の範囲です";
     }else{
@@ -5785,7 +5840,7 @@ function renderProfileDraft(){
     b.setAttribute("aria-pressed", on ? "true" : "false");
   });
   var curIcon = $("profile-icon-current"); /* 本体 v3.18 と同じ: 現在アイコン表示も下書きに同期する */
-  if(curIcon){ var dic = profileIcon(draftIcon); curIcon.innerHTML = dic.svg; curIcon.style.background = dic.color; }
+  if(curIcon){ var dic = profileIcon(draftIcon); curIcon.innerHTML = kbIconImgHTML(dic); curIcon.style.background = dic.color; }
   $("profile-save").disabled = !$("profile-name").value.trim() || !draftRole;
   var kbRoleNote = $("profile-role-note"); if(kbRoleNote) kbRoleNote.style.display = draftRole ? "none" : "";
   var kbNameNote = $("profile-name-note");
@@ -5834,7 +5889,7 @@ PROFILE_ICONS.forEach(function(ic, i){
   var b = document.createElement("button");
   b.type = "button"; b.className = "icon-pick";
   b.setAttribute("aria-label", "アイコン " + ic.label);
-  b.innerHTML = '<span class="avatar" style="background:' + ic.color + '">' + ic.svg + "</span>";
+  b.innerHTML = '<span class="avatar" style="background:' + ic.color + '">' + kbIconImgHTML(ic) + "</span>";
   b.addEventListener("click", function(){ draftIcon = i; renderProfileDraft(); });
   $("profile-icons").appendChild(b);
 });
@@ -6917,25 +6972,41 @@ if(kbSetWrongBtn) kbSetWrongBtn.addEventListener("click", function(){
    今日の解答数）を読んで優先順位つきで一言を出し、タップで該当の演習へ進む。
    ランキング連動は入れない（Step 1 の範囲外）。 ===== */
 /* ブイの表示ON/OFF（showOne・showToday と同じ仕組み・同じ保存先） */
+/* v3.79: 試験日（版ごとに異なる。直前モードと残り日数の判定に使う） */
+var KB_VUI_EXAM_YMD = [2027, 3, 7];
 function kbApplyShowVui(){
   var cb = $("set-show-vui"); if(cb) cb.checked = kbSettings.showVui !== false;
+  if(typeof kbSyncVuiPlaceSettings === "function") kbSyncVuiPlaceSettings(); /* v3.79: 場所ごとの表示設定のチェック状態も合わせる */
   if(typeof kbPaintVuiSheet === "function") kbPaintVuiSheet(); /* v3.78: シート内ブイも表示ON/OFFに連動させる */
   if(typeof kbRenderVui === "function") kbRenderVui();
   if(typeof kbRenderVuiReport === "function") kbRenderVuiReport();
+  if(typeof kbRenderVuiResult === "function") kbRenderVuiResult(); /* v3.79: 結果画面のブイも連動させる */
+  if(typeof kbRenderVuiExplain === "function") kbRenderVuiExplain(); /* v3.79: 解説画面のブイも連動させる */
 }
 var kbSetVuiEl = $("set-show-vui");
 if(kbSetVuiEl) kbSetVuiEl.addEventListener("change", function(){
   kbSettings.showVui = !!this.checked; kbSaveSettings(); kbApplyShowVui();
 });
+/* v3.79: ブイを出す場所ごとのON/OFF（全体OFFの時はすべて出ない） */
+[["set-show-vui-home", "showVuiHome"], ["set-show-vui-report", "showVuiReport"], ["set-show-vui-result", "showVuiResult"], ["set-show-vui-explain", "showVuiExplain"]].forEach(function(p){
+  var el = $(p[0]);
+  if(el) el.addEventListener("change", function(){
+    kbSettings[p[1]] = !!this.checked; kbSaveSettings(); kbApplyShowVui();
+  });
+});
 /* v3.78: ブイ専用キャラクター（プロフィールの動物アイコンは流用しない）。
    丸い体＋ネイビーのV字とさか（V＝ビクトリー）。画風は動物アイコン群にそろえたフラットなSVG */
-var KB_VUI_FACE = {label:"ブイ", color:"#eef3f8", svg:"<svg viewBox='0 0 48 48' aria-hidden='true'><ellipse cx='24' cy='28.5' rx='14.5' ry='12.5' fill='#ff8a3d'/><ellipse cx='24' cy='35.5' rx='6.8' ry='4.2' fill='#fff3e2'/><path d='M16.5 8 L24 17 L31.5 8' stroke='#123c5e' stroke-width='3.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='17.8' cy='26.5' r='1.9' fill='#33302b'/><circle cx='30.2' cy='26.5' r='1.9' fill='#33302b'/><circle cx='18.5' cy='25.8' r='.65' fill='#fff'/><circle cx='30.9' cy='25.8' r='.65' fill='#fff'/><ellipse cx='24' cy='30.4' rx='1.7' ry='1.3' fill='#a35a2a'/><ellipse cx='12.6' cy='30' rx='2.9' ry='1.8' fill='#f6a6a6' opacity='.65'/><ellipse cx='35.4' cy='30' rx='2.9' ry='1.8' fill='#f6a6a6' opacity='.65'/></svg>"};
-function kbVuiFace(){ return KB_VUI_FACE; }
-function kbVuiWeakField(){
+function kbVuiFace(){
+  /* v3.79: ブイの顔は「自分のプロフィールキャラ」（選んだアイコンの画像）。
+     アイコン未選択のときは とり（PROFILE_ICONS の index 4）を出す */
+  var idx = (profile && typeof profile.icon === "number") ? profile.icon : 4;
+  var ic = profileIcon(idx);
+  return {label:"ブイ", color:ic.color, svg:kbIconImgHTML(ic)};
+}
+function kbVuiFieldGroups(){
   /* レポートの「苦手な分野」と完全に同じ算出（renderReport の集計の複製）：
-     TAXONOMY の項目ごとに、プロフィールの範囲に絞った履歴を数え、3問以上
-     挑戦した項目のうち正答率が最も低いもの（同率なら挑戦数が多い順、次に名前順）。
-     項目名もレポートの表示名（大項目 / 中項目）そのままにする */
+     TAXONOMY の項目ごとに、プロフィールの範囲に絞った履歴を数え、
+     3問以上挑戦した項目を返す（項目名は 大項目 / 中項目） */
   var qByCode = {};
   QUESTIONS.forEach(function(q){ qByCode[q[0]] = q; });
   var scoped = studyHistory.filter(function(h){
@@ -6952,7 +7023,10 @@ function kbVuiWeakField(){
         correct:hs.filter(function(h){ return h.correct; }).length});
     });
   });
-  var list = groups.filter(function(g){ return g.total >= 3; });
+  return groups.filter(function(g){ return g.total >= 3; });
+}
+function kbVuiWeakField(){
+  var list = kbVuiFieldGroups();
   if(!list.length) return null;
   list.sort(function(a, b){
     var pa = a.correct / a.total, pb = b.correct / b.total;
@@ -6974,72 +7048,366 @@ function kbVuiCheer(){
   if(isFinite(days) && days > 0) list.unshift("試験まであと" + days + "日。今日の1問が効くよ。");
   return list[seed % list.length];
 }
-var kbVuiHomePlan = null, kbVuiReportPlan = null;
-function kbVuiPickHome(){
-  if(!profile) return {act:"profile", text:"はじめまして、ブイだよ。プロフィールを設定すると、問題が自分用になるよ。"};
-  var wrong = kbWrongQuestions();
-  if(wrong.length) return {act:"wrong", text:"間違えた問題が" + wrong.length + "問たまってるよ。" + Math.min(wrong.length, 5) + "問だけ解き直そ？"};
-  var weak = kbVuiWeakField();
-  if(weak) return {act:"weak", weak:weak, text:weak.sub + "が少し苦手みたい。3問だけやってみる？"};
-  var tc = todayCount();
-  if(tc === 0) return {act:"today", text:"今日の5問、まだだよ。いっしょにやろ。"};
-  if(tc >= 5) return {act:"drill", text:"今日の分はクリア。えらい！　○×ドリルも少しやる？"};
-  return {act:"one", text:kbVuiCheer()};
+var kbVuiHomePlan = null, kbVuiReportPlan = null, kbVuiResultPlan = null;
+var kbVuiHomePlans = [], kbVuiReportPlans = [], kbVuiResultPlans = [];
+var kbVuiHomeIdx = 0, kbVuiReportIdx = 0, kbVuiResultIdx = 0;
+var kbVuiSnapPending = false; /* レポート表示の時だけ立てる（前回比較用の正答率スナップショット更新） */
+var kbVuiBreatherToken = {};
+
+/* ===== v3.79: ブイ強化（優先順位の再編・新しい登場場所・場所ごとの表示設定） =====
+   セリフと条件の正本はシート「KBエージェントV（ブイ）」の強化案タブ。
+   プランは優先順に配列で組み立て、先頭を出し、↻で次の候補へ回す。 */
+function kbVuiVisible(place){
+  if(kbSettings.showVui === false) return false; /* 全体OFFの時はすべて出ない */
+  if(place === "home") return kbSettings.showVuiHome !== false;
+  if(place === "report") return kbSettings.showVuiReport !== false;
+  if(place === "result") return kbSettings.showVuiResult !== false;
+  if(place === "explain") return kbSettings.showVuiExplain !== false;
+  return true;
 }
-function kbVuiPickReport(){
-  if(!profile) return {act:"profile", text:"はじめまして、ブイだよ。プロフィールを設定すると、問題が自分用になるよ。"};
-  var weak = kbVuiWeakField();
-  if(weak) return {act:"weak", weak:weak, text:weak.sub + "が苦手みたい。ここを潰すと伸びるよ。"};
-  var wrong = kbWrongQuestions();
-  if(wrong.length){
-    /* v3.78: レポート最下部の「今日の1アクション」も同じ解き直しを案内する
-       （renderReport の actionWrong は kbWrongQuestions と同じ式で同値）ため、
-       ブイは譲って次の優先（ねぎらい／記録なし）に切り替える。1アクション側は無変更 */
-    var n1 = kbUniqueSolved();
-    if(n1 > 0) return {act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n1 + "問解いたよ。この調子でいこう。"};
-    return {act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"};
+function kbSyncVuiPlaceSettings(){
+  var map = [["set-show-vui-home", "showVuiHome"], ["set-show-vui-report", "showVuiReport"], ["set-show-vui-result", "showVuiResult"], ["set-show-vui-explain", "showVuiExplain"]];
+  map.forEach(function(p){
+    var el = $(p[0]); if(el) el.checked = kbSettings[p[1]] !== false;
+  });
+  var wrap = $("set-vui-places");
+  if(wrap) wrap.style.display = kbSettings.showVui === false ? "none" : "";
+}
+function kbVuiHour(){ return new Date().getHours(); }
+function kbVuiDaysLeft(){
+  /* 試験日までの日数（版ごとの KB_VUI_EXAM_YMD から正確に出す。当日=0、前日=1、過ぎたら負） */
+  var t = new Date();
+  var today = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  var exam = new Date(KB_VUI_EXAM_YMD[0], KB_VUI_EXAM_YMD[1] - 1, KB_VUI_EXAM_YMD[2]);
+  return Math.round((exam - today) / 86400000);
+}
+function kbVuiDaily(){
+  /* 「1日1回まで」の表示記録（日付が変わったらリセット） */
+  var today = dateKey(new Date());
+  var d = kbSettings.vuiDaily;
+  if(!d || typeof d !== "object" || d.date !== today){
+    d = {date: today};
+    kbSettings.vuiDaily = d;
+    kbSaveSettings();
   }
-  var n = kbUniqueSolved();
-  if(n > 0) return {act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n + "問解いたよ。この調子でいこう。"};
-  return {act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"};
+  return d;
 }
+function kbVuiDailySet(key){
+  var d = kbVuiDaily();
+  if(d[key]) return;
+  d[key] = true;
+  kbSaveSettings();
+}
+function kbVuiMarkShown(plan){
+  /* 1日1回までのプランが実際に画面に出たら、その日はもう候補に入れない */
+  if(!plan) return;
+  if(plan.milestone) kbVuiDailySet("milestone");
+  if(plan.jicchi) kbVuiDailySet("jicchi");
+  if(plan.wrongFlag) kbVuiDailySet("wrong");
+}
+function kbVuiLastGapDays(){
+  /* 最終活動日（学習・訪問のうち今日より前で一番新しい日）から今日までの日数。記録が無ければ -1 */
+  var today = dateKey(new Date());
+  var set = {};
+  studyDates.forEach(function(k){ set[k] = true; });
+  visitDates.forEach(function(k){ set[k] = true; });
+  studyHistory.forEach(function(h){ if(h.date) set[h.date] = true; });
+  var last = null;
+  Object.keys(set).forEach(function(k){ if(k < today && (!last || k > last)) last = k; });
+  if(!last) return -1;
+  function parse(k){ var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  return Math.round((parse(today) - parse(last)) / 86400000);
+}
+var KB_VUI_COUNT_MILESTONES = [50,100,200,300,400,500,600,700,800,900,1000,1250,1500,1750,2000,2250,2500,2750,3000,3250,3500,3750,4000,4250,4500,4750,5000,5250,5500,5750,6000,6300];
+var KB_VUI_DAY_MILESTONES = [7,14,30,60,100,150,200,300,365];
+function kbVuiNewTodayCount(){
+  /* 今日はじめて解いた問題の種類数（節目の「達成直後」の判定用） */
+  var today = dateKey(new Date());
+  var before = {}, fresh = {};
+  studyHistory.forEach(function(h){ if(h.date && h.date < today) before[h.code] = true; });
+  studyHistory.forEach(function(h){ if(h.date === today && !before[h.code]) fresh[h.code] = true; });
+  return Object.keys(fresh).length;
+}
+function kbVuiCrossedCountMilestone(){
+  var n = kbUniqueSolved();
+  var prev = n - kbVuiNewTodayCount();
+  for(var i = 0; i < KB_VUI_COUNT_MILESTONES.length; i++){
+    var m = KB_VUI_COUNT_MILESTONES[i];
+    if(prev < m && n >= m) return m;
+  }
+  return 0;
+}
+function kbVuiNextMilestone(n){
+  for(var i = 0; i < KB_VUI_COUNT_MILESTONES.length; i++){
+    var m = KB_VUI_COUNT_MILESTONES[i];
+    if(m > n) return (m - n <= 15) ? m : 0;
+  }
+  return 0;
+}
+function kbVuiHasJicchi(){
+  /* 実地問題は本体のみ（CE/ST には qIsJicchi 自体が無い） */
+  if(typeof qIsJicchi !== "function") return false;
+  return profilePool().some(function(q){ return qIsJicchi(q); });
+}
+function kbVuiStartJicchi(){
+  var pool = profilePool().filter(function(q){ return qIsJicchi(q); });
+  if(pool.length) startQuiz(kbPickPriority(pool, 10), "実地問題");
+}
+function kbVuiPlansHome(){
+  if(!profile) return [{act:"profile", text:"はじめまして、ブイだよ。プロフィールを設定すると、問題が自分用になるよ。"}];
+  var plans = [];
+  var days = kbVuiDaysLeft();
+  /* 優先2: 直前モード（試験当日・前日。試験日数が出る＝日数が分かる時だけ） */
+  if(days === 0) plans.push({act:"one", text:"いってらっしゃい！いつものペースで大丈夫だよ。"});
+  else if(days === 1) plans.push({act:"today", text:"いよいよ明日だね。今日は軽めに確認して、早めに寝よ？"});
+  /* 優先3: 前回の続き（レジューム）の案内。既存の続きカードはそのまま残す */
+  if(!window.__kbDeepSuppressResume && kbHasResume()){
+    var rd = kbResumeLoad();
+    var rl = rd && rd.label ? String(rd.label) : "";
+    plans.push({act:"resume", text: rl ? "前回の続きがあるよ。「" + rl + "」の途中だったね。続きからいこ？" : "前回の続きがあるよ。続きからいこ？"});
+  }
+  var tc = todayCount();
+  /* 優先4: おかえり（2日以上あけて開いた＋今日0問） */
+  if(tc === 0 && kbVuiLastGapDays() >= 2) plans.push({act:"one", text:"おかえり！また開いてくれただけでえらい。1問だけいこ？"});
+  /* 優先5: 今日5問以上クリア（条件調整で格上げ） */
+  if(tc >= 5) plans.push({act:"drill", text:"今日の分はクリア。えらい！　○×ドリルも少しやる？"});
+  /* 優先6: 節目の達成直後（1日1回まで） */
+  var daily = kbVuiDaily();
+  var cm = kbVuiCrossedCountMilestone();
+  if(cm && !daily.milestone) plans.push({act:"one", milestone:true, text:"累計" + cm + "問突破！すごいペースだよ。この調子！"});
+  else if(!daily.milestone){
+    var td = kbTotalStudyDays();
+    if(KB_VUI_DAY_MILESTONES.indexOf(td) !== -1) plans.push({act:"one", milestone:true, text:"通算" + td + "日学習に到達！すごいペースだよ。この調子！"});
+  }
+  /* 優先7: 直前マイルストーン（残り30/14/7日・1日1回まで）。CE/ST は実地に触れない代替文 */
+  if((days === 30 || days === 14 || days === 7) && !daily.jicchi){
+    if(kbVuiHasJicchi()) plans.push({act:"jicchi", jicchi:true, text:"あと" + days + "日！ここからは配点3点の実地問題が効くよ。"});
+    else plans.push({act:"today", jicchi:true, text:"あと" + days + "日！ここからが踏んばりどころ。今日の5問で仕上げていこ。"});
+  }
+  /* 優先8・9: 時間帯（深夜／朝） */
+  var hour = kbVuiHour();
+  if(hour >= 23 || hour < 4) plans.push({act:"one", text:"遅くまでおつかれさま。あと1問解いたら今日は寝よ？"});
+  if(hour >= 5 && hour < 10 && tc === 0) plans.push({act:"drill", text:"おはよう！移動中に○×ドリルで頭起こそっか？"});
+  /* 優先10: 間違えた問題（条件調整：5問以上、または1日1回まで） */
+  var wrong = kbWrongQuestions();
+  if(wrong.length >= 5 || (wrong.length >= 1 && !daily.wrong)){
+    plans.push({act:"wrong", wrongFlag: wrong.length < 5, text:"間違えた問題が" + wrong.length + "問たまってるよ。" + Math.min(wrong.length, 5) + "問だけ解き直そ？"});
+  }
+  /* 優先11: 苦手分野 */
+  var weak = kbVuiWeakField();
+  if(weak) plans.push({act:"weak", weak:weak, n:3, text:weak.sub + "が少し苦手みたい。3問だけやってみる？"});
+  /* 優先12: 後で見返すリスト */
+  var bms = bookmarkQuestions();
+  if(bms.length >= 3) plans.push({act:"bookmarks", text:"後で見返すリストに" + bms.length + "問たまってるよ。3問だけ復習しよ？"});
+  /* 優先13: 今日0問 */
+  if(tc === 0) plans.push({act:"today", text:"今日の5問、まだだよ。いっしょにやろ。"});
+  /* 優先14: フォールバック（日替わり応援） */
+  plans.push({act:"one", text:kbVuiCheer()});
+  return plans;
+}
+function kbVuiWeakRate(g){ return Math.round((g.correct / g.total) * 1000) / 1000; }
+function kbVuiSaveWeakSnap(){
+  var rates = {};
+  kbVuiFieldGroups().forEach(function(g){ rates[g.name] = kbVuiWeakRate(g); });
+  kbSettings.vuiWeakSnap = {rates: rates};
+  kbSaveSettings();
+}
+function kbVuiPlansReport(){
+  if(!profile) return [{act:"profile", text:"はじめまして、ブイだよ。プロフィールを設定すると、問題が自分用になるよ。"}];
+  var plans = [];
+  var weak = kbVuiWeakField();
+  var snap = (kbSettings.vuiWeakSnap && kbSettings.vuiWeakSnap.rates) || {};
+  /* 優先2: 苦手分野の克服兆し（前回レポート表示時の正答率より上がった） */
+  if(weak && typeof snap[weak.name] === "number" && kbVuiWeakRate(weak) > snap[weak.name]){
+    plans.push({act:"weak", weak:weak, n:3, text:weak.sub + "の正答率が上がってきたよ！ちゃんと力になってるね。"});
+  } else if(weak){
+    /* 優先3: 苦手分野 */
+    plans.push({act:"weak", weak:weak, n:5, text:weak.sub + "が苦手みたい。ここを潰すと伸びるよ。"});
+  }
+  var wrong = kbWrongQuestions();
+  var n = kbUniqueSolved();
+  if(wrong.length){
+    /* 優先4: 間違えた問題。ただし v3.78 の重複回避を維持する：
+       レポート最下部の「今日の1アクション」も同じ解き直しを案内する
+       （renderReport の actionWrong は kbWrongQuestions と同じ式で同値）ため、
+       ブイは譲って次の優先（ねぎらい／記録なし）を出す。1アクション側は無変更 */
+    if(n > 0) plans.push({act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n + "問解いたよ。この調子でいこう。"});
+    else plans.push({act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"});
+  }
+  /* 優先5: 次の節目まであと少し */
+  var nm = kbVuiNextMilestone(n);
+  if(nm) plans.push({act:"today", text:"あと" + (nm - n) + "問で累計" + nm + "問だよ。今日いっちゃう？"});
+  /* 優先6・7: 記録あり／記録なし（間違えた問題がある時は優先4で既に出している） */
+  if(!wrong.length){
+    if(n > 0) plans.push({act:"today", text:"通算" + kbTotalStudyDays() + "日学習、" + n + "問解いたよ。この調子でいこう。"});
+    else plans.push({act:"today", text:"まだ記録がないよ。今日の5問から始めよ。"});
+  }
+  return plans;
+}
+function kbVuiPlansResult(){
+  /* 演習・タイムアタックの結果画面用（○×ドリルには結果画面が無い）。
+     直前に終わったセッション（sessionResults / quizMode / sessionIsBest）から組む */
+  var plans = [];
+  var total = sessionResults.length;
+  if(!total) return plans;
+  var wrongQs = sessionResults.filter(function(r){ return !r.correct; }).map(function(r){ return r.q; });
+  var correct = total - wrongQs.length;
+  var pct = Math.round(correct / total * 100);
+  if(quizMode === "timeattack" && sessionIsBest) plans.push({act:"ta", text:"自己ベスト更新！解くスピードめっちゃ上がってるよ！"});
+  if(correct === total){
+    var weak = kbVuiWeakField();
+    plans.push({act: weak ? "weak" : "random3", weak: weak, n:3, text:"全問正解！！すごい！この勢いで苦手も3問つぶす？"});
+  }
+  if(wrongQs.length >= 1 && wrongQs.length <= 2) plans.push({act:"retryWrong", wrongQs: wrongQs, text:"おしい！間違えた" + wrongQs.length + "問、忘れないうちに今すぐやり直す？"});
+  if(pct <= 20 && wrongQs.length) plans.push({act:"firstWrong", wrongQs: wrongQs, text:"ここは難しい範囲だよね。焦らなくて大丈夫、まずは1問だけ解説読も？"});
+  return plans;
+}
+function kbVuiPickHome(){ return kbVuiPlansHome()[0]; }
+function kbVuiPickReport(){ return kbVuiPlansReport()[0]; }
 function kbVuiPaint(boxId, faceId, textId, plan){
   var box = $(boxId); if(!box) return;
   if(kbSettings.showVui === false || !plan){ box.style.display = "none"; return; }
   var face = $(faceId);
-  if(face){ var ic = kbVuiFace(); face.innerHTML = ic.svg; face.style.background = ic.color; } /* v3.78: 顔はブイ専用キャラ */
-  var tx = $(textId); if(tx) tx.textContent = plan.text;
+  if(face){ var ic = kbVuiFace(); face.innerHTML = ic.svg; face.style.background = ic.color; } /* 顔はブイ専用キャラ */
+  var tx = $(textId);
+  if(tx){ tx.textContent = plan.text; tx.setAttribute("data-plan-text", plan.text); }
+  kbVuiBreatherToken[boxId] = (kbVuiBreatherToken[boxId] || 0) + 1; /* 息抜き一言の復帰タイマーを無効化する */
   box.style.display = "";
 }
+function kbVuiPaintCycle(cycleId, count){
+  var c = $(cycleId); if(!c) return;
+  c.style.display = count > 1 ? "" : "none"; /* 候補が1つだけなら↻は出さない */
+}
 function kbRenderVui(){
-  kbVuiHomePlan = (kbSettings.showVui === false) ? null : kbVuiPickHome();
+  kbVuiHomePlans = kbVuiVisible("home") ? kbVuiPlansHome() : [];
+  kbVuiHomeIdx = 0;
+  kbVuiHomePlan = kbVuiHomePlans[0] || null;
   kbVuiPaint("kb-vui-home", "kb-vui-home-face", "kb-vui-home-text", kbVuiHomePlan);
+  kbVuiPaintCycle("kb-vui-home-cycle", kbVuiHomePlans.length);
+  if(kbVuiHomePlan) kbVuiMarkShown(kbVuiHomePlan);
 }
 function kbRenderVuiReport(){
-  kbVuiReportPlan = (kbSettings.showVui === false) ? null : kbVuiPickReport();
+  kbVuiReportPlans = kbVuiVisible("report") ? kbVuiPlansReport() : [];
+  kbVuiReportIdx = 0;
+  kbVuiReportPlan = kbVuiReportPlans[0] || null;
   kbVuiPaint("kb-vui-rep", "kb-vui-rep-face", "kb-vui-rep-text", kbVuiReportPlan);
+  kbVuiPaintCycle("kb-vui-rep-cycle", kbVuiReportPlans.length);
+  if(kbVuiSnapPending){ kbVuiSnapPending = false; kbVuiSaveWeakSnap(); } /* 前回比較用のスナップショットは表示のたびに更新する */
+}
+function kbRenderVuiResult(){
+  kbVuiResultPlans = kbVuiVisible("result") ? kbVuiPlansResult() : [];
+  kbVuiResultIdx = 0;
+  kbVuiResultPlan = kbVuiResultPlans[0] || null;
+  kbVuiPaint("kb-vui-result", "kb-vui-result-face", "kb-vui-result-text", kbVuiResultPlan);
+  kbVuiPaintCycle("kb-vui-result-cycle", kbVuiResultPlans.length);
+  if(kbVuiResultPlan) kbVuiMarkShown(kbVuiResultPlan);
+}
+function kbRenderVuiExplain(){
+  /* 解説画面：同じ問題を2回以上間違えた時だけ小さく出す（既に登録済みなら出さない） */
+  var box = $("kb-vui-explain"); if(!box) return;
+  if(!kbVuiVisible("explain") || !checked || !queue.length || !queue[qIndex]){ box.style.display = "none"; return; }
+  var q = queue[qIndex];
+  var st = kbMyStats(q[0]);
+  if(st.w < 2 || isBookmarked(q[0])){ box.style.display = "none"; return; }
+  kbVuiPaint("kb-vui-explain", "kb-vui-explain-face", "kb-vui-explain-text", {text:"この問題、前にも引っかかったやつだよ。「後で見返す」に入れとく？"});
+}
+function kbHideVuiExplain(){
+  var box = $("kb-vui-explain"); if(box) box.style.display = "none";
 }
 function kbVuiStartWeak(weak, n){
   var pool = profilePool().filter(function(q){ return qMajor(q) === weak.unit && qSub(q) === weak.sub; });
   if(pool.length) startQuiz(shuffle(pool).slice(0, n), weak.name);
 }
-var kbVuiHomeBtn = $("kb-vui-home-btn");
-if(kbVuiHomeBtn) kbVuiHomeBtn.addEventListener("click", function(){
-  var plan = kbVuiHomePlan || kbVuiPickHome();
+function kbVuiRunPlan(plan, isReport){
+  if(!plan) return;
   if(plan.act === "profile"){ openProfile(false); return; }
-  if(plan.act === "wrong"){ var list = shuffle(kbWrongQuestions()).slice(0, 5); if(list.length) startQuiz(list, "間違えた問題"); return; }
-  if(plan.act === "weak"){ kbVuiStartWeak(plan.weak, 3); return; }
+  if(plan.act === "resume"){ kbResumeStart(); return; }
+  if(plan.act === "wrong"){
+    if(isReport){ var wrongAll = kbWrongQuestions(); if(wrongAll.length) startQuiz(shuffle(wrongAll), "間違えた問題の解き直し"); }
+    else { var list = shuffle(kbWrongQuestions()).slice(0, 5); if(list.length) startQuiz(list, "間違えた問題"); }
+    return;
+  }
+  if(plan.act === "weak"){ kbVuiStartWeak(plan.weak, plan.n || 3); return; }
   if(plan.act === "today"){ startQuiz(todaySet(), "今日の5問"); return; }
   if(plan.act === "drill"){ show("drill"); return; }
+  if(plan.act === "jicchi"){ kbVuiStartJicchi(); return; }
+  if(plan.act === "bookmarks"){
+    var bms = shuffle(bookmarkQuestions()).slice(0, 3);
+    if(bms.length){ window.__kbBypassScope = true; startQuiz(bms, "後で見返すリスト"); }
+    return;
+  }
+  if(plan.act === "ta"){ startQuiz(shuffle(profilePool()).slice(0, 10), "タイムアタック10問", "timeattack"); return; }
+  if(plan.act === "random3"){ startQuiz(shuffle(profilePool()).slice(0, 3), "ランダム3問"); return; }
+  if(plan.act === "retryWrong"){ if(plan.wrongQs && plan.wrongQs.length) startQuiz(plan.wrongQs.slice(), "間違えた問題の解き直し"); return; }
+  if(plan.act === "firstWrong"){ if(plan.wrongQs && plan.wrongQs.length) kbDeepOpenQ(plan.wrongQs[0]); return; }
   startOne();
+}
+var kbVuiHomeBtn = $("kb-vui-home-btn");
+if(kbVuiHomeBtn) kbVuiHomeBtn.addEventListener("click", function(){
+  kbVuiRunPlan(kbVuiHomePlan || kbVuiPickHome(), false);
 });
 var kbVuiRepBtn = $("kb-vui-rep-btn");
 if(kbVuiRepBtn) kbVuiRepBtn.addEventListener("click", function(){
-  var plan = kbVuiReportPlan || kbVuiPickReport();
-  if(plan.act === "profile"){ openProfile(false); return; }
-  if(plan.act === "weak"){ kbVuiStartWeak(plan.weak, 5); return; }
-  if(plan.act === "wrong"){ var wrong = kbWrongQuestions(); if(wrong.length) startQuiz(shuffle(wrong), "間違えた問題の解き直し"); return; }
-  startQuiz(todaySet(), "今日の5問");
+  kbVuiRunPlan(kbVuiReportPlan || kbVuiPickReport(), true);
+});
+var kbVuiResultBtn = $("kb-vui-result-btn");
+if(kbVuiResultBtn) kbVuiResultBtn.addEventListener("click", function(){
+  kbVuiRunPlan(kbVuiResultPlan || (kbVuiPlansResult()[0] || null), false);
+});
+var kbVuiExplainBtn = $("kb-vui-explain-btn");
+if(kbVuiExplainBtn) kbVuiExplainBtn.addEventListener("click", function(){
+  if(!queue.length || !queue[qIndex]) return;
+  toggleBookmark(queue[qIndex][0]); /* 既存のブックマークの仕組みで登録する */
+  kbHideVuiExplain();
+});
+function kbVuiCycle(kind){
+  /* ↻：その場所で該当する次の優先条件のセリフへ回す（候補が1つだけなら何もしない） */
+  if(kind === "home"){
+    if(kbVuiHomePlans.length <= 1) return;
+    kbVuiHomeIdx = (kbVuiHomeIdx + 1) % kbVuiHomePlans.length;
+    kbVuiHomePlan = kbVuiHomePlans[kbVuiHomeIdx];
+    kbVuiPaint("kb-vui-home", "kb-vui-home-face", "kb-vui-home-text", kbVuiHomePlan);
+    kbVuiMarkShown(kbVuiHomePlan);
+  } else if(kind === "report"){
+    if(kbVuiReportPlans.length <= 1) return;
+    kbVuiReportIdx = (kbVuiReportIdx + 1) % kbVuiReportPlans.length;
+    kbVuiReportPlan = kbVuiReportPlans[kbVuiReportIdx];
+    kbVuiPaint("kb-vui-rep", "kb-vui-rep-face", "kb-vui-rep-text", kbVuiReportPlan);
+  } else if(kind === "result"){
+    if(kbVuiResultPlans.length <= 1) return;
+    kbVuiResultIdx = (kbVuiResultIdx + 1) % kbVuiResultPlans.length;
+    kbVuiResultPlan = kbVuiResultPlans[kbVuiResultIdx];
+    kbVuiPaint("kb-vui-result", "kb-vui-result-face", "kb-vui-result-text", kbVuiResultPlan);
+    kbVuiMarkShown(kbVuiResultPlan);
+  }
+}
+[["kb-vui-home-cycle", "home"], ["kb-vui-rep-cycle", "report"], ["kb-vui-result-cycle", "result"]].forEach(function(p){
+  var el = $(p[0]);
+  if(el) el.addEventListener("click", function(e){
+    e.stopPropagation(); e.preventDefault();
+    kbVuiCycle(p[1]);
+  });
+});
+var KB_VUI_BREATHERS = ["むにっ", "肩の力ぬいてこ〜", "水分とった？", "いったん深呼吸しよ。", "今日もよくがんばってるよ。", "目を休ませてあげて。", "お茶でも飲んでリフレッシュしよ。"];
+function kbVuiBreather(boxId, textId, faceId){
+  /* キャラ本体タップの息抜き反応：演習へは飛ばず、跳ねてランダム一言に差し替わり、少しして戻る */
+  var tx = $(textId); if(!tx) return;
+  var token = (kbVuiBreatherToken[boxId] || 0) + 1;
+  kbVuiBreatherToken[boxId] = token;
+  var orig = tx.getAttribute("data-plan-text") || tx.textContent;
+  tx.textContent = KB_VUI_BREATHERS[Math.floor(Math.random() * KB_VUI_BREATHERS.length)];
+  var face = $(faceId);
+  if(face){ face.classList.remove("kb-vui-hop-once"); void face.offsetWidth; face.classList.add("kb-vui-hop-once"); }
+  setTimeout(function(){
+    if(kbVuiBreatherToken[boxId] === token) tx.textContent = orig;
+  }, 2600);
+}
+[["kb-vui-home-face", "kb-vui-home", "kb-vui-home-text"], ["kb-vui-rep-face", "kb-vui-rep", "kb-vui-rep-text"], ["kb-vui-result-face", "kb-vui-result", "kb-vui-result-text"], ["kb-vui-explain-face", "kb-vui-explain", "kb-vui-explain-text"]].forEach(function(p){
+  var el = $(p[0]);
+  if(el) el.addEventListener("click", function(e){
+    e.stopPropagation(); e.preventDefault();
+    kbVuiBreather(p[1], p[2], p[0]);
+  });
 });
 kbApplyShowVui();
 
@@ -7204,6 +7572,7 @@ function renderQuestion(){
   $("q-verdict").className = "verdict"; $("q-verdict").innerHTML = "";
   $("q-own-rate").style.display = "none"; $("q-own-rate").textContent = "";
   $("q-bunkai").classList.remove("on");
+  if(typeof kbHideVuiExplain === "function") kbHideVuiExplain(); /* v3.79: 解説のブイは問題ごとに消す */
   $("q-check").style.display = ""; $("q-check").disabled = true;
   $("q-next").style.display = "none";
   $("q-more").style.display = "none";
@@ -7307,6 +7676,7 @@ $("q-check").addEventListener("click", function(){
     setTimeout(showCelebration, 650);
   }
   renderComments(false); /* 答え合わせのあとに質問・コメント欄を開く */
+  if(typeof kbRenderVuiExplain === "function") kbRenderVuiExplain(); /* v3.79: 解説画面のブイ（同じ問題を2回以上間違えた時だけ） */
 });
 $("q-back-kb").addEventListener("click", function(){
   if(!kbReturn) return;
@@ -7947,7 +8317,7 @@ function renderCommentList(){
       if(c.reported && !c.mine) actions = "";
     }
     return '<article class="cmt-item">' +
-      '<span class="avatar cmt-avatar" style="background:' + ic.color + '" aria-hidden="true">' + ic.svg + "</span>" +
+      '<span class="avatar cmt-avatar" style="background:' + ic.color + '" aria-hidden="true">' + kbIconImgHTML(ic) + "</span>" +
       '<div class="cmt-main">' +
         '<div class="cmt-meta"><b>' + esc(String(c.name || "名無し").slice(0,12)) + "（" + esc(role) + "）</b>" +
         "<time>" + cmtDate(c.ts) + "</time></div>" +
@@ -8119,6 +8489,7 @@ function renderResult(){
       '<span class="r-s">第'+r.q[1]+'回 '+esc(r.q[0].replace(/^ce-/,""))+' ・ '+esc(qMajor(r.q))+' / '+esc(qSub(r.q))+' ・ '+esc(r.q[3])+'</span></span></div>';
   }).join("");
   $("result-retry-wrong").style.display = (correct < total) ? "" : "none";
+  if(typeof kbRenderVuiResult === "function") kbRenderVuiResult(); /* v3.79: 結果画面のブイ */
   show("result");
 }
 $("result-retry-wrong").addEventListener("click", function(){
@@ -8138,7 +8509,7 @@ function barRows(groups){
 }
 function renderReport(){
   kbRenderInstallGuide(); /* v3.75: ホーム画面追加の案内の表示判定 */
-  kbRenderVuiReport(); /* v3.77: レポートのブイの声かけを更新する */
+  kbVuiSnapPending = true; kbRenderVuiReport(); /* v3.79: 前回表示時の正答率スナップショットと比較し、表示後に更新する */
   var qByCodeAll = {};
   QUESTIONS.forEach(function(q){ qByCodeAll[q[0]] = q; });
   var scopedHistory = studyHistory.filter(function(h){
